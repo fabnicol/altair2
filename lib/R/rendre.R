@@ -47,15 +47,15 @@ find.pandoc <- function() {
   }
   
   for (folder in repert) {
-    p <- file.path(folder, "pandoc" %+% exec.root)
-    if (file_test("-f", p)) return(p) 
-  	cat("[INF] Testing pandoc filepath", p)
+    p <- normalizePath(file.path(folder, "pandoc" %+% exec.root), winslash = "\\")
+	cat("[INF] Testing pandoc filepath", p)
+	      	
     if (file_test("-f", p)) {
 		cat("[INF] Found pandoc filepath", p)  
 		return(p) 
 	}
   }
-	
+ 	
   cat("[ERR] Did not find pandoc filepath")  
   return("")
 }
