@@ -17,4 +17,9 @@ Author: Hadley Wickham [aut, cre],
 Maintainer: Hadley Wickham <hadley@rstudio.com>
 Repository: CRAN
 Date/Publication: 2015-08-25 16:05:24
-Built: R 4.4.0; ; 2024-04-23 00:57:46 UTC; windows
+Built: R 4.6.1; ; 2026-08-19 12:32:06 UTC; windows
+RemoteType: standard
+RemotePkgRef: ggplot2movies
+RemoteRef: ggplot2movies
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 0.0.1

@@ -2,7 +2,16 @@
 \title{NEWS file for the gridSVG package}
 \encoding{UTF-8}
 
-\section{Changes in version 1.7-5}{
+\section{Changes in version 1.7-7}{
+  \itemize{
+    \item Protect against psychotic polygons and polylines from
+    \pkg{ggplot2} that have an \code{id} component full of \code{NA}s
+    (from \code{geom_smooth(se=TRUE)} with too few points to generate
+    ribbon).
+    Thanks to Niranjan Kalaiselvan for the bug report.
+  }
+}
+\section{Changes in version 1.7-6}{
   \itemize{
     \item Fix in \code{escapeXPath()} for \dQuote{the condition has
       length > 1} error.  Thanks to Dzimitry Markouski.
@@ -666,7 +675,7 @@
     \item Initial support for 'frameGrob's (and 'cellGrob's). (Simon)
 
     \item Numerical justification of text is supported. Justification
-    parameters are rounded so they belong to one of {0, 0.5, 1}. (Simon)
+    parameters are rounded so they belong to one of \code{c(0, 0.5, 1)}. (Simon)
 
     \item 'gTree' support has been improved, all 'lattice' demos can now
     be drawn, along with some 'ggplot2' plots (assuming 'pch's are

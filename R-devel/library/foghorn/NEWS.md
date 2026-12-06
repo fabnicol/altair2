@@ -1,3 +1,28 @@
+# foghorn 1.6.2
+
+## New Features
+
+* `cran_incoming()` now includes packages that are being checked in `special/`
+  subdirectories of the CRAN incoming queue (e.g. `special/gcc-ASAN`) by default
+  (#69, @bbolker).
+
+## Bug fixes
+
+* When the CRAN repository is set to a Posit Package Manager (PPM) mirror,
+  functions now fall back to CRAN to fetch check results, as PPM does not host
+  them.
+
+# foghorn 1.6.1
+
+## Bug fixes
+
+* Some CRAN mirrors not hosted at the root of the domain name, and others that
+  do not support the canonical URL schema were failing (#63, reported and fixed
+  by @louisaslett).
+* Some packages with a deadline but no issues with their CRAN checks were not
+  being reported correctly in the output of `summary_cran_results()` (in part 
+  #67, @trevorld).
+
 #  foghorn 1.6.0
 
 ## New Features

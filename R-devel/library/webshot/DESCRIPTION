@@ -31,4 +31,9 @@ Author: Winston Chang [aut, cre],
 Maintainer: Winston Chang <winston@rstudio.com>
 Repository: CRAN
 Date/Publication: 2023-06-26 23:30:02 UTC
-Built: R 4.4.1; ; 2024-07-29 01:37:20 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 13:08:27 UTC; windows
+RemoteType: standard
+RemotePkgRef: webshot
+RemoteRef: webshot
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 0.5.5

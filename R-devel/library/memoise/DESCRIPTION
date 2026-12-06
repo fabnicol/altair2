@@ -47,4 +47,9 @@ Author: Hadley Wickham [aut],
 Maintainer: Winston Chang <winston@rstudio.com>
 Repository: CRAN
 Date/Publication: 2021-11-26 16:11:10 UTC
-Built: R 4.4.0; ; 2024-06-05 01:31:42 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 13:01:57 UTC; windows
+RemoteType: standard
+RemotePkgRef: memoise
+RemoteRef: memoise
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 2.0.1

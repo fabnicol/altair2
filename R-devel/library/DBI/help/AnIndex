@@ -21,6 +21,9 @@ dbCallProc	dbCallProc
 dbCanConnect	dbCanConnect
 dbCanConnect,DBIDriver-method	hidden_aliases
 dbCanConnect_DBIDriver	hidden_aliases
+dbClearArrowChunk	dbClearArrowChunk
+dbClearArrowChunk,DBIResultArrow-method	hidden_aliases
+dbClearArrowChunk_DBIResultArrow	hidden_aliases
 dbClearResult	dbClearResult
 dbClearResult,DBIResultArrow-method	hidden_aliases
 dbClearResult_DBIResultArrow	hidden_aliases

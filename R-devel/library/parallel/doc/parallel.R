@@ -299,5 +299,3 @@
 ### code chunk number 18: parallel.Rnw:845-846 (eval = FALSE)
 ###################################################
 ##             list(...) # evaluate any promises
-
-

@@ -1,3 +1,13 @@
+# pingr 2.0.5
+
+* pingr now compiles with musl, e.g. on Alpine Linux, again.
+
+# pingr 2.0.4
+
+* `ping()` now handles sub-millisecond response times (#24).
+
+* `ping()` now works on FreeBSD, OpenBSD, NetBSD and DragonFlyBSD.
+
 # pingr 2.0.3
 
 * `ping_port()` now correctly prints the port if `version = TRUE`.

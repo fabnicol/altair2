@@ -1,7 +1,9 @@
 git_app                 Web app that acts as a git http server
 glossary                webfakes glossary
+how-to                  How to use webfakes in your tests
 http_time_stamp         Format a time stamp for HTTP
 httpbin_app             Generic web app for testing HTTP clients
+introduction            Happy HTTP testing with webfakes
 local_app_process       App process that is cleaned up automatically
 mw_cgi                  Middleware that calls a CGI script
 mw_cookie_parser        Middleware to parse Cookies

@@ -36,5 +36,3 @@ save(temp, file = "mygridplot")
 ###################################################
 load("mygridplot")
 temp
-
-

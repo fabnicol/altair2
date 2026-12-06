@@ -173,5 +173,3 @@ sample.xts["2007-01"]$Close <- sample.xts["2007-01"]$Close + 1
 ### code chunk number 23: xts-faq.Rnw:323-324 (eval = FALSE)
 ###################################################
 ## sample.xts["2007-01","Close"] <- sample.xts["2007-01","Close"] + 1
-
-

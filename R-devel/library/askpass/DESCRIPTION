@@ -26,5 +26,10 @@ Author: Jeroen Ooms [aut, cre] (<https://orcid.org/0000-0002-4035-0289>)
 Maintainer: Jeroen Ooms <jeroenooms@gmail.com>
 Repository: CRAN
 Date/Publication: 2024-10-04 07:20:03 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-10-17 02:04:35 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 12:49:25 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: askpass
+RemoteRef: askpass
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.2.1

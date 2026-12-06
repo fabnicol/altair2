@@ -7,7 +7,8 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
+```{r}
+#| include: false
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
@@ -16,7 +17,7 @@ knitr::opts_chunk$set(
 
 This vignette explains the purpose and usage of `token_fetch()` and the functions it subsequently calls.
 The goal of `token_fetch()` is to secure a token for use in downstream requests.
-  
+
 The target audience is someone who works directly with a Google API.
 These people roughly fall into two camps:
 
@@ -24,14 +25,15 @@ These people roughly fall into two camps:
   * The useR who is writing a script or app, without using such a wrapper,
     either because the wrapper does not exist or there's a reason to avoid the
     dependency.
-    
+
 This vignette might also be useful to the user of a wrapper package who needs to influence the operations of `token_fetch()`, e.g. by telling it to try auth methods in a non-default order or to not try certain methods at all.
 
 `token_fetch()` is aimed at whoever is going to manage the returned token, e.g., incorporate it into downstream requests.
 It can be very nice for users if wrapper packages assume this responsibility, as opposed to requiring users to explicitly acquire and manage their tokens.
 We give a few design suggestions here and cover this in more depth in `vignette("gargle-auth-in-client-package")`.
 
-```{r setup}
+```{r}
+#| label: setup
 library(gargle)
 ```
 
@@ -45,7 +47,8 @@ The objective of `token_fetch()` is to allow package developers to take responsi
 
 The signature of `token_fetch()` is very simple and, therefore, not very informative:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 token_fetch(scopes, ...)
 ```
 
@@ -75,7 +78,8 @@ Read more in the docs for `gargle_verbosity()`.
 The first function tried is `credentials_byo_oauth2()`.
 Here's how a call to `token_fetch()` might work:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 token_fetch(token = <TOKEN2.0>)
 
 credentials_byo_oauth2(
@@ -97,7 +101,8 @@ If `token` is not provided or if it doesn't satisfy these requirements, we fail 
 The next function tried is `credentials_service_account()`.
 Here's how a call to `token_fetch()` with service account inputs plays out:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 token_fetch(scopes = <SCOPES>, path = "/path/to/your/service-account.json")
 
 # credentials_byo_oauth2() fails because no `token`,
@@ -120,11 +125,11 @@ Here is some Google documentation about service accounts:
 
 For R users, a service account is a great option for credentials that will be used in a script or application running remotely or in an unattended fashion.
 In particular, this is a better approach than trying to move OAuth2 credentials from one machine to another.
-For example, a service account is the preferred method of auth when testing and documenting a package on a continuous integration service. 
+For example, a service account is the preferred method of auth when testing and documenting a package on a continuous integration service.
 
 The JSON key file must be managed securely.
 In particular, it should not be kept in, e.g., a GitHub repository (unless it is encrypted).
-The encryption strategy used by gargle and other packages is described in the article [Managing tokens securely](https://gargle.r-lib.org/articles/articles/managing-tokens-securely.html).
+The encryption strategy used by gargle and other packages is described in the article [Managing tokens securely](https://gargle.r-lib.org/articles/managing-tokens-securely.html).
 
 Note that fetching a token for a service account requires a reasonably accurate system clock.
 This is of particular importance for users running gargle inside a Docker container, as Docker for Windows has [intermittently seen problems with clock drift](https://github.com/docker/for-win/issues/4526).
@@ -135,7 +140,8 @@ If your service account token requests fail with "Bad Request" inside a containe
 The next function tried is `credentials_external_account()`.
 Here's how a call to `token_fetch()` with an external account inputs plays out:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 token_fetch(scopes = <SCOPES>, path = "/path/to/your/external-account.json")
 
 # credentials_byo_oauth2() fails because no `token`,
@@ -149,16 +155,19 @@ credentials_external_account(
 ```
 
 `credentials_external_account()` implements something called *workload identity federation* and is available to applications running on specific non-Google Cloud platforms.
-At the time of writing, gargle only supports AWS, but this could be expanded to other providers, such as Azure, if there is a documented need.
+At the time of writing, gargle supports AWS and configurations where the subject token is obtained from a URL or a file.
+The URL case includes GitHub Actions, via the [`google-github-actions/auth`](https://github.com/google-github-actions/auth) action.
+In GitHub Actions, you typically don't provide `path`, so `token_fetch()`'s call to `credentials_external_account()` returns `NULL` and the configuration is found by `credentials_app_default()` instead, via `GOOGLE_APPLICATION_CREDENTIALS`.
 
 Similar to `credentials_service_account()`, the `path` is treated as a JSON representation of the account's configuration and it's probably a file path.
-However, in contrast to `credentials_service_account()`, this JSON only contains non-sensitive metadata, which is, indeed, the main point of this flow.
-The secrets needed to complete auth are obtained "on-the-fly" from, e.g., the running EC2 instance.
+However, in contrast to `credentials_service_account()`, this JSON is not a long-lived secret, which is, indeed, the main point of this flow.
+On AWS, the file contains only non-sensitive metadata and the secrets needed to complete auth are obtained "on-the-fly" from the running EC2 instance.
+On GitHub Actions, the file is written fresh for each job and contains only a short-lived credential.
 
-`credentials_external_account()` will fail for many reasons: there is no named `path` argument, the JSON at `path` can't be parsed as configuration for an external AWS account, we don't appear to running on AWS, suggested packages for AWS functionality are not installed, or the workload identity pool is misconfigured.
+`credentials_external_account()` will fail for many reasons: there is no named `path` argument, the JSON at `path` can't be parsed as configuration for an external account, the configuration uses an unsupported credential source or lacks a service account impersonation URL, the configuration is for AWS but we don't appear to be running on AWS, suggested packages for AWS functionality are not installed, or the workload identity pool is misconfigured.
 If any of that happens, we fail and `token_fetch()`'s execution moves on to the next function in the registry.
 
-Here is some Google documentation about workload identity federation and the specifics for AWS:
+Here is some Google documentation about workload identity federation:
 
 * Blog post: [Keyless API authentication — Better cloud security through workload identity federation, no service account keys necessary](https://cloud.google.com/blog/products/identity-security/enable-keyless-access-to-gcp-with-workload-identity-federation/)
 * Documentation: [Configuring workload identity federation](https://cloud.google.com/iam/docs/configuring-workload-identity-federation)
@@ -168,7 +177,8 @@ Here is some Google documentation about workload identity federation and the spe
 The next function tried is `credentials_app_default()`.
 Here's how a call to `token_fetch()` might work:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 token_fetch(scopes = <SCOPES>)
 
 # credentials_byo_oauth2() fails because no `token`,
@@ -180,13 +190,14 @@ credentials_app_default(
 )
 ```
 
-`credentials_app_default()` loads credentials from a file identified via a search strategy known as [Application Default Credentials (ADC)](https://cloud.google.com/docs/authentication#adc).
+`credentials_app_default()` loads credentials from a file identified via a search strategy known as [Application Default Credentials (ADC)](https://docs.cloud.google.com/docs/authentication).
 The credentials themselves are conventional service account, external account, or user credentials that happen to be stored in a pre-ordained location and format.
 
- The hope is to make auth "just work" for someone working on Google-provided infrastructure or who has used Google tooling to get started, such as the [`gcloud` command line tool](https://cloud.google.com/sdk/gcloud).
+ The hope is to make auth "just work" for someone working on Google-provided infrastructure or who has used Google tooling to get started, such as the [`gcloud` command line tool](https://docs.cloud.google.com/sdk/gcloud).
 A sequence of paths is consulted, which we describe here, with some abuse of notation. ALL_CAPS represents the value of an environment variable.
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 ${GOOGLE_APPLICATION_CREDENTIALS}
 ${CLOUDSDK_CONFIG}/application_default_credentials.json
 
@@ -203,7 +214,7 @@ If the above search successfully identifies a JSON file, it is parsed and
 ingested either as a service account token, an external account configuration, or an OAuth2 user credential.
 In the case of an OAuth2 credential, the requested `scopes` must also meet certain criteria.
 Note that this will NOT work for OAuth2 credentials initiated by gargle, which are stored on disk in `.rds` files.
-The storage of OAuth2 user credentials as JSON is unique to certain Google tools -- possibly just the [`gcloud` CLI](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login) -- and should probably be regarded as deprecated.
+The storage of OAuth2 user credentials as JSON is unique to certain Google tools -- possibly just the [`gcloud` CLI](https://docs.cloud.google.com/sdk/gcloud) -- and should probably be regarded as deprecated.
 It is recommended to use ADC with a service account or workload identity federation.
 If this quest is unsuccessful, we fail and `token_fetch()`'s execution moves on to the next function in the registry.
 
@@ -211,16 +222,17 @@ The main takeaway lesson:
 
   * You can make auth "just work" by storing the JSON for a service account or an external account at one of the filepaths listed above.
   It will be automagically discovered when `token_fetch()` is called with only the `scopes` argument specified.
-  
+
 Again, remember that the JSON key file for a conventional service account must be managed securely and should NOT live in a directory that syncs to the cloud.
-The JSON configuration for an external account is not actually sensitive and this is one of the benefits of this flow, but it's only available in a very narrow set of circumstances.
+The JSON configuration for an external account is not a long-lived secret, which is one of the benefits of this flow, but it's only available in certain circumstances, such as on AWS or GitHub Actions.
 
 ## `credentials_gce()`
 
 The next function tried is `credentials_gce()`.
 Here's how a call to `token_fetch()` might work:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 token_fetch(scopes = <SCOPES>)
 # or perhaps
 token_fetch(scopes = <SCOPES>, service_account = <SERVICE_ACCOUNT>)
@@ -247,11 +259,12 @@ Basically, if you have to ask what this is about, this is not the auth method fo
 If this seems to happening to you and it's not what you want, see the last section for how to remove this auth method.
 
 ## `credentials_user_oauth2()`
-  
+
 The next and final function tried is `credentials_user_oauth2()`.
 Here's how a call to `token_fetch()` might work:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 token_fetch(scopes = <SCOPES>)
 
 # credentials_byo_oauth2() fails because no `token`,
@@ -279,7 +292,8 @@ Per the Google User Data Policy <https://developers.google.com/terms/api-service
 The wrapper package would presumably also declare itself as the package requesting a token (this is used in messages).
 So here's how a call to `token_fetch()` and `credentials_user_oauth2()` might look when initiated from `THINGY_auth()`, a function in the fictional thingyr wrapper package:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 # user initiates auth or does something that triggers it indirectly
 THINGY_auth()
 
@@ -308,7 +322,8 @@ First, we define "suitable", i.e. what it means to find a matching token in the 
 `credentials_user_oauth2()` is a thin wrapper around `gargle2.0_token()` which is the constructor for the `gargle::Gargle2.0` class used to hold an OAuth2 token.
 And that call might look something like this (simplified for communication purposes):
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 gargle2.0_token(
   email   = gargle_oauth_email(),
   app     = thingy_app(),
@@ -323,21 +338,23 @@ By default `email` is `NA`, so we might find one or more tokens that have the ne
 In that case, gargle reveals the `email` associated with the matching token(s) and asks the user for explicit instructions about how to proceed.
 That looks something like this:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 The thingyr package is requesting access to your Google account.
 Enter '1' to start a new auth process or select a pre-authorized account.
 1: Send me to the browser for a new auth process.
 2: janedoe_personal@gmail.com
 3: janedoe@example.com
 4: janedoe_work@gmail.com
-Selection: 
+Selection:
 ```
 
 If none of the tokens has the right scopes and client (or if the user declines to use a pre-existing token), we head to the browser to initiate OAuth2 flow *de novo*.
 
 A user can reduce the need for interaction by passing the target `email` to `thingy_auth()`:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 thingy_auth(email = "janedoe_work@gmail.com")
 ```
 
@@ -346,15 +363,16 @@ A value of `email = TRUE`, passed directly or via the option, is an alternative 
 
 The elevated status of `email` for `gargle::Gargle2.0` tokens is motivated by the fact that many of us have multiple Google identities and need them to be very prominent when working with Google APIs.
 This is one of the main motivations for `gargle::Gargle2.0`, which extends `httr::Token2.0`.
-The `gargle::Gargle2.0` class also defaults to a user-level token cache, as opposed to project-level. An overview of the current OAuth cache is available via `gargle_oauth_cache()` and the output looks something like this:
+The `gargle::Gargle2.0` class also defaults to a user-level token cache, as opposed to project-level. An overview of the current OAuth cache is available via `gargle_oauth_sitrep()` and the output looks something like this:
 
-```{r, eval = FALSE}
+```{r}
+#| eval: false
 gargle_oauth_sitrep()
-#> 14 tokens found in this gargle OAuth cache:
-#> ~/Library/Caches/gargle
-#' 
-#' email                         app         scopes                         hash...   
-#' ----------------------------- ----------- ------------------------------ ----------
+#' 14 tokens found in this gargle OAuth cache:
+#' '~/Library/Caches/gargle'
+#'
+#' email                         client      scopes                         hash...
+#' _____________________________ ___________ ______________________________ __________
 #' abcdefghijklm@gmail.com       thingy      ...bigquery, ...cloud-platform 128f9cc...
 #' buzzy@example.org             gargle-demo                                15acf95...
 #' stella@example.org            gargle-demo ...drive                       4281945...
@@ -370,6 +388,8 @@ gargle_oauth_sitrep()
 #' abcdefghijklm@gmail.com       tidyverse   ...bigquery, ...cloud-platform ece63f4...
 #' nopqr@ABCDEFG.com             tidyverse   ...spreadsheets                f178dd8...
 ```
+
+The default cache location varies by operating system; see `gargle_oauth_cache()` for more details.
 
 ## Manipulate the credential function registry
 
@@ -388,7 +408,8 @@ Let's say you want to prevent `token_fetch()` from even trying one specific auth
 You can remove a specific credential function from the registry.
 Here's how to do this for the scenario described above, where you want to skip GCE-specific auth:
 
-```{r eval = FALSE}
+```{r}
+#| eval: false
 gargle::cred_funs_add(credentials_gce = NULL)
 ```
 

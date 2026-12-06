@@ -2,7 +2,7 @@ Package: rstudioapi
 Title: Safely Access the RStudio API
 Description: Access the RStudio API (if available) and provide informative error
     messages when it's not.
-Version: 0.17.0
+Version: 0.19.0
 Authors@R: c(
     person("Kevin", "Ushey", role = c("aut", "cre"), email = "kevin@rstudio.com"),
     person("JJ", "Allaire", role = c("aut"), email = "jj@posit.co"),
@@ -15,17 +15,23 @@ License: MIT + file LICENSE
 URL: https://rstudio.github.io/rstudioapi/,
         https://github.com/rstudio/rstudioapi
 BugReports: https://github.com/rstudio/rstudioapi/issues
-RoxygenNote: 7.3.2
-Suggests: testthat, knitr, rmarkdown, clipr, covr
+Suggests: testthat, knitr, rmarkdown, clipr, covr, curl, jsonlite, R6,
+        withr
 VignetteBuilder: knitr
 Encoding: UTF-8
+Config/roxygen2/version: 8.0.0
 NeedsCompilation: no
-Packaged: 2024-10-16 17:28:48 UTC; kevin
+Packaged: 2026-06-11 21:44:33 UTC; kevin
 Author: Kevin Ushey [aut, cre],
   JJ Allaire [aut],
   Hadley Wickham [aut],
   Gary Ritchie [aut],
   RStudio [cph]
 Repository: CRAN
-Date/Publication: 2024-10-16 22:20:06 UTC
-Built: R 4.4.1; ; 2024-10-16 23:51:13 UTC; windows
+Date/Publication: 2026-06-11 23:10:02 UTC
+Built: R 4.6.2; ; 2026-11-23 11:40:50 UTC; windows
+RemoteType: standard
+RemotePkgRef: rstudioapi
+RemoteRef: rstudioapi
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 0.19.0

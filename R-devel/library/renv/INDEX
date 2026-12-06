@@ -6,18 +6,20 @@ config                  User-level settings
 consent                 Consent to usage of renv
 dependencies            Find R package dependencies in a project
 diagnostics             Print a diagnostics report
-embed                   Capture and re-use dependencies within a '.R'
-                        or '.Rmd'
+embed                   Capture and re-use dependencies within a '.R',
+                        '.Rmd' or '.qmd'
 history                 View and revert to a historical lockfile
 imbue                   Imbue an renv Installation
 init                    Use renv in a project
 install                 Install packages
 isolate                 Isolate a project
 load                    Load a project
+lockfile                Create a lockfile
 lockfiles               Lockfiles
 migrate                 Migrate a project from packrat to renv
 modify                  Modify a Lockfile
 paths                   Path for storing global state
+plan                    Plan package installations
 project                 Retrieve the active project
 purge                   Purge packages from the cache
 rebuild                 Rebuild the packages in your project library
@@ -38,6 +40,7 @@ snapshot                Record current state of the project library in
                         the lockfile
 status                  Report inconsistencies between lockfile,
                         library, and dependencies
+sysreqs                 R System Requirements
 update                  Update packages
 upgrade                 Upgrade renv
 use_python              Use python

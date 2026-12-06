@@ -36,5 +36,10 @@ Author: Thomas Lin Pedersen [cre, aut]
 Maintainer: Thomas Lin Pedersen <thomas.pedersen@posit.co>
 Repository: CRAN
 Date/Publication: 2024-05-13 09:33:09 UTC
-Built: R 4.4.0; x86_64-w64-mingw32; 2024-06-05 00:34:20 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-21 02:44:13 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: farver
+RemoteRef: farver
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 2.1.2

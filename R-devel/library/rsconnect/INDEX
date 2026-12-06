@@ -5,10 +5,15 @@ addLinter               Add a Linter
 addServer               Server management
 appDependencies         Detect application dependencies
 applications            List Deployed Applications
-authorizedUsers         (Deprecated) List authorized users for an
-                        application
 configureApp            Configure an Application
 connectApiUser          Register account on Posit Connect
+connectCloudClientCredentials
+                        Register a Posit Connect Cloud account using
+                        OAuth client credentials
+connectCloudUser        Register account on Posit Connect Cloud
+connectSPCSUser         Register account on Posit Connect in Snowpark
+                        Container Services
+deleteContent           Delete content
 deployAPI               Deploy a Plumber API
 deployApp               Deploy an Application
 deployDoc               Deploy a single document
@@ -22,6 +27,8 @@ listAccountEnvVars      Maintain environment variables across multiple
                         applications
 listDeploymentFiles     Gather files to be bundled with an app
 makeLinterMessage       Construct a Linter Message
+migrateToConnectCloud   Migrate a deployment record to Posit Connect
+                        Cloud
 purgeApp                Purge an Application
 removeAuthorizedUser    Remove authorized user from an application
 resendInvitation        Resend invitation for invited users of an
@@ -30,10 +37,10 @@ restartApp              Restart an Application
 rpubsUpload             Upload a file to RPubs
 rsconnectOptions        Package Options
 servers                 Server metadata
-setAccountInfo          Register account on shinyapps.io or posit.cloud
+setAccountInfo          Register account on shinyapps.io
 setProperty             Set Application property
 showInvited             List invited users for an application
-showLogs                Show Application Logs
+showLogs                Application Logs
 showMetrics             Show Application Metrics
 showProperties          Show Application property
 showUsage               Show Application Usage

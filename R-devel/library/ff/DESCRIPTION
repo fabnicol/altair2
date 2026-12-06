@@ -1,6 +1,6 @@
 Package: ff
-Version: 4.5.0
-Date: 2024-09-17
+Version: 4.5.3
+Date: 2026-07-21
 Title: Memory-Efficient Storage of Large Data on Disk and Fast Access
         Functions
 Authors@R: c(person(given = "Daniel",
@@ -80,11 +80,16 @@ Description: The ff package provides data structures that are stored on
 License: GPL-2 | GPL-3 | file LICENSE
 LazyLoad: yes
 ByteCompile: yes
+NeedsCompilation: yes
 Encoding: UTF-8
 URL: https://github.com/truecluster/ff
-NeedsCompilation: yes
-Packaged: 2024-09-18 22:37:01 UTC; jo
+Packaged: 2026-07-21 17:31:24 UTC; jo
 Repository: CRAN
-Date/Publication: 2024-09-20 15:20:03 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-10-17 01:20:05 UTC; windows
+Date/Publication: 2026-07-22 17:50:10 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:42:36 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: ff
+RemoteRef: ff
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 4.5.3

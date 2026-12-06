@@ -1,3 +1,51 @@
+# cpp11 0.5.5
+
+* Fixed an issue where `cpp11::stop()` and `cpp11::warning()` calls with the same template instantiation could cause a crash on some systems (#491, #295).
+
+* `cpp_source()` now works with multiple `file`s (#492).
+
+# cpp11 0.5.4
+
+* Removed non-API usage of `R_NamespaceRegistry`.
+
+* Fixed a bug with `CPP11_USE_FMT` where the input was not being correctly wrapped in `fmt::runtime()`.
+
+# cpp11 0.5.3
+
+* Removed non-API usage of `ATTRIB()` (#481).
+
+* Improved hygiene around using C++ specific C compatibility headers (i.e. by using `<cstring>` rather than `<string.h>` and `<cstddef>` rather than `<stddef.h>`) (#454, @MichaelChirico).
+
+* Fixed an rchk issue related to `std::initializer_list<named_arg>` (#457, @pachadotdev).
+
+# cpp11 0.5.2
+
+* Fixed an issue related to `-Wdeprecated-literal-operator` (#447, @andrjohns).
+
+# cpp11 0.5.1
+
+* cpp11 now requires R >=4.0.0, in line with the
+  [tidyverse version policy](https://tidyverse.org/blog/2019/04/r-version-support/) (#411).
+
+* Because cpp11 now requires R >=4.0.0, a number of previously optional tools
+  are now always available, allowing us to remove some dead code. In
+  particular:
+
+  * `R_UnwindProtect()` is always available, so the defines `HAS_UNWIND_PROTECT`
+    and `CPP11_UNWIND` are no longer useful.
+
+  * ALTREP is always available, so the file `cpp11/altrep.hpp` and the define
+    `HAS_ALTREP` are no longer useful.
+
+  We would like to remove the dead code regarding these tools in the future, so
+  we ask that you please remove usage of them from your own packages (#411).
+
+* `R_NO_REMAP` and `STRICT_R_HEADERS` are now conditionally defined only if they
+  have not already been defined elsewhere. This is motivated by the fact that
+  `R_NO_REMAP` is becoming the default for C++ code in R 4.5.0 (#410).
+
+* Fixed a small protection issue flagged by rchk (#408).
+
 # cpp11 0.5.0
 
 ## R non-API related changes

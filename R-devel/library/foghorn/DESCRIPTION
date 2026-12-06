@@ -1,6 +1,6 @@
 Package: foghorn
 Title: Summarize CRAN Check Results in the Terminal
-Version: 1.6.0
+Version: 1.6.2
 Authors@R: 
     c(person(given = "Francois",
              family = "Michonneau",
@@ -23,12 +23,17 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US
-RoxygenNote: 7.3.2
+Config/roxygen2/version: 8.0.0
 NeedsCompilation: no
-Packaged: 2024-07-02 13:09:38 UTC; francois
+Packaged: 2026-07-16 13:48:00 UTC; francois
 Author: Francois Michonneau [aut, cre],
   Ben Bolker [ctb]
 Maintainer: Francois Michonneau <francois.michonneau@gmail.com>
 Repository: CRAN
-Date/Publication: 2024-07-02 14:10:02 UTC
-Built: R 4.4.1; ; 2024-07-29 02:07:32 UTC; windows
+Date/Publication: 2026-07-16 14:10:16 UTC
+Built: R 4.6.2; ; 2026-11-23 14:23:52 UTC; windows
+RemoteType: standard
+RemotePkgRef: foghorn
+RemoteRef: foghorn
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.6.2

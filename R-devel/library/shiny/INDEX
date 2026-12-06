@@ -130,6 +130,7 @@ snapshotPreprocessOutput
                         Add a function for preprocessing an output
                         before taking a test snapshot
 splitLayout             Split layout
+startApp                Start Shiny Application (Non-Blocking)
 stopApp                 Stop the currently running Shiny app
 submitButton            Create a submit button
 tabPanel                Create a tab panel
@@ -171,4 +172,6 @@ viewer                  Viewer options
 wellPanel               Create a well panel
 withMathJax             Load the MathJax library and typeset math
                         expressions
+withOtelCollect         Temporarily set OpenTelemetry (OTel) collection
+                        level
 withProgress            Reporting progress (functional API)

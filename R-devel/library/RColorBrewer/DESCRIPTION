@@ -14,4 +14,9 @@ Packaged: 2022-04-03 10:26:20 UTC; neuwirth
 NeedsCompilation: no
 Repository: CRAN
 Date/Publication: 2022-04-03 19:20:13 UTC
-Built: R 4.4.0; ; 2024-04-23 00:23:59 UTC; windows
+Built: R 4.6.1; ; 2026-08-19 11:46:07 UTC; windows
+RemoteType: standard
+RemotePkgRef: RColorBrewer
+RemoteRef: RColorBrewer
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.1-3

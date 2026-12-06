@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html>
 <head><title>R: Network Analysis and Visualization</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-<link rel="stylesheet" type="text/css" href="R.css" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" type="text/css" href="R.css">
 </head><body><div class="container">
 <h1> Network Analysis and Visualization
-<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]" />
+<img class="toplogo" src="figures/logo.png" alt="[R logo]">
 </h1>
-<hr/>
+<hr>
 <div style="text-align: center;">
-<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]" /></a>
-<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]" /></a>
-</div><h2>Documentation for package &lsquo;igraph&rsquo; version 2.0.3</h2>
+<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]"></a>
+<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]"></a>
+</div><h2>Documentation for package &lsquo;igraph&rsquo; version 2.3.4</h2>
 
-<ul><li><a href="../DESCRIPTION">DESCRIPTION file</a>.</li>
-<li><a href="../doc/index.html">User guides, package vignettes and other documentation.</a></li>
-<li><a href="../demo">Code demos</a>.  Use <a href="../../utils/help/demo">demo()</a> to run them.</li>
-<li><a href="../NEWS">Package NEWS</a>.</li>
+<ul><li><a href="../DESCRIPTION" type="text/plain; charset=utf-8">DESCRIPTION file</a></li>
+<li><a href="../doc/index.html">User guides, package vignettes and other documentation</a></li>
+<li><a href="../NEWS.md">Package NEWS</a></li>
 </ul>
 
 <h2>Help Pages</h2>
@@ -67,6 +66,8 @@
 <td>Adjacent vertices of multiple vertices in a graph</td></tr>
 <tr><td style="width: 25%;"><a href="communities.html">algorithm</a></td>
 <td>Functions to deal with the result of network community detection</td></tr>
+<tr><td style="width: 25%;"><a href="align_layout.html">align_layout</a></td>
+<td>Align a vertex layout This function centers a vertex layout on the coordinate system origin and rotates the layout to achieve a visually pleasing alignment with the coordinate axes. Doing this is particularly useful with force-directed layouts such as 'layout_with_fr()'.</td></tr>
 <tr><td style="width: 25%;"><a href="distances.html">all_shortest_paths</a></td>
 <td>Shortest (directed or undirected) paths between vertices</td></tr>
 <tr><td style="width: 25%;"><a href="all_simple_paths.html">all_simple_paths</a></td>
@@ -91,8 +92,6 @@
 <td>Articulation points and bridges of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="communities.html">as.dendrogram.communities</a></td>
 <td>Functions to deal with the result of network community detection</td></tr>
-<tr><td style="width: 25%;"><a href="as.directed.html">as.directed</a></td>
-<td>Convert between directed and undirected graphs</td></tr>
 <tr><td style="width: 25%;"><a href="communities.html">as.hclust.communities</a></td>
 <td>Functions to deal with the result of network community detection</td></tr>
 <tr><td style="width: 25%;"><a href="as.igraph.html">as.igraph</a></td>
@@ -101,8 +100,6 @@
 <td>Conversion to igraph</td></tr>
 <tr><td style="width: 25%;"><a href="as.matrix.igraph.html">as.matrix.igraph</a></td>
 <td>Convert igraph objects to adjacency or edge list matrices</td></tr>
-<tr><td style="width: 25%;"><a href="as.directed.html">as.undirected</a></td>
-<td>Convert between directed and undirected graphs</td></tr>
 <tr><td style="width: 25%;"><a href="assortativity.html">assortativity</a></td>
 <td>Assortativity coefficient</td></tr>
 <tr><td style="width: 25%;"><a href="assortativity.html">assortativity_degree</a></td>
@@ -111,8 +108,6 @@
 <td>Assortativity coefficient</td></tr>
 <tr><td style="width: 25%;"><a href="sample_pref.html">asym_pref</a></td>
 <td>Trait-based random generation</td></tr>
-<tr><td style="width: 25%;"><a href="as_adjacency_matrix.html">as_adj</a></td>
-<td>Convert a graph to an adjacency matrix</td></tr>
 <tr><td style="width: 25%;"><a href="as_adjacency_matrix.html">as_adjacency_matrix</a></td>
 <td>Convert a graph to an adjacency matrix</td></tr>
 <tr><td style="width: 25%;"><a href="as_adj_list.html">as_adj_edge_list</a></td>
@@ -125,6 +120,8 @@
 <td>Simple two-row layout for bipartite graphs</td></tr>
 <tr><td style="width: 25%;"><a href="graph_from_data_frame.html">as_data_frame</a></td>
 <td>Creating igraph graphs from data frames or vice-versa</td></tr>
+<tr><td style="width: 25%;"><a href="as_directed.html">as_directed</a></td>
+<td>Convert between directed and undirected graphs</td></tr>
 <tr><td style="width: 25%;"><a href="as_edgelist.html">as_edgelist</a></td>
 <td>Convert a graph to an edge list</td></tr>
 <tr><td style="width: 25%;"><a href="as_graphnel.html">as_graphnel</a></td>
@@ -143,6 +140,8 @@
 <td>Generate coordinates to place the vertices of a graph in a star-shape</td></tr>
 <tr><td style="width: 25%;"><a href="layout_as_tree.html">as_tree</a></td>
 <td>The Reingold-Tilford graph layout algorithm</td></tr>
+<tr><td style="width: 25%;"><a href="as_directed.html">as_undirected</a></td>
+<td>Convert between directed and undirected graphs</td></tr>
 <tr><td style="width: 25%;"><a href="graph_from_atlas.html">atlas</a></td>
 <td>Create a graph from the Graph Atlas</td></tr>
 <tr><td style="width: 25%;"><a href="igraph-attribute-combination.html">attribute.combination</a></td>
@@ -150,7 +149,7 @@
 <tr><td style="width: 25%;"><a href="graph_attr_names.html">attributes</a></td>
 <td>List names of graph attributes</td></tr>
 <tr><td style="width: 25%;"><a href="hub_score.html">authority_score</a></td>
-<td>Kleinberg's hub and authority centrality scores.</td></tr>
+<td>Kleinberg's authority centrality scores.</td></tr>
 <tr><td style="width: 25%;"><a href="automorphism_group.html">automorphism_group</a></td>
 <td>Generating set of the automorphism group of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="global_efficiency.html">average_local_efficiency</a></td>
@@ -171,6 +170,10 @@
 <tr><td style="width: 25%;"><a href="biconnected_components.html">biconnected_components</a></td>
 <td>Biconnected components</td></tr>
 <tr><td style="width: 25%;"><a href="sample_bipartite.html">bipartite</a></td>
+<td>Bipartite random graphs</td></tr>
+<tr><td style="width: 25%;"><a href="sample_bipartite_gnm.html">bipartite_gnm</a></td>
+<td>Bipartite random graphs</td></tr>
+<tr><td style="width: 25%;"><a href="sample_bipartite_gnm.html">bipartite_gnp</a></td>
 <td>Bipartite random graphs</td></tr>
 <tr><td style="width: 25%;"><a href="make_bipartite_graph.html">bipartite_graph</a></td>
 <td>Create a bipartite graph</td></tr>
@@ -216,9 +219,13 @@
 <tr><td style="width: 25%;"><a href="centr_eigen.html">centr_eigen</a></td>
 <td>Centralize a graph according to the eigenvector centrality of vertices</td></tr>
 <tr><td style="width: 25%;"><a href="centr_eigen_tmax.html">centr_eigen_tmax</a></td>
-<td>Theoretical maximum for betweenness centralization</td></tr>
+<td>Theoretical maximum for eigenvector centralization</td></tr>
 <tr><td style="width: 25%;"><a href="make_chordal_ring.html">chordal_ring</a></td>
 <td>Create an extended chordal ring graph</td></tr>
+<tr><td style="width: 25%;"><a href="sample_chung_lu.html">chung_lu</a></td>
+<td>Random graph with given expected degrees</td></tr>
+<tr><td style="width: 25%;"><a href="make_circulant.html">circulant</a></td>
+<td>Create a circulant graph</td></tr>
 <tr><td style="width: 25%;"><a href="sample_last_cit.html">cit_cit_types</a></td>
 <td>Random citation graphs</td></tr>
 <tr><td style="width: 25%;"><a href="sample_last_cit.html">cit_types</a></td>
@@ -307,12 +314,16 @@
 <td>Connected components of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="count_isomorphisms.html">count_isomorphisms</a></td>
 <td>Count the number of isomorphic mappings between two graphs</td></tr>
+<tr><td style="width: 25%;"><a href="which_multiple.html">count_loops</a></td>
+<td>Find the multiple or loop edges in a graph</td></tr>
 <tr><td style="width: 25%;"><a href="cliques.html">count_max_cliques</a></td>
 <td>Functions to find cliques, i.e. complete subgraphs in a graph</td></tr>
 <tr><td style="width: 25%;"><a href="count_motifs.html">count_motifs</a></td>
 <td>Graph motifs</td></tr>
 <tr><td style="width: 25%;"><a href="which_multiple.html">count_multiple</a></td>
 <td>Find the multiple or loop edges in a graph</td></tr>
+<tr><td style="width: 25%;"><a href="count_reachable.html">count_reachable</a></td>
+<td>Count reachable vertices</td></tr>
 <tr><td style="width: 25%;"><a href="count_subgraph_isomorphisms.html">count_subgraph_isomorphisms</a></td>
 <td>Count the isomorphic mappings between a graph and the subgraphs of another graph</td></tr>
 <tr><td style="width: 25%;"><a href="count_triangles.html">count_triangles</a></td>
@@ -434,7 +445,7 @@
 <tr><td style="width: 25%;"><a href="ego.html">ego_size</a></td>
 <td>Neighborhood of graph vertices</td></tr>
 <tr><td style="width: 25%;"><a href="eigen_centrality.html">eigen_centrality</a></td>
-<td>Find Eigenvector Centrality Scores of Network Positions</td></tr>
+<td>Eigenvector centrality of vertices</td></tr>
 <tr><td style="width: 25%;"><a href="embed_adjacency_matrix.html">embed_adjacency_matrix</a></td>
 <td>Spectral Embedding of Adjacency Matrices</td></tr>
 <tr><td style="width: 25%;"><a href="embed_laplacian_matrix.html">embed_laplacian_matrix</a></td>
@@ -458,6 +469,10 @@
 <td>Diameter of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="feedback_arc_set.html">feedback_arc_set</a></td>
 <td>Finding a feedback arc set in a graph</td></tr>
+<tr><td style="width: 25%;"><a href="feedback_vertex_set.html">feedback_vertex_set</a></td>
+<td>Finding a feedback vertex set in a graph</td></tr>
+<tr><td style="width: 25%;"><a href="find_cycle.html">find_cycle</a></td>
+<td>Finds a cycle in a graph, if there is one</td></tr>
 <tr><td style="width: 25%;"><a href="fit_hrg.html">fit_hrg</a></td>
 <td>Fit a hierarchical random graph model</td></tr>
 <tr><td style="width: 25%;"><a href="fit_power_law.html">fit_power_law</a></td>
@@ -478,19 +493,19 @@
 <td>Create a complete (full) citation graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_full_graph.html">full_graph</a></td>
 <td>Create a full graph</td></tr>
+<tr><td style="width: 25%;"><a href="make_full_multipartite.html">full_multipartite</a></td>
+<td>Create a full multipartite graph</td></tr>
 </table>
 
 <h2><a id="G">-- G --</a></h2>
 
 <table style="width: 100%;">
-<tr><td style="width: 25%;"><a href="ends.html">get.edge</a></td>
-<td>Incident vertices of some graph edges</td></tr>
-<tr><td style="width: 25%;"><a href="get.edge.ids.html">get.edge.ids</a></td>
-<td>Find the edge ids based on the incident vertices of the edges</td></tr>
 <tr><td style="width: 25%;"><a href="ends.html">get.edges</a></td>
 <td>Incident vertices of some graph edges</td></tr>
 <tr><td style="width: 25%;"><a href="diameter.html">get_diameter</a></td>
 <td>Diameter of a graph</td></tr>
+<tr><td style="width: 25%;"><a href="get_edge_ids.html">get_edge_ids</a></td>
+<td>Find the edge ids based on the incident vertices of the edges</td></tr>
 <tr><td style="width: 25%;"><a href="girth.html">girth</a></td>
 <td>Girth of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="global_efficiency.html">global_efficiency</a></td>
@@ -503,36 +518,14 @@
 <td>Generate random graphs according to the G(n,p) Erdős-Rényi model</td></tr>
 <tr><td style="width: 25%;"><a href="gorder.html">gorder</a></td>
 <td>Order (number of vertices) of a graph</td></tr>
-<tr><td style="width: 25%;"><a href="make_graph.html">graph</a></td>
-<td>Create an igraph graph from a list of edges, or a notable graph</td></tr>
-<tr><td style="width: 25%;"><a href="graph_from_atlas.html">graph.atlas</a></td>
-<td>Create a graph from the Graph Atlas</td></tr>
 <tr><td style="width: 25%;"><a href="graph_attr.html">graph.attributes</a></td>
 <td>Graph attributes of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="graph_attr-set.html">graph.attributes&lt;-</a></td>
 <td>Set all or some graph attributes</td></tr>
-<tr><td style="width: 25%;"><a href="make_bipartite_graph.html">graph.bipartite</a></td>
-<td>Create a bipartite graph</td></tr>
 <tr><td style="width: 25%;"><a href="count_isomorphisms.html">graph.count.isomorphisms.vf2</a></td>
 <td>Count the number of isomorphic mappings between two graphs</td></tr>
 <tr><td style="width: 25%;"><a href="count_subgraph_isomorphisms.html">graph.count.subisomorphisms.vf2</a></td>
 <td>Count the isomorphic mappings between a graph and the subgraphs of another graph</td></tr>
-<tr><td style="width: 25%;"><a href="make_de_bruijn_graph.html">graph.de.bruijn</a></td>
-<td>De Bruijn graphs</td></tr>
-<tr><td style="width: 25%;"><a href="make_empty_graph.html">graph.empty</a></td>
-<td>A graph with no edges</td></tr>
-<tr><td style="width: 25%;"><a href="make_chordal_ring.html">graph.extended.chordal.ring</a></td>
-<td>Create an extended chordal ring graph</td></tr>
-<tr><td style="width: 25%;"><a href="make_graph.html">graph.famous</a></td>
-<td>Create an igraph graph from a list of edges, or a notable graph</td></tr>
-<tr><td style="width: 25%;"><a href="graph_from_literal.html">graph.formula</a></td>
-<td>Creating (small) graphs via a simple interface</td></tr>
-<tr><td style="width: 25%;"><a href="make_full_graph.html">graph.full</a></td>
-<td>Create a full graph</td></tr>
-<tr><td style="width: 25%;"><a href="make_full_bipartite_graph.html">graph.full.bipartite</a></td>
-<td>Create a full bipartite graph</td></tr>
-<tr><td style="width: 25%;"><a href="make_full_citation_graph.html">graph.full.citation</a></td>
-<td>Create a complete (full) citation graph</td></tr>
 <tr><td style="width: 25%;"><a href="isomorphisms.html">graph.get.isomorphisms.vf2</a></td>
 <td>Calculate all isomorphic mappings between the vertices of two graphs</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph_isomorphisms.html">graph.get.subisomorphisms.vf2</a></td>
@@ -549,22 +542,10 @@
 <td>Decide if two graphs are isomorphic</td></tr>
 <tr><td style="width: 25%;"><a href="isomorphic.html">graph.isomorphic.vf2</a></td>
 <td>Decide if two graphs are isomorphic</td></tr>
-<tr><td style="width: 25%;"><a href="make_kautz_graph.html">graph.kautz</a></td>
-<td>Kautz graphs</td></tr>
-<tr><td style="width: 25%;"><a href="make_lattice.html">graph.lattice</a></td>
-<td>Create a lattice graph</td></tr>
-<tr><td style="width: 25%;"><a href="graph_from_lcf.html">graph.lcf</a></td>
-<td>Creating a graph from LCF notation</td></tr>
-<tr><td style="width: 25%;"><a href="make_ring.html">graph.ring</a></td>
-<td>Create a ring graph</td></tr>
-<tr><td style="width: 25%;"><a href="make_star.html">graph.star</a></td>
-<td>Create a star graph, a tree with n vertices and n - 1 leaves</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph_isomorphic.html">graph.subisomorphic.lad</a></td>
 <td>Decide if a graph is subgraph isomorphic to another one</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph_isomorphic.html">graph.subisomorphic.vf2</a></td>
 <td>Decide if a graph is subgraph isomorphic to another one</td></tr>
-<tr><td style="width: 25%;"><a href="make_tree.html">graph.tree</a></td>
-<td>Create tree graphs</td></tr>
 <tr><td style="width: 25%;"><a href="graphlet_basis.html">graphlets</a></td>
 <td>Graphlet decomposition of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="graphlet_basis.html">graphlet_basis</a></td>
@@ -583,6 +564,8 @@
 <td>Set all or some graph attributes</td></tr>
 <tr><td style="width: 25%;"><a href="graph_attr_names.html">graph_attr_names</a></td>
 <td>List names of graph attributes</td></tr>
+<tr><td style="width: 25%;"><a href="graph_center.html">graph_center</a></td>
+<td>Central vertices of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="graph_from_adjacency_matrix.html">graph_from_adjacency_matrix</a></td>
 <td>Create graphs from adjacency matrices</td></tr>
 <tr><td style="width: 25%;"><a href="graph_from_adj_list.html">graph_from_adj_list</a></td>
@@ -642,6 +625,8 @@
 <td>Sample the hierarchical stochastic block model</td></tr>
 <tr><td style="width: 25%;"><a href="cohesive_blocks.html">hierarchy</a></td>
 <td>Calculate Cohesive Blocks</td></tr>
+<tr><td style="width: 25%;"><a href="hits_scores.html">hits_scores</a></td>
+<td>Kleinberg's hub and authority centrality scores.</td></tr>
 <tr><td style="width: 25%;"><a href="hrg.html">hrg</a></td>
 <td>Create a hierarchical random graph from an igraph graph</td></tr>
 <tr><td style="width: 25%;"><a href="hrg-methods.html">hrg-methods</a></td>
@@ -649,7 +634,7 @@
 <tr><td style="width: 25%;"><a href="hrg_tree.html">hrg_tree</a></td>
 <td>Create an igraph graph from a hierarchical random graph model</td></tr>
 <tr><td style="width: 25%;"><a href="hub_score.html">hub_score</a></td>
-<td>Kleinberg's hub and authority centrality scores.</td></tr>
+<td>Kleinberg's authority centrality scores.</td></tr>
 </table>
 
 <h2><a id="I">-- I --</a></h2>
@@ -691,22 +676,18 @@
 <td>Drawing graphs</td></tr>
 <tr><td style="width: 25%;"><a href="shapes.html">igraph.vertex.shapes</a></td>
 <td>Various vertex shapes when plotting igraph graphs</td></tr>
-<tr><td style="width: 25%;"><a href="igraph_demo.html">igraph_demo</a></td>
-<td>Run igraph demos, step by step</td></tr>
 <tr><td style="width: 25%;"><a href="igraph_options.html">igraph_opt</a></td>
 <td>Parameters for the igraph package</td></tr>
 <tr><td style="width: 25%;"><a href="igraph_options.html">igraph_options</a></td>
 <td>Parameters for the igraph package</td></tr>
-<tr><td style="width: 25%;"><a href="igraph_test.html">igraph_test</a></td>
-<td>Run package tests</td></tr>
-<tr><td style="width: 25%;"><a href="igraph_version.html">igraph_version</a></td>
-<td>Query igraph's version string</td></tr>
 <tr><td style="width: 25%;"><a href="incident.html">incident</a></td>
 <td>Incident edges of a vertex in a graph</td></tr>
 <tr><td style="width: 25%;"><a href="incident_edges.html">incident_edges</a></td>
 <td>Incident edges of multiple vertices in a graph</td></tr>
 <tr><td style="width: 25%;"><a href="indent_print.html">indent_print</a></td>
 <td>Indent a printout</td></tr>
+<tr><td style="width: 25%;"><a href="ivs.html">independence_number</a></td>
+<td>Independent vertex sets</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph.html">induced_subgraph</a></td>
 <td>Subgraph of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="intersection.html">intersection</a></td>
@@ -717,6 +698,8 @@
 <td>Intersection of edge sequences</td></tr>
 <tr><td style="width: 25%;"><a href="intersection.igraph.vs.html">intersection.igraph.vs</a></td>
 <td>Intersection of vertex sequences</td></tr>
+<tr><td style="width: 25%;"><a href="invalidate_cache.html">invalidate_cache</a></td>
+<td>Invalidate the cache of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="layout_in_circle.html">in_circle</a></td>
 <td>Graph layout with vertices on a circle.</td></tr>
 <tr><td style="width: 25%;"><a href="isomorphic.html">isomorphic</a></td>
@@ -733,6 +716,10 @@
 <td>Checks whether the graph has a vertex attribute called 'type'.</td></tr>
 <tr><td style="width: 25%;"><a href="is_chordal.html">is_chordal</a></td>
 <td>Chordality of a graph</td></tr>
+<tr><td style="width: 25%;"><a href="cliques.html">is_clique</a></td>
+<td>Functions to find cliques, i.e. complete subgraphs in a graph</td></tr>
+<tr><td style="width: 25%;"><a href="is_complete.html">is_complete</a></td>
+<td>Is this a complete graph?</td></tr>
 <tr><td style="width: 25%;"><a href="components.html">is_connected</a></td>
 <td>Connected components of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="is_dag.html">is_dag</a></td>
@@ -751,6 +738,8 @@
 <td>Is this object an igraph graph?</td></tr>
 <tr><td style="width: 25%;"><a href="isomorphic.html">is_isomorphic_to</a></td>
 <td>Decide if two graphs are isomorphic</td></tr>
+<tr><td style="width: 25%;"><a href="ivs.html">is_ivs</a></td>
+<td>Independent vertex sets</td></tr>
 <tr><td style="width: 25%;"><a href="matching.html">is_matching</a></td>
 <td>Matching</td></tr>
 <tr><td style="width: 25%;"><a href="matching.html">is_max_matching</a></td>
@@ -762,7 +751,7 @@
 <tr><td style="width: 25%;"><a href="is_printer_callback.html">is_printer_callback</a></td>
 <td>Is this a printer callback?</td></tr>
 <tr><td style="width: 25%;"><a href="is_separator.html">is_separator</a></td>
-<td>Vertex separators</td></tr>
+<td>Check whether removing this set of vertices would disconnect the graph.</td></tr>
 <tr><td style="width: 25%;"><a href="simplify.html">is_simple</a></td>
 <td>Simple graphs</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph_isomorphic.html">is_subgraph_isomorphic_to</a></td>
@@ -809,26 +798,6 @@
 <td>Create a lattice graph</td></tr>
 <tr><td style="width: 25%;"><a href="layout_.html">layout</a></td>
 <td>Graph layouts</td></tr>
-<tr><td style="width: 25%;"><a href="layout.deprecated.html">layout.circle</a></td>
-<td>Deprecated layout functions</td></tr>
-<tr><td style="width: 25%;"><a href="layout.deprecated.html">layout.fruchterman.reingold</a></td>
-<td>Deprecated layout functions</td></tr>
-<tr><td style="width: 25%;"><a href="layout.fruchterman.reingold.grid.html">layout.fruchterman.reingold.grid</a></td>
-<td>Grid Fruchterman-Reingold layout, this was removed from igraph</td></tr>
-<tr><td style="width: 25%;"><a href="layout.deprecated.html">layout.kamada.kawai</a></td>
-<td>Deprecated layout functions</td></tr>
-<tr><td style="width: 25%;"><a href="layout.deprecated.html">layout.lgl</a></td>
-<td>Deprecated layout functions</td></tr>
-<tr><td style="width: 25%;"><a href="layout.deprecated.html">layout.random</a></td>
-<td>Deprecated layout functions</td></tr>
-<tr><td style="width: 25%;"><a href="layout.deprecated.html">layout.reingold.tilford</a></td>
-<td>Deprecated layout functions</td></tr>
-<tr><td style="width: 25%;"><a href="layout.deprecated.html">layout.sphere</a></td>
-<td>Deprecated layout functions</td></tr>
-<tr><td style="width: 25%;"><a href="layout.spring.html">layout.spring</a></td>
-<td>Spring layout, this was removed from igraph</td></tr>
-<tr><td style="width: 25%;"><a href="layout.svd.html">layout.svd</a></td>
-<td>SVD layout, this was removed from igraph</td></tr>
 <tr><td style="width: 25%;"><a href="layout_.html">layout_</a></td>
 <td>Graph layouts</td></tr>
 <tr><td style="width: 25%;"><a href="layout_as_bipartite.html">layout_as_bipartite</a></td>
@@ -841,8 +810,12 @@
 <td>Merging graph layouts</td></tr>
 <tr><td style="width: 25%;"><a href="layout_in_circle.html">layout_in_circle</a></td>
 <td>Graph layout with vertices on a circle.</td></tr>
+<tr><td style="width: 25%;"><a href="layout_modifier.html">layout_modifier</a></td>
+<td>Create a layout modifier</td></tr>
 <tr><td style="width: 25%;"><a href="layout_nicely.html">layout_nicely</a></td>
 <td>Choose an appropriate graph layout algorithm automatically</td></tr>
+<tr><td style="width: 25%;"><a href="layout_on_grid.html">layout_on_grid</a></td>
+<td>Simple grid layout</td></tr>
 <tr><td style="width: 25%;"><a href="layout_on_sphere.html">layout_on_sphere</a></td>
 <td>Graph layout with vertices on the surface of a sphere</td></tr>
 <tr><td style="width: 25%;"><a href="layout_randomly.html">layout_randomly</a></td>
@@ -871,8 +844,6 @@
 <td>Functions to deal with the result of network community detection</td></tr>
 <tr><td style="width: 25%;"><a href="read_graph.html">LGL</a></td>
 <td>Reading foreign file formats</td></tr>
-<tr><td style="width: 25%;"><a href="make_line_graph.html">line.graph</a></td>
-<td>Line graph of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_line_graph.html">line_graph</a></td>
 <td>Line graph of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="global_efficiency.html">local_efficiency</a></td>
@@ -890,6 +861,8 @@
 <td>Create a bipartite graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_chordal_ring.html">make_chordal_ring</a></td>
 <td>Create an extended chordal ring graph</td></tr>
+<tr><td style="width: 25%;"><a href="make_circulant.html">make_circulant</a></td>
+<td>Create a circulant graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_clusters.html">make_clusters</a></td>
 <td>Creates a communities object.</td></tr>
 <tr><td style="width: 25%;"><a href="make_de_bruijn_graph.html">make_de_bruijn_graph</a></td>
@@ -908,6 +881,8 @@
 <td>Create a complete (full) citation graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_full_graph.html">make_full_graph</a></td>
 <td>Create a full graph</td></tr>
+<tr><td style="width: 25%;"><a href="make_full_multipartite.html">make_full_multipartite</a></td>
+<td>Create a full multipartite graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_graph.html">make_graph</a></td>
 <td>Create an igraph graph from a list of edges, or a notable graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_kautz_graph.html">make_kautz_graph</a></td>
@@ -924,12 +899,14 @@
 <td>Create a star graph, a tree with n vertices and n - 1 leaves</td></tr>
 <tr><td style="width: 25%;"><a href="make_tree.html">make_tree</a></td>
 <td>Create tree graphs</td></tr>
+<tr><td style="width: 25%;"><a href="make_turan.html">make_turan</a></td>
+<td>Create a Turán graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_graph.html">make_undirected_graph</a></td>
 <td>Create an igraph graph from a list of edges, or a notable graph</td></tr>
+<tr><td style="width: 25%;"><a href="make_wheel.html">make_wheel</a></td>
+<td>Create a wheel graph</td></tr>
 <tr><td style="width: 25%;"><a href="match_vertices.html">match_vertices</a></td>
 <td>Match Graphs given a seeding of vertex correspondences</td></tr>
-<tr><td style="width: 25%;"><a href="ivs.html">maximal_ivs</a></td>
-<td>Independent vertex sets</td></tr>
 <tr><td style="width: 25%;"><a href="matching.html">max_bipartite_match</a></td>
 <td>Matching</td></tr>
 <tr><td style="width: 25%;"><a href="max_cardinality.html">max_cardinality</a></td>
@@ -938,8 +915,14 @@
 <td>Functions to find cliques, i.e. complete subgraphs in a graph</td></tr>
 <tr><td style="width: 25%;"><a href="cohesive_blocks.html">max_cohesion</a></td>
 <td>Calculate Cohesive Blocks</td></tr>
+<tr><td style="width: 25%;"><a href="degree.html">max_degree</a></td>
+<td>Degree and degree distribution of the vertices</td></tr>
 <tr><td style="width: 25%;"><a href="max_flow.html">max_flow</a></td>
 <td>Maximum flow in a graph</td></tr>
+<tr><td style="width: 25%;"><a href="ivs.html">max_ivs</a></td>
+<td>Independent vertex sets</td></tr>
+<tr><td style="width: 25%;"><a href="degree.html">mean_degree</a></td>
+<td>Degree and degree distribution of the vertices</td></tr>
 <tr><td style="width: 25%;"><a href="distances.html">mean_distance</a></td>
 <td>Shortest (directed or undirected) paths between vertices</td></tr>
 <tr><td style="width: 25%;"><a href="sir.html">median.sir</a></td>
@@ -990,6 +973,8 @@
 <h2><a id="O">-- O --</a></h2>
 
 <table style="width: 100%;">
+<tr><td style="width: 25%;"><a href="layout_on_grid.html">on_grid</a></td>
+<td>Simple grid layout</td></tr>
 <tr><td style="width: 25%;"><a href="layout_on_sphere.html">on_sphere</a></td>
 <td>Graph layout with vertices on the surface of a sphere</td></tr>
 </table>
@@ -1013,6 +998,8 @@
 <td>Permute the vertices of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="cohesive_blocks.html">plot.cohesiveBlocks</a></td>
 <td>Calculate Cohesive Blocks</td></tr>
+<tr><td style="width: 25%;"><a href="plot.common.html">plot.common</a></td>
+<td>Drawing graphs</td></tr>
 <tr><td style="width: 25%;"><a href="communities.html">plot.communities</a></td>
 <td>Functions to deal with the result of network community detection</td></tr>
 <tr><td style="width: 25%;"><a href="plot.igraph.html">plot.graph</a></td>
@@ -1116,6 +1103,12 @@
 <td>Trait-based random generation</td></tr>
 <tr><td style="width: 25%;"><a href="sample_bipartite.html">sample_bipartite</a></td>
 <td>Bipartite random graphs</td></tr>
+<tr><td style="width: 25%;"><a href="sample_bipartite_gnm.html">sample_bipartite_gnm</a></td>
+<td>Bipartite random graphs</td></tr>
+<tr><td style="width: 25%;"><a href="sample_bipartite_gnm.html">sample_bipartite_gnp</a></td>
+<td>Bipartite random graphs</td></tr>
+<tr><td style="width: 25%;"><a href="sample_chung_lu.html">sample_chung_lu</a></td>
+<td>Random graph with given expected degrees</td></tr>
 <tr><td style="width: 25%;"><a href="sample_last_cit.html">sample_cit_cit_types</a></td>
 <td>Random citation graphs</td></tr>
 <tr><td style="width: 25%;"><a href="sample_last_cit.html">sample_cit_types</a></td>
@@ -1194,6 +1187,8 @@
 <td>Set a graph attribute</td></tr>
 <tr><td style="width: 25%;"><a href="set_vertex_attr.html">set_vertex_attr</a></td>
 <td>Set vertex attributes</td></tr>
+<tr><td style="width: 25%;"><a href="set_vertex_attrs.html">set_vertex_attrs</a></td>
+<td>Set multiple vertex attributes</td></tr>
 <tr><td style="width: 25%;"><a href="shapes.html">shapes</a></td>
 <td>Various vertex shapes when plotting igraph graphs</td></tr>
 <tr><td style="width: 25%;"><a href="shapes.html">shape_noclip</a></td>
@@ -1206,12 +1201,8 @@
 <td>Functions to deal with the result of network community detection</td></tr>
 <tr><td style="width: 25%;"><a href="similarity.html">similarity</a></td>
 <td>Similarity measures of two vertices</td></tr>
-<tr><td style="width: 25%;"><a href="similarity.html">similarity.dice</a></td>
-<td>Similarity measures of two vertices</td></tr>
-<tr><td style="width: 25%;"><a href="similarity.html">similarity.invlogweighted</a></td>
-<td>Similarity measures of two vertices</td></tr>
-<tr><td style="width: 25%;"><a href="similarity.html">similarity.jaccard</a></td>
-<td>Similarity measures of two vertices</td></tr>
+<tr><td style="width: 25%;"><a href="simple_cycles.html">simple_cycles</a></td>
+<td>Finds all simple cycles in a graph.</td></tr>
 <tr><td style="width: 25%;"><a href="simplified.html">simplified</a></td>
 <td>Constructor modifier to drop multiple and loop edges</td></tr>
 <tr><td style="width: 25%;"><a href="simplify.html">simplify</a></td>
@@ -1244,10 +1235,10 @@
 <td>In- or out- component of a vertex</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph.html">subgraph</a></td>
 <td>Subgraph of a graph</td></tr>
-<tr><td style="width: 25%;"><a href="subgraph.html">subgraph.edges</a></td>
-<td>Subgraph of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph_centrality.html">subgraph_centrality</a></td>
 <td>Find subgraph centrality scores of network positions</td></tr>
+<tr><td style="width: 25%;"><a href="subgraph.html">subgraph_from_edges</a></td>
+<td>Subgraph of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph_isomorphic.html">subgraph_isomorphic</a></td>
 <td>Decide if a graph is subgraph isomorphic to another one</td></tr>
 <tr><td style="width: 25%;"><a href="subgraph_isomorphisms.html">subgraph_isomorphisms</a></td>
@@ -1269,8 +1260,6 @@
 <td>SIR model on graphs</td></tr>
 <tr><td style="width: 25%;"><a href="sir.html">time_bins.sir</a></td>
 <td>SIR model on graphs</td></tr>
-<tr><td style="width: 25%;"><a href="tkigraph.html">tkigraph</a></td>
-<td>Experimental basic igraph GUI</td></tr>
 <tr><td style="width: 25%;"><a href="tkplot.html">tkplot</a></td>
 <td>Interactive plotting of graphs</td></tr>
 <tr><td style="width: 25%;"><a href="tkplot.html">tk_canvas</a></td>
@@ -1301,6 +1290,8 @@
 <td>Graph generation based on different vertex types</td></tr>
 <tr><td style="width: 25%;"><a href="sample_traits_callaway.html">traits_callaway</a></td>
 <td>Graph generation based on different vertex types</td></tr>
+<tr><td style="width: 25%;"><a href="transitive_closure.html">transitive_closure</a></td>
+<td>Transitive closure of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="transitivity.html">transitivity</a></td>
 <td>Transitivity of a graph</td></tr>
 <tr><td style="width: 25%;"><a href="make_tree.html">tree</a></td>
@@ -1309,6 +1300,8 @@
 <td>Triad census, subgraphs with three vertices</td></tr>
 <tr><td style="width: 25%;"><a href="count_triangles.html">triangles</a></td>
 <td>Find triangles in graphs</td></tr>
+<tr><td style="width: 25%;"><a href="make_turan.html">turan</a></td>
+<td>Create a Turán graph</td></tr>
 </table>
 
 <h2><a id="U">-- U --</a></h2>
@@ -1376,6 +1369,8 @@
 <td>Functions to find weighted cliques, i.e. vertex-weighted complete subgraphs in a graph</td></tr>
 <tr><td style="width: 25%;"><a href="cliques.html">weighted_clique_num</a></td>
 <td>Functions to find cliques, i.e. complete subgraphs in a graph</td></tr>
+<tr><td style="width: 25%;"><a href="make_wheel.html">wheel</a></td>
+<td>Create a wheel graph</td></tr>
 <tr><td style="width: 25%;"><a href="which_multiple.html">which_loop</a></td>
 <td>Find the multiple or loop edges in a graph</td></tr>
 <tr><td style="width: 25%;"><a href="which_multiple.html">which_multiple</a></td>
@@ -1461,10 +1456,6 @@
 <td>'.data' and '.env' pronouns</td></tr>
 <tr><td style="width: 25%;"><a href="dot-data.html">.env</a></td>
 <td>'.data' and '.env' pronouns</td></tr>
-<tr><td style="width: 25%;"><a href="console.html">.igraph.progress</a></td>
-<td>The igraph console</td></tr>
-<tr><td style="width: 25%;"><a href="console.html">.igraph.status</a></td>
-<td>The igraph console</td></tr>
 <tr><td style="width: 25%;"><a href="sub-.igraph.html">[.igraph</a></td>
 <td>Query and manipulate a graph as it were an adjacency matrix</td></tr>
 <tr><td style="width: 25%;"><a href="igraph-es-indexing.html">[.igraph.es</a></td>

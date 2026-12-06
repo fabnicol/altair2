@@ -1,5 +1,5 @@
 Package: R.utils
-Version: 2.12.3
+Version: 2.13.0
 Depends: R (>= 2.14.0), R.oo
 Imports: methods, utils, tools, R.methodsS3
 Suggests: datasets, digest (>= 0.6.10)
@@ -15,7 +15,12 @@ URL: https://henrikbengtsson.github.io/R.utils/,
         https://github.com/HenrikBengtsson/R.utils
 BugReports: https://github.com/HenrikBengtsson/R.utils/issues
 NeedsCompilation: no
-Packaged: 2023-11-17 05:13:25 UTC; henrik
+Packaged: 2025-02-24 19:44:20 UTC; henrik
 Repository: CRAN
-Date/Publication: 2023-11-18 01:00:02 UTC
-Built: R 4.4.1; ; 2024-07-29 00:42:38 UTC; windows
+Date/Publication: 2025-02-24 21:20:02 UTC
+Built: R 4.6.2; ; 2026-11-23 11:41:00 UTC; windows
+RemoteType: standard
+RemotePkgRef: R.utils
+RemoteRef: R.utils
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 2.13.0

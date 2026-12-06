@@ -49,7 +49,7 @@ overflow: visible;
 </style>
 <style type="text/css" data-origin="pandoc">
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -60,7 +60,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -413,42 +413,56 @@ the transformer categories.</p>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>) <span class="sc">%&gt;%</span></span>
 <span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>  purrr<span class="sc">::</span><span class="fu">set_names</span>(levels)</span>
 <span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt; $space</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;remove_space_before_closing_paren&quot;  &quot;remove_space_before_opening_paren&quot; </span></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;  [3] &quot;add_space_after_for_if_while&quot;       &quot;remove_space_before_comma&quot;         </span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;  [5] &quot;style_space_around_math_token&quot;      &quot;style_space_around_tilde&quot;          </span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;spacing_around_op&quot;                  &quot;remove_space_after_opening_paren&quot;  </span></span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;remove_space_after_excl&quot;            &quot;set_space_after_bang_bang&quot;         </span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; [11] &quot;remove_space_before_dollar&quot;         &quot;remove_space_after_fun_dec&quot;        </span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; [13] &quot;remove_space_around_colons&quot;         &quot;start_comments_with_space&quot;         </span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; [15] &quot;remove_space_after_unary_pm_nested&quot; &quot;spacing_before_comments&quot;           </span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; [17] &quot;set_space_between_levels&quot;           &quot;set_space_between_eq_sub_and_comma&quot;</span></span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; [19] &quot;set_space_in_curly_curly&quot;          </span></span>
-<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; $line_break</span></span>
-<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;set_line_break_around_comma_and_or&quot;                </span></span>
-<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt;  [2] &quot;set_line_break_after_assignment&quot;                   </span></span>
-<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#&gt;  [3] &quot;set_line_break_before_curly_opening&quot;               </span></span>
-<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a><span class="co">#&gt;  [4] &quot;remove_line_break_before_round_closing_after_curly&quot;</span></span>
-<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co">#&gt;  [5] &quot;remove_line_breaks_in_fun_dec&quot;                     </span></span>
-<span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a><span class="co">#&gt;  [6] &quot;style_line_break_around_curly&quot;                     </span></span>
-<span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;set_line_break_around_curly_curly&quot;                 </span></span>
-<span id="cb4-28"><a href="#cb4-28" tabindex="-1"></a><span class="co">#&gt;  [8] &quot;set_line_break_before_closing_call&quot;                </span></span>
-<span id="cb4-29"><a href="#cb4-29" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;set_line_break_after_opening_if_call_is_multi_line&quot;</span></span>
-<span id="cb4-30"><a href="#cb4-30" tabindex="-1"></a><span class="co">#&gt; [10] &quot;remove_line_break_in_fun_call&quot;                     </span></span>
-<span id="cb4-31"><a href="#cb4-31" tabindex="-1"></a><span class="co">#&gt; [11] &quot;add_line_break_after_pipe&quot;                         </span></span>
-<span id="cb4-32"><a href="#cb4-32" tabindex="-1"></a><span class="co">#&gt; [12] &quot;set_line_break_after_ggplot2_plus&quot;                 </span></span>
-<span id="cb4-33"><a href="#cb4-33" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb4-34"><a href="#cb4-34" tabindex="-1"></a><span class="co">#&gt; $indention</span></span>
-<span id="cb4-35"><a href="#cb4-35" tabindex="-1"></a><span class="co">#&gt; [1] &quot;indent_braces&quot;                &quot;unindent_fun_dec&quot;            </span></span>
-<span id="cb4-36"><a href="#cb4-36" tabindex="-1"></a><span class="co">#&gt; [3] &quot;indent_op&quot;                    &quot;indent_eq_sub&quot;               </span></span>
-<span id="cb4-37"><a href="#cb4-37" tabindex="-1"></a><span class="co">#&gt; [5] &quot;indent_without_paren&quot;         &quot;update_indention_ref_fun_dec&quot;</span></span>
-<span id="cb4-38"><a href="#cb4-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb4-39"><a href="#cb4-39" tabindex="-1"></a><span class="co">#&gt; $token</span></span>
-<span id="cb4-40"><a href="#cb4-40" tabindex="-1"></a><span class="co">#&gt; [1] &quot;fix_quotes&quot;                                    </span></span>
-<span id="cb4-41"><a href="#cb4-41" tabindex="-1"></a><span class="co">#&gt; [2] &quot;force_assignment_op&quot;                           </span></span>
-<span id="cb4-42"><a href="#cb4-42" tabindex="-1"></a><span class="co">#&gt; [3] &quot;resolve_semicolon&quot;                             </span></span>
-<span id="cb4-43"><a href="#cb4-43" tabindex="-1"></a><span class="co">#&gt; [4] &quot;add_brackets_in_pipe&quot;                          </span></span>
-<span id="cb4-44"><a href="#cb4-44" tabindex="-1"></a><span class="co">#&gt; [5] &quot;wrap_if_else_while_for_fun_multi_line_in_curly&quot;</span></span></code></pre></div>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;remove_space_before_closing_paren&quot;         </span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;  [2] &quot;remove_space_before_opening_paren&quot;         </span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;  [3] &quot;add_space_after_for_if_while&quot;              </span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;  [4] &quot;remove_space_before_comma&quot;                 </span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt;  [5] &quot;style_space_around_math_token&quot;             </span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt;  [6] &quot;style_space_around_tilde&quot;                  </span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;spacing_around_op&quot;                         </span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt;  [8] &quot;remove_space_after_opening_paren&quot;          </span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;remove_space_after_excl&quot;                   </span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; [10] &quot;set_space_after_bang_bang&quot;                 </span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; [11] &quot;remove_space_around_dollar&quot;                </span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; [12] &quot;remove_space_after_function_declaration&quot;   </span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; [13] &quot;remove_space_around_colons&quot;                </span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt; [14] &quot;start_comments_with_space&quot;                 </span></span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#&gt; [15] &quot;remove_space_after_unary_plus_minus_nested&quot;</span></span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a><span class="co">#&gt; [16] &quot;spacing_before_comments&quot;                   </span></span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co">#&gt; [17] &quot;set_space_between_levels&quot;                  </span></span>
+<span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a><span class="co">#&gt; [18] &quot;set_space_between_eq_sub_and_comma&quot;        </span></span>
+<span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a><span class="co">#&gt; [19] &quot;set_space_in_curly&quot;                        </span></span>
+<span id="cb4-28"><a href="#cb4-28" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-29"><a href="#cb4-29" tabindex="-1"></a><span class="co">#&gt; $line_break</span></span>
+<span id="cb4-30"><a href="#cb4-30" tabindex="-1"></a><span class="co">#&gt;  [1] &quot;remove_empty_lines_after_opening_and_before_closing_braces&quot;</span></span>
+<span id="cb4-31"><a href="#cb4-31" tabindex="-1"></a><span class="co">#&gt;  [2] &quot;set_line_break_around_comma_and_or&quot;                        </span></span>
+<span id="cb4-32"><a href="#cb4-32" tabindex="-1"></a><span class="co">#&gt;  [3] &quot;set_line_break_after_assignment&quot;                           </span></span>
+<span id="cb4-33"><a href="#cb4-33" tabindex="-1"></a><span class="co">#&gt;  [4] &quot;set_line_break_before_curly_opening&quot;                       </span></span>
+<span id="cb4-34"><a href="#cb4-34" tabindex="-1"></a><span class="co">#&gt;  [5] &quot;remove_line_break_before_round_closing_after_curly&quot;        </span></span>
+<span id="cb4-35"><a href="#cb4-35" tabindex="-1"></a><span class="co">#&gt;  [6] &quot;remove_line_breaks_in_function_declaration&quot;                </span></span>
+<span id="cb4-36"><a href="#cb4-36" tabindex="-1"></a><span class="co">#&gt;  [7] &quot;set_line_breaks_between_top_level_exprs&quot;                   </span></span>
+<span id="cb4-37"><a href="#cb4-37" tabindex="-1"></a><span class="co">#&gt;  [8] &quot;style_line_break_around_curly&quot;                             </span></span>
+<span id="cb4-38"><a href="#cb4-38" tabindex="-1"></a><span class="co">#&gt;  [9] &quot;set_line_break_around_curly_curly&quot;                         </span></span>
+<span id="cb4-39"><a href="#cb4-39" tabindex="-1"></a><span class="co">#&gt; [10] &quot;set_line_break_before_closing_call&quot;                        </span></span>
+<span id="cb4-40"><a href="#cb4-40" tabindex="-1"></a><span class="co">#&gt; [11] &quot;set_line_break_after_opening_if_call_is_multi_line&quot;        </span></span>
+<span id="cb4-41"><a href="#cb4-41" tabindex="-1"></a><span class="co">#&gt; [12] &quot;remove_line_break_in_fun_call&quot;                             </span></span>
+<span id="cb4-42"><a href="#cb4-42" tabindex="-1"></a><span class="co">#&gt; [13] &quot;add_line_break_after_pipe&quot;                                 </span></span>
+<span id="cb4-43"><a href="#cb4-43" tabindex="-1"></a><span class="co">#&gt; [14] &quot;set_line_break_after_ggplot2_plus&quot;                         </span></span>
+<span id="cb4-44"><a href="#cb4-44" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-45"><a href="#cb4-45" tabindex="-1"></a><span class="co">#&gt; $indention</span></span>
+<span id="cb4-46"><a href="#cb4-46" tabindex="-1"></a><span class="co">#&gt; [1] &quot;indent_braces&quot;                                  </span></span>
+<span id="cb4-47"><a href="#cb4-47" tabindex="-1"></a><span class="co">#&gt; [2] &quot;unindent_function_declaration&quot;                  </span></span>
+<span id="cb4-48"><a href="#cb4-48" tabindex="-1"></a><span class="co">#&gt; [3] &quot;indent_op&quot;                                      </span></span>
+<span id="cb4-49"><a href="#cb4-49" tabindex="-1"></a><span class="co">#&gt; [4] &quot;indent_eq_sub&quot;                                  </span></span>
+<span id="cb4-50"><a href="#cb4-50" tabindex="-1"></a><span class="co">#&gt; [5] &quot;indent_without_paren&quot;                           </span></span>
+<span id="cb4-51"><a href="#cb4-51" tabindex="-1"></a><span class="co">#&gt; [6] &quot;update_indention_reference_function_declaration&quot;</span></span>
+<span id="cb4-52"><a href="#cb4-52" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-53"><a href="#cb4-53" tabindex="-1"></a><span class="co">#&gt; $token</span></span>
+<span id="cb4-54"><a href="#cb4-54" tabindex="-1"></a><span class="co">#&gt; [1] &quot;fix_quotes&quot;                                         </span></span>
+<span id="cb4-55"><a href="#cb4-55" tabindex="-1"></a><span class="co">#&gt; [2] &quot;force_assignment_op&quot;                                </span></span>
+<span id="cb4-56"><a href="#cb4-56" tabindex="-1"></a><span class="co">#&gt; [3] &quot;resolve_semicolon&quot;                                  </span></span>
+<span id="cb4-57"><a href="#cb4-57" tabindex="-1"></a><span class="co">#&gt; [4] &quot;add_brackets_in_pipe&quot;                               </span></span>
+<span id="cb4-58"><a href="#cb4-58" tabindex="-1"></a><span class="co">#&gt; [5] &quot;wrap_if_else_while_for_function_multi_line_in_curly&quot;</span></span></code></pre></div>
 <p>Spotted the rule we want to get rid of? It’s under <code>token</code>
 and it’s called <code>force_assignment_op</code>. I agree, we could have
 chosen a better name. If you are not sure if you can guess from the name
@@ -462,7 +476,7 @@ declaration of this (unexported) function.</p>
 <span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt;     pd$text[to_replace] &lt;- &quot;&lt;-&quot;</span></span>
 <span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt;     pd</span></span>
 <span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="co">#&gt; }</span></span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x14b9fb4c0&gt;</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x128ea0420&gt;</span></span>
 <span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a><span class="co">#&gt; &lt;environment: namespace:styler&gt;</span></span></code></pre></div>
 <p>Next, you simply set that element to <code>NULL</code>.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>transformers<span class="sc">$</span>token<span class="sc">$</span>force_assignment_op <span class="ot">&lt;-</span> <span class="cn">NULL</span></span></code></pre></div>

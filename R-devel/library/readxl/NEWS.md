@@ -1,3 +1,35 @@
+# readxl 1.6.0
+
+* readxl embeds libxls v1.6.4, with release notes at <https://github.com/libxls/libxls/releases/tag/v1.6.4>. This version of libxls fixes several vulnerabilities, including [CVE-2026-26824](https://www.cve.org/CVERecord?id=CVE-2026-26824), [CVE-2026-26825](https://www.cve.org/CVERecord?id=CVE-2026-26825), [CVE-2026-79591](https://www.cve.org/CVERecord?id=CVE-2026-79591), and [CVE-2026-79592](https://www.cve.org/CVERecord?id=CVE-2026-79592) (#795).
+* `read_xlsx()` and `excel_sheets()` gain a `password` argument to support reading password-encrypted xlsx files (#794).
+* `read_excel()`, `read_xls()`, and `read_xlsx()` now error informatively when `sheet` is `NA` (#798, @sims1253) or is `Inf` or not a whole number (#801).
+* `read_excel()` and friends now return a tibble of `NA`s of the requested size when `range` is fully specified but contains no data, instead of a 0 x 0 tibble (#550, @taekop).
+
+# readxl 1.5.0.1
+
+* CRAN-authored release with internal changes for LLVM 23 compatibility.
+
+# readxl 1.5.0
+
+* readxl should once again compile on Alpine Linux (#775).
+* `read_excel()` and friends should no longer emit a spurious "Access is denied" warning when reading a file on a network drive and the user doesn't have access to a parent directory (#730).
+* Minimum version of cpp11 has been bumped to v0.5.5, because cpp11 v0.5.4 (and only that exact version of cpp11) causes readxl to segfault when warning about coercion issues (#784).
+
+# readxl 1.4.5
+
+This release contains no user-facing changes.
+It eliminates a warning seen with gcc UBSAN.
+
+# readxl 1.4.4
+
+This release contains no user-facing changes.
+
+* readxl embeds libxls v1.6.3, with release notes at
+  <https://github.com/libxls/libxls/releases/tag/v1.6.3>.
+  This version of libxls fixes several vulnerabilities.
+* Other small internal changes have been made to comply with CRAN requests,
+  such as avoiding the use of `Rf_StringTrue()`.
+
 # readxl 1.4.3
 
 This release contains no user-facing changes.
@@ -9,8 +41,8 @@ This release contains no user-facing changes.
 * We embed a development version of libxls (<https://github.com/libxls/libxls>), which is based on the most recent released version, v1.6.2.
 The reason for embedding a development version is to ship a version of libxls that incorporates the fix for this CVE (#679):
 
-  - [CVE-2021-27836](https://nvd.nist.gov/vuln/detail/CVE-2021-27836)
-  
+  - [CVE-2021-27836](https://nvd.nist.gov/vuln/detail/cve-2021-27836)
+
 * readxl no longer declares the use of C++11.
 
 * readxl should once again compile on Alpine Linux.
@@ -50,8 +82,8 @@ However, there are a few small features / bug fixes:
 
 * readxl is now licensed as MIT (#632).
 
-* readxl now states its support for R >= 3.4 explicitly. 
-  Why 3.4? Because the [tidyverse policy](https://www.tidyverse.org/blog/2019/04/r-version-support/)
+* readxl now states its support for R >= 3.4 explicitly.
+  Why 3.4? Because the [tidyverse policy](https://tidyverse.org/blog/2019/04/r-version-support/)
   is to support the current version, the devel version, and four previous
   versions of R.
   It was necessary to introduce a minimum R version, in order to state a minimum
@@ -67,7 +99,7 @@ However, there are a few small features / bug fixes:
   - [v1.5.3](https://github.com/libxls/libxls/releases/tag/v1.5.3)
   - [v1.5.2](https://github.com/libxls/libxls/releases/tag/v1.5.2)
   - [v1.5.1](https://github.com/libxls/libxls/releases/tag/v1.5.1)
-  
+
 * readxl has switched from Rcpp to cpp11 and now requires C++11 (#659,
   @sbearrows).
 
@@ -85,24 +117,24 @@ Pragmatic patch release to update some tests in advance of v2.1.0 of the tibble 
 
 readxl embeds libxls v1.5.0. This is the first *official* release of libxls in several years, although readxl has been tracking the development version in the interim. The libxls project is now officially hosted at <https://github.com/libxls/libxls>. In particular, libxls v1.5.0 addresses these two CVEs:
 
-  * [CVE-2018-20452](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-20452)
-  * [CVE-2018-20450](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2018-20450)
+  * [CVE-2018-20452](https://www.cve.org/CVERecord?id=CVE-2018-20452)
+  * [CVE-2018-20450](https://www.cve.org/CVERecord?id=CVE-2018-20450)
 
 # readxl 1.2.0
 
 ## Column name repair
 
-readxl exposes the `.name_repair` argument that is [coming to version 2.0.0 of the tibble package](https://www.tidyverse.org/blog/2018/11/tibble-2.0.0-pre-announce/). The readxl default is `.name_repair = "unique"`, keeping with the readxl convention to ensure column names are neither missing nor duplicated.
+readxl exposes the `.name_repair` argument that is [coming to version 2.0.0 of the tibble package](https://tidyverse.org/blog/2018/11/tibble-2.0.0-pre-announce/). The readxl default is `.name_repair = "unique"`, keeping with the readxl convention to ensure column names are neither missing nor duplicated.
 
 * [Column Names](https://readxl.tidyverse.org/articles/articles/column-names.html) is a new article about this feature.
 * readxl delegates name repair to tibble, therefore the installed tibble version determines how names are repaired.
 * If tibble >= v2.0.0, the full power of `.name_repair` is available, defaulting to `.name_repair = "unique"`. Otherwise, the legacy function `tibble::repair_names(prefix = "X", sep = "__")` is used, replicating the behaviour of readxl v1.1.0.
   - Consider a spreadsheet with three columns: one unnamed and two named `x`.
-  - Content of cells in Excel: `""`, `x`, `x` 
+  - Content of cells in Excel: `""`, `x`, `x`
   - New style column names: `..1`, `x..2`, `x..3`
   - Legacy column names: `X__1`, `x`, `x__1`
 * Once per session, readxl emits a message stating that it works best with tibble >= v2.0.0. It is anticipated that this will become a hard minimum version requirement in a future version of readxl.
-  
+
 ## Other changes
 
 * `read_excel()` and friends gain a `progress` argument that controls a progress spinner (#243, #538).
@@ -114,7 +146,7 @@ readxl exposes the `.name_repair` argument that is [coming to version 2.0.0 of t
 * xlsx files that do not have a "styles" part can now be read (#505, #506 @jt6)
 
 * All paths are passed through `normalizePath()` (#498, #499, new behaviour for xlsx but not xls) and `enc2native()` (#370).
-  
+
 ## Dependency changes
 
 readxl is now tested back to R >= 3.1.
@@ -159,7 +191,7 @@ Embedded libxls has been updated, using the source in <https://github.com/libxls
 * `n_max` is a new argument that limits the number of data rows read. (#306, #281)
 
 * Empty cells, rows, columns (xlsx #248 and #240, xls #271): Cells with no content are no longer loaded, even if they appear in the file. Affects cells that have no data but that carry explicit formatting, detectable in Excel as seemingly empty cells with a format other than "General". Such cells may still exist in the returned tibble, with value `NA`, depending on the sheet geometry.
-  
+
     * Eliminates a source of trailing rows (#203) and columns (#236, #162, #146) consisting entirely of `NA`.
     * Eliminates a subtle source of disagreement between user-provided column names and guessed column types (#169, #81).
     * Embedded empty columns are no longer automatically dropped, regardless of whether there is a column name. (#157, #261)
@@ -226,5 +258,5 @@ Many 3rd party tools write xls and xlsx that comply with the spec, but that are 
 
 # readxl 0.1.1
 
-* Add support for correctly reading strings in .xlsx files containing escaped 
+* Add support for correctly reading strings in .xlsx files containing escaped
   unicode characters (e.g. `_x005F_`). (#51, @jmarshallnz)

@@ -120,6 +120,7 @@ knit_print.reactive	knitr_methods
 knit_print.shiny.appobj	knitr_methods
 knit_print.shiny.render.function	knitr_methods
 loadSupport	loadSupport
+localOtelCollect	withOtelCollect
 mainPanel	sidebarLayout
 makeReactiveBinding	makeReactiveBinding
 markdown	markdown
@@ -242,6 +243,7 @@ snapshotPreprocessOutput	snapshotPreprocessOutput
 span	reexports
 splitLayout	splitLayout
 stacktrace	stacktrace
+startApp	startApp
 stopApp	stopApp
 strong	reexports
 submitButton	submitButton
@@ -297,6 +299,7 @@ viewer	viewer
 wellPanel	wellPanel
 withLogErrors	stacktrace
 withMathJax	withMathJax
+withOtelCollect	withOtelCollect
 withProgress	withProgress
 withReactiveDomain	domains
 withTags	reexports

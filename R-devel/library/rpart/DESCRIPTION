@@ -1,13 +1,13 @@
 Package: rpart
 Priority: recommended
-Version: 4.1.23
-Date: 2023-12-04
+Version: 4.1.27
+Date: 2026-03-26
 Authors@R: c(person("Terry", "Therneau", role = "aut",
 	            email = "therneau@mayo.edu"),
              person("Beth", "Atkinson", role = c("aut", "cre"),
 	            email = "atkinson@mayo.edu"),
              person("Brian", "Ripley", role = "trl",
-                    email = "ripley@stats.ox.ac.uk",
+                    email = "Brian.Ripley@R-project.org",
 		    comment = "producer of the initial R port, maintainer 1999-2017"))
 Description: Recursive partitioning for classification, 
   regression and survival trees.  An implementation of most of the 
@@ -28,7 +28,12 @@ Repository: CRAN
 URL: https://github.com/bethatkinson/rpart,
         https://cran.r-project.org/package=rpart
 BugReports: https://github.com/bethatkinson/rpart/issues
-Packaged: 2023-12-05 16:26:54 UTC; atkinson
-Date/Publication: 2023-12-05 22:10:02 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-06-14 08:34:18 UTC; windows
+Packaged: 2026-03-26 15:46:48 UTC; atkinson
+Date/Publication: 2026-03-27 06:10:02 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:40:44 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: rpart
+RemoteRef: rpart
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 4.1.27

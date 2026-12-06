@@ -1,6 +1,6 @@
 Package: usethis
 Title: Automate Package and Project Setup
-Version: 3.0.0
+Version: 3.2.2
 Authors@R: c(
     person("Hadley", "Wickham", , "hadley@posit.co", role = "aut",
            comment = c(ORCID = "0000-0003-4757-117X")),
@@ -10,7 +10,8 @@ Authors@R: c(
            comment = c(ORCID = "0000-0003-0299-5825")),
     person("Andy", "Teucher", , "andy.teucher@posit.co", role = "aut",
            comment = c(ORCID = "0000-0002-7840-692X")),
-    person("Posit Software, PBC", role = c("cph", "fnd"))
+    person("Posit Software, PBC", role = c("cph", "fnd"),
+           comment = c(ROR = "03wc8by49"))
   )
 Description: Automate package and project setup tasks that are otherwise
     performed manually. This includes setting up unit testing, test
@@ -19,30 +20,37 @@ Description: Automate package and project setup tasks that are otherwise
 License: MIT + file LICENSE
 URL: https://usethis.r-lib.org, https://github.com/r-lib/usethis
 BugReports: https://github.com/r-lib/usethis/issues
-Depends: R (>= 3.6)
+Depends: R (>= 4.1)
 Imports: cli (>= 3.0.1), clipr (>= 0.3.0), crayon, curl (>= 2.7), desc
-        (>= 1.4.2), fs (>= 1.3.0), gert (>= 1.4.1), gh (>= 1.2.1), glue
-        (>= 1.3.0), jsonlite, lifecycle (>= 1.0.0), purrr, rappdirs,
-        rlang (>= 1.1.0), rprojroot (>= 1.2), rstudioapi, stats, utils,
+        (>= 1.4.2), fs (>= 1.3.0), gert (>= 1.4.1), gh (>= 1.6.0), glue
+        (>= 1.3.0), jsonlite, lifecycle (>= 1.0.0), pak, purrr,
+        rappdirs, rlang (>= 1.1.0), rprojroot (>= 2.1.1), rstudioapi,
         whisker, withr (>= 2.3.0), yaml
-Suggests: covr, knitr, magick, pkgload (>= 1.3.2.1), rmarkdown,
-        roxygen2 (>= 7.1.2), spelling (>= 1.2), styler (>= 1.2.0),
+Suggests: askpass, covr, knitr, magick, pkgload (>= 1.3.2.1), quarto
+        (>= 1.5.1), rmarkdown, roxygen2 (>= 7.1.2), spelling (>= 1.2),
         testthat (>= 3.1.8)
 Config/Needs/website: r-lib/asciicast, tidyverse/tidytemplate, xml2
 Config/testthat/edition: 3
 Config/testthat/parallel: TRUE
 Config/testthat/start-first: github-actions, release
+Config/usethis/last-upkeep: 2025-04-22
 Encoding: UTF-8
 Language: en-US
-RoxygenNote: 7.3.2
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2024-07-28 23:07:11 UTC; jenny
-Author: Hadley Wickham [aut] (<https://orcid.org/0000-0003-4757-117X>),
-  Jennifer Bryan [aut, cre] (<https://orcid.org/0000-0002-6983-2759>),
-  Malcolm Barrett [aut] (<https://orcid.org/0000-0003-0299-5825>),
-  Andy Teucher [aut] (<https://orcid.org/0000-0002-7840-692X>),
-  Posit Software, PBC [cph, fnd]
+Packaged: 2026-09-10 16:08:57 UTC; jenny
+Author: Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>),
+  Jennifer Bryan [aut, cre] (ORCID:
+    <https://orcid.org/0000-0002-6983-2759>),
+  Malcolm Barrett [aut] (ORCID: <https://orcid.org/0000-0003-0299-5825>),
+  Andy Teucher [aut] (ORCID: <https://orcid.org/0000-0002-7840-692X>),
+  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)
 Maintainer: Jennifer Bryan <jenny@posit.co>
 Repository: CRAN
-Date/Publication: 2024-07-29 07:20:02 UTC
-Built: R 4.4.1; ; 2024-07-30 23:50:59 UTC; windows
+Date/Publication: 2026-09-10 22:30:02 UTC
+Built: R 4.6.2; ; 2026-11-23 14:07:49 UTC; windows
+RemoteType: standard
+RemotePkgRef: usethis
+RemoteRef: usethis
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 3.2.2

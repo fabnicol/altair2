@@ -216,5 +216,3 @@ pushViewport(viewport(layout.pos.col = 2))
 pushViewport(plotViewport(c(5, 0, 4, 0)))
 leg(legLabels)
 popViewport(3)
-
-

@@ -24,4 +24,9 @@ Author: Hadley Wickham [aut, cre],
 Maintainer: Hadley Wickham <hadley@rstudio.com>
 Repository: CRAN
 Date/Publication: 2019-02-17 15:30:03 UTC
-Built: R 4.4.1; ; 2024-07-17 02:17:19 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 14:02:17 UTC; windows
+RemoteType: standard
+RemotePkgRef: sloop
+RemoteRef: sloop
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.0.1

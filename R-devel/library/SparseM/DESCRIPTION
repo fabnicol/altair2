@@ -29,5 +29,10 @@ Author: Roger Koenker [cre, aut],
     <https://orcid.org/0000-0002-8685-9910>)
 Repository: CRAN
 Date/Publication: 2024-07-17 16:10:06 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-07-29 00:41:51 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:40:34 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: SparseM
+RemoteRef: SparseM
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.84-2

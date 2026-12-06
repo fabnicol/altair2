@@ -28,14 +28,6 @@ coerce,XMLHashTreeNode,XMLHashTree-method
                         Transform between XML representations
 compareXMLDocs          Indicate differences between two XML documents
 docName                 Accessors for name of XML document
-dtdElement              Gets the definition of an element or entity
-                        from a DTD.
-dtdElementValidEntry    Determines whether an XML element allows a
-                        particular type of sub-element.
-dtdIsAttribute          Query if a name is a valid attribute of a DTD
-                        element.
-dtdValidElement         Determines whether an XML tag is valid within
-                        another.
 ensureNamespace         Ensure that the node has a definition for
                         particular XML namespaces
 findXInclude            Find the XInclude node associated with an XML
@@ -65,7 +57,6 @@ makeClassTemplate       Create S4 class definition based on XML node(s)
 names.XMLNode           Get the names of an XML nodes children.
 newXMLDoc               Create internal XML node or document object
 newXMLNamespace         Add a namespace definition to an XML node
-parseDTD                Read a Document Type Definition (DTD)
 parseURI                Parse a URI string into its elements
 parseXMLAndAdd          Parse XML content and add it to a node
 print.XMLAttributeDef   Methods for displaying XML objects
@@ -96,7 +87,6 @@ xmlChildren             Gets the sub-nodes within an XMLNode object.
 xmlCleanNamespaces      Remove redundant namespaces on an XML document
 xmlClone                Create a copy of an internal XML document or
                         node
-xmlContainsEntity       Checks if an entity is defined within a DTD.
 xmlDOMApply             Apply function to nodes in an XML tree/DOM.
 xmlElementSummary       Frequency table of names of elements and
                         attributes in XML content

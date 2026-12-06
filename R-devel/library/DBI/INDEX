@@ -16,6 +16,8 @@ dbBind                  Bind values to a parameterized/prepared
                         statement
 dbCanConnect            Check if a connection to a DBMS can be
                         established
+dbClearArrowChunk       Release a chunk fetched with
+                        dbFetchArrowChunk()
 dbClearResult           Clear a result set
 dbColumnInfo            Information about result types
 dbConnect               Create a connection to a DBMS

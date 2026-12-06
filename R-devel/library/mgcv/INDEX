@@ -21,14 +21,17 @@ bam                     Generalized additive models for very large
                         datasets
 bam.update              Update a strictly additive bam model for new
                         data.
-bandchol                Choleski decomposition of a band diagonal
+bandchol                Cholesky decomposition of a band diagonal
                         matrix
+bcg                     Censored Box-Cox Gaussian family
 betar                   GAM beta regression family
 blas.thread.test        BLAS thread safety
 bug.reports.mgcv        Reporting mgcv bugs.
 cSplineDes              Evaluate cyclic B spline basis
 choldrop                Deletion and rank one Cholesky factor update
 choose.k                Basis dimension choice for smooths
+clog                    GAM censored logistic distribution family for
+                        log-logistic AFT models
 cnorm                   GAM censored normal family for log-normal AFT
                         and Tobit models
 columb                  Reduced version of Columbus OH crime data
@@ -36,8 +39,11 @@ concurvity              GAM concurvity measures
 cox.ph                  Additive Cox Proportional Hazard Model
 cox.pht                 Additive Cox proportional hazard models with
                         time varying covariates
+cpois                   GAM censored Poisson family
 dDeta                   Obtaining derivative w.r.t. linear predictor
 dpnorm                  Stable evaluation of difference between normal
+                        c.d.f.s
+dppois                  Stable evaluation of difference between Poisson
                         c.d.f.s
 exclude.too.far         Exclude prediction grid points too far from
                         data
@@ -52,14 +58,13 @@ fixDependence           Detect linear dependencies of one matrix on
 formXtViX               Form component of GAMM covariance matrix
 formula.gam             GAM formula
 fs.test                 FELSPLINE test function
-full.score              GCV/UBRE score for use within nlm
 gam                     Generalized additive models with integrated
                         smoothness estimation
 gam.check               Some diagnostics for a fitted gam model
 gam.control             Setting GAM fitting defaults
 gam.convergence         GAM convergence and performance issues
 gam.fit                 GAM P-IRLS estimation with GCV/UBRE smoothness
-                        estimation
+                        estimation (deprecated)
 gam.fit3                P-IRLS GAM estimation with GCV, UBRE/AIC or
                         RE/ML derivative calculation
 gam.fit5.post.proc      Post-processing output of gam.fit5
@@ -111,10 +116,12 @@ ldetS                   Getting log generalized determinant of penalty
 linear.functional.terms
                         Linear functionals of a smooth in GAMs
 logLik.gam              AIC and Log likelihood for a fitted GAM
+lp                      Basic linear programming
 ls.size                 Size of list elements
 magic                   Stable Multiple Smoothing Parameter Estimation
                         by GCV or UBRE
 magic.post.proc         Auxilliary information from magic fit
+mchol                   Sparse 'chol' function
 mgcv.FAQ                Frequently Asked Questions for package mgcv
 mgcv.package            Mixed GAM Computation Vehicle with
                         GCV/AIC/REML/NCV smoothness estimation and
@@ -139,6 +146,7 @@ null.space.dimension    The basis of the space of un-penalized
                         functions for a TPRS
 ocat                    GAM ordered categorical family
 one.se.rule             The one standard error rule for smoother models
+options.mgcv            Options in mgcv
 pcls                    Penalized Constrained Least Squares Fitting
 pdIdnot                 Overflow proof pdMat class for multiples of the
                         identity matrix
@@ -163,8 +171,10 @@ rig                     Generate inverse Gaussian random deviates
 rmvn                    Generate from or evaluate multivariate normal
                         or t densities.
 s                       Defining smooths in GAM formulae
+scasm                   Shape constrained additive smooth models
 scat                    GAM scaled t family for heavy tailed data
 sdiag                   Extract or modify diagonals of a matrix
+set.mgcv.options        Set mgcv options
 shash                   Sinh-arcsinh location scale and shape model
                         family
 single.index            Single index models with mgcv
@@ -175,6 +185,9 @@ smooth.construct.ad.smooth.spec
                         Adaptive smooths in GAMs
 smooth.construct.bs.smooth.spec
                         Penalized B-splines in GAMs
+smooth.construct.bt.smooth.spec
+                        B-spline tensor product smooths with general
+                        penalties
 smooth.construct.cr.smooth.spec
                         Penalized Cubic regression splines in GAMs
 smooth.construct.ds.smooth.spec

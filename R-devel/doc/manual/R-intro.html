@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html>
-<!-- Created by GNU Texinfo 7.1, https://www.gnu.org/software/texinfo/ -->
+<!-- Created by GNU Texinfo 7.2, https://www.gnu.org/software/texinfo/ -->
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<!-- This manual is for R, version 4.4.1 (2024-06-14).
+<!-- This manual is for R, version 4.6.2 (2026-10-29).
 
 Copyright © 1990 W. N. Venables
 
@@ -13,7 +13,7 @@ Copyright © 1997 R. Gentleman & R. Ihaka
 
 Copyright © 1997, 1998 M. Maechler
 
-Copyright © 1999-2024 R Core Team
+Copyright © 1999-2026 R Core Team
 
 Permission is granted to make and distribute verbatim copies of this
 manual provided the copyright notice and this permission notice are
@@ -30,7 +30,6 @@ except that this permission notice may be stated in a translation
 approved by the R Core Team. -->
 <title>An Introduction to R</title>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="An Introduction to R">
 <meta name="keywords" content="An Introduction to R">
 <meta name="resource-type" content="document">
@@ -41,11 +40,22 @@ approved by the R Core Team. -->
 <link href="#Top" rel="start" title="Top">
 <link href="#Function-and-variable-index" rel="index" title="Function and variable index">
 <link href="#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="../html/index.html" rel="up" title="(dir)">
 <link href="#Preface" rel="next" title="Preface">
 <style type="text/css">
 <!--
+/* Rman.css ... Style for on-screen presentation of the R manuals */
+/* Part of the R package, https://www.R-project.org */
+/* Copyright (C) 2025 The R Foundation */
+/* Distributed under GPL 2 or later */
+
+
+/* Body ---------------------------------------------------- */
+
+
 a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
 a.summary-letter-printindex {text-decoration: none}
+div.center {text-align:center}
 div.display {margin-left: 3.2em}
 div.example {margin-left: 3.2em}
 kbd.kbd {font-style: oblique}
@@ -53,6 +63,7 @@ kbd.key {font-style: normal}
 pre.display-preformatted {font-family: inherit}
 span.r {font-family: initial; font-weight: normal; font-style: normal}
 span:hover a.copiable-link {visibility: visible}
+table.cartouche {border-style: solid; border-radius: 0.5em}
 td.printindex-index-entry {vertical-align: top}
 td.printindex-index-section {vertical-align: top; padding-left: 1em}
 th.entries-header-printindex {text-align:left}
@@ -60,78 +71,152 @@ th.sections-header-printindex {text-align:left; padding-left: 1em}
 ul.mark-bullet {list-style-type: disc}
 ul.toc-numbered-mark {list-style: none}
 body {
-    margin-left: 5%;
-    margin-right: 5%;
+  background-color: #e7e7e7; /* from GNU's style.css */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* match www.R-project.org */
+  line-height: 1.4; /* to improve readability */
+  max-width: 100ch; /* long lines are hard to read */
+  margin-left: auto;
+  margin-right: auto;
 }
 
-h1 {             
-    background: white;
-    color: rgb(25%, 25%, 25%);
-    font-family: monospace;
-    font-size: xx-large;
-    text-align: center;
-}
-
-h2 {
-    background: white;
-    color: rgb(40%, 40%, 40%);
-    font-family: monospace;
-    font-size: x-large;
-    text-align: center;
-}
-
-h3 {
-    background: white;
-    color: rgb(40%, 40%, 40%);
-    font-family: monospace;
-    font-size: large;
-}
-
-h4 {
-    background: white;
-    color: rgb(40%, 40%, 40%);
-    font-family: monospace;
-}
-
-span.samp {
-    font-family: monospace;
-}
-
-span.command {
-    font-family: monospace;
-}
-
-span.option {
-    font-family: monospace;
-}
-
-span.file {
-    font-family: monospace;
-}
-
-span.env {
-    font-family: monospace;
-}
-
-ul {
-    margin-top: 0.25ex;
-    margin-bottom: 0.25ex;
-}
-
-li {
-    margin-top: 0.25ex;
-    margin-bottom: 0.25ex;
-}
-
-p {
-    margin-top: 0.6ex;
-    margin-bottom: 1.2ex;
+/* add borders and padding for both top-level divs, following GNU style */
+/* (class names changed in Texinfo 7, so use a universal selector) */
+body > * {
+  background-color: white;
+  padding: 1em 2em; /* reduced below for narrow screens */
+  border: 1px solid #c0c0c0;
 }
 
 /* hide top navigation bar in Texinfo >= 6.8 output */
+/* (class name changed in Texinfo 7) */
 #Top > .header, #Top > .nav-panel {
-    display: none
+  display: none
 }
+
+/* for narrow screens */
+@media screen and (width < 938px) { /* empirically determined for smooth transition */
+  body {
+    max-width: 95%;
+  }
+  body > * {
+    padding: .5em 1em;
+  }
+}
+
+
+/* Nav bar ------------------------------------------------- */
+
+/* to see the separating line when jumping between sections */
+/* (class name changed in Texinfo 7) */
+.section hr, .section-level-extent hr {
+  margin: 2em 0 -0.5em 0;
+}
+
+/* (class name changed in Texinfo 7) */
+.header, .nav-panel {
+  font-size: smaller;
+  padding: .5em 2em 0 2em;
+  text-align: center;
+}
+
+
+/* Header styling ----------------------------------------- */ 
+
+/* black is too strong for large bold text (from GNU style) */
+h1, h2, h3, h4 { color: #333; }
+
+h1 {
+  font-size: 2.5em;
+  font-family: monospace;
+  text-align: center;
+}
+h2 { font-size: 1.8em;  }
+h3 { font-size: 1.35em; }
+h4 { font-size: 1.2em;  }
+
+
+/* Links --------------------------------------------------- */
+
+/* match R-project.org colour & only show underline on hover */
+a:any-link {color: #3864BA; text-decoration: none;}
+a:any-link:hover {text-decoration: underline;}
+
+/* TOC/menus: bold chapters, hide subsections */
+.contents ul { font-weight: bold; }
+.contents ul ul { font-weight: normal; }
+.contents ul ul ul { display: none; }
+
+/* increase list spacing and sync with embedded paras */
+ol li { margin: 1em 0; }
+ul li { margin: 0.5em 0; }
+ul ul li, ul.mini-toc li, ul li p, ol li p { margin: 0.3em 0; }
+
+
+/* Code ---------------------------------------------------- */
+
+/* code blocks: remove indentation, highlight instead */
+div.example {
+  margin-left: revert; /* revert Texinfo styling */
+  background-color: #f5f5f5;
+}
+pre {
+  padding: 0.5em;
+  overflow: auto;
+  line-height: 1.6; /* more spaced */
+}
+
+/* inline code: Padding is bad with outer quotes from @samp, but we */
+/* need Texinfo >= 7 for targeted styling, so keep minimal for now. */
+/* We also might not want highlighting for, e.g., env and file. */
+code, kbd, samp, tt.key {
+  font-size: 1.15em; /* match body text */
+  /* background-color: #f5f5f5; padding: 2px 4px; */
+}
+tt.key {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* sometimes used for code comments */
+/* (class name changed in Texinfo 7) */
+span.roman, span.r {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+
+/* Tables -------------------------------------------------- */
+
+table {
+  background: white; /* in case it overflows the body */
+}
+td, th {
+  text-align: left;
+  line-height: 1.2;
+  padding: .2em .3em; /* rows need to be distinguishable from linebreaks */
+}
+
+/* for @cartouche (often embedding a code example) */
+table.cartouche {
+  width: 100%;
+  padding: 0 .5em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+table.cartouche * {
+  border: 0;
+  padding: 0;
+  background-color: white; /* remove extra code highlighting */
+}
+
+
+/* Minor tweaks -------------------------------------------- */
+
+/* Texinfo's image scaling only deals with printed output */
+img { max-width: 100%; }
+
+/* hide redundant line; top-level divs have a border */
+/* (class name changed in Texinfo 7) */
+.footnote hr, .footnotes-segment hr { display: none; }
 
 -->
 </style>
@@ -163,15 +248,10 @@ p {
 
 
 
-
-
-
-
-
 <div class="top-level-extent" id="Top">
 <div class="nav-panel">
 <p>
-Next: <a href="#Preface" accesskey="n" rel="next">Preface</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Preface" accesskey="n" rel="next">Preface</a>, Up: <a href="../html/index.html" accesskey="u" rel="up">(dir)</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h1 class="top" id="An-Introduction-to-R"><span>An Introduction to R<a class="copiable-link" href="#An-Introduction-to-R"> &para;</a></span></h1>
 
@@ -186,13 +266,13 @@ analysis, classification, clustering, ...).
 <p>This manual provides information on data types, programming elements,
 statistical modelling and graphics.
 </p>
-<p>This manual is for R, version 4.4.1 (2024-06-14).
+<p>This manual is for R, version 4.6.2 (2026-10-29).
 </p>
 <p>Copyright &copy; 1990 W. N. Venables<br>
 Copyright &copy; 1992 W. N. Venables &amp; D. M. Smith<br>
 Copyright &copy; 1997 R. Gentleman &amp; R. Ihaka<br>
 Copyright &copy; 1997, 1998 M. Maechler<br>
-Copyright &copy; 1999&ndash;2024 R Core Team
+Copyright &copy; 1999&ndash;2026 R Core Team
 </p>
 <blockquote class="quotation">
 <p>Permission is granted to make and distribute verbatim copies of this
@@ -212,221 +292,222 @@ approved by the R Core Team.
 
 
 
-<div class="element-contents" id="SEC_Contents">
+
+<div class="region-contents" id="SEC_Contents">
 <h2 class="contents-heading">Table of Contents</h2>
 
 <div class="contents">
 
 <ul class="toc-numbered-mark">
-  <li><a id="toc-Preface-1" href="#Preface">Preface</a></li>
-  <li><a id="toc-Introduction-and-preliminaries-1" href="#Introduction-and-preliminaries">1 Introduction and preliminaries</a>
+  <li><a id="toc-Preface" href="#Preface">Preface</a></li>
+  <li><a id="toc-Introduction-and-preliminaries" href="#Introduction-and-preliminaries">1 Introduction and preliminaries</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-The-R-environment-1" href="#The-R-environment">1.1 The R environment</a></li>
-    <li><a id="toc-Related-software-and-documentation-1" href="#Related-software-and-documentation">1.2 Related software and documentation</a></li>
-    <li><a id="toc-R-and-statistics-1" href="#R-and-statistics">1.3 R and statistics</a></li>
-    <li><a id="toc-R-and-the-window-system-1" href="#R-and-the-window-system">1.4 R and the window system</a></li>
-    <li><a id="toc-Using-R-interactively-1" href="#Using-R-interactively">1.5 Using R interactively</a></li>
+    <li><a id="toc-The-R-environment" href="#The-R-environment">1.1 The R environment</a></li>
+    <li><a id="toc-Related-software-and-documentation" href="#Related-software-and-documentation">1.2 Related software and documentation</a></li>
+    <li><a id="toc-R-and-statistics" href="#R-and-statistics">1.3 R and statistics</a></li>
+    <li><a id="toc-R-and-the-window-system" href="#R-and-the-window-system">1.4 R and the window system</a></li>
+    <li><a id="toc-Using-R-interactively" href="#Using-R-interactively">1.5 Using R interactively</a></li>
     <li><a id="toc-An-introductory-session" href="#An-introductory-session">1.6 An introductory session</a></li>
     <li><a id="toc-Getting-help-with-functions-and-features" href="#Getting-help">1.7 Getting help with functions and features</a></li>
     <li><a id="toc-R-commands_002c-case-sensitivity_002c-etc_002e" href="#R-commands_003b-case-sensitivity-etc">1.8 R commands, case sensitivity, etc.</a></li>
-    <li><a id="toc-Recall-and-correction-of-previous-commands-1" href="#Recall-and-correction-of-previous-commands">1.9 Recall and correction of previous commands</a></li>
-    <li><a id="toc-Executing-commands-from-or-diverting-output-to-a-file-1" href="#Executing-commands-from-or-diverting-output-to-a-file">1.10 Executing commands from or diverting output to a file</a></li>
-    <li><a id="toc-Data-permanency-and-removing-objects-1" href="#Data-permanency-and-removing-objects">1.11 Data permanency and removing objects</a></li>
+    <li><a id="toc-Recall-and-correction-of-previous-commands" href="#Recall-and-correction-of-previous-commands">1.9 Recall and correction of previous commands</a></li>
+    <li><a id="toc-Executing-commands-from-or-diverting-output-to-a-file" href="#Executing-commands-from-or-diverting-output-to-a-file">1.10 Executing commands from or diverting output to a file</a></li>
+    <li><a id="toc-Data-permanency-and-removing-objects" href="#Data-permanency-and-removing-objects">1.11 Data permanency and removing objects</a></li>
   </ul></li>
   <li><a id="toc-Simple-manipulations_003b-numbers-and-vectors" href="#Simple-manipulations-numbers-and-vectors">2 Simple manipulations; numbers and vectors</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Vectors-and-assignment-1" href="#Vectors-and-assignment">2.1 Vectors and assignment</a></li>
-    <li><a id="toc-Vector-arithmetic-1" href="#Vector-arithmetic">2.2 Vector arithmetic</a></li>
-    <li><a id="toc-Generating-regular-sequences-1" href="#Generating-regular-sequences">2.3 Generating regular sequences</a></li>
-    <li><a id="toc-Logical-vectors-1" href="#Logical-vectors">2.4 Logical vectors</a></li>
-    <li><a id="toc-Missing-values-1" href="#Missing-values">2.5 Missing values</a></li>
-    <li><a id="toc-Character-vectors-1" href="#Character-vectors">2.6 Character vectors</a></li>
+    <li><a id="toc-Vectors-and-assignment" href="#Vectors-and-assignment">2.1 Vectors and assignment</a></li>
+    <li><a id="toc-Vector-arithmetic" href="#Vector-arithmetic">2.2 Vector arithmetic</a></li>
+    <li><a id="toc-Generating-regular-sequences" href="#Generating-regular-sequences">2.3 Generating regular sequences</a></li>
+    <li><a id="toc-Logical-vectors" href="#Logical-vectors">2.4 Logical vectors</a></li>
+    <li><a id="toc-Missing-values" href="#Missing-values">2.5 Missing values</a></li>
+    <li><a id="toc-Character-vectors" href="#Character-vectors">2.6 Character vectors</a></li>
     <li><a id="toc-Index-vectors_003b-selecting-and-modifying-subsets-of-a-data-set" href="#Index-vectors">2.7 Index vectors; selecting and modifying subsets of a data set</a></li>
-    <li><a id="toc-Other-types-of-objects-1" href="#Other-types-of-objects">2.8 Other types of objects</a></li>
+    <li><a id="toc-Other-types-of-objects" href="#Other-types-of-objects">2.8 Other types of objects</a></li>
   </ul></li>
   <li><a id="toc-Objects_002c-their-modes-and-attributes" href="#Objects">3 Objects, their modes and attributes</a>
   <ul class="toc-numbered-mark">
     <li><a id="toc-Intrinsic-attributes_003a-mode-and-length" href="#The-intrinsic-attributes-mode-and-length">3.1 Intrinsic attributes: mode and length</a></li>
-    <li><a id="toc-Changing-the-length-of-an-object-1" href="#Changing-the-length-of-an-object">3.2 Changing the length of an object</a></li>
-    <li><a id="toc-Getting-and-setting-attributes-1" href="#Getting-and-setting-attributes">3.3 Getting and setting attributes</a></li>
-    <li><a id="toc-The-class-of-an-object-1" href="#The-class-of-an-object">3.4 The class of an object</a></li>
+    <li><a id="toc-Changing-the-length-of-an-object" href="#Changing-the-length-of-an-object">3.2 Changing the length of an object</a></li>
+    <li><a id="toc-Getting-and-setting-attributes" href="#Getting-and-setting-attributes">3.3 Getting and setting attributes</a></li>
+    <li><a id="toc-The-class-of-an-object" href="#The-class-of-an-object">3.4 The class of an object</a></li>
   </ul></li>
   <li><a id="toc-Ordered-and-unordered-factors" href="#Factors">4 Ordered and unordered factors</a>
   <ul class="toc-numbered-mark">
     <li><a id="toc-A-specific-example" href="#A-specific-example">4.1 A specific example</a></li>
-    <li><a id="toc-The-function-tapply_0028_0029-and-ragged-arrays-1" href="#The-function-tapply_0028_0029-and-ragged-arrays">4.2 The function <code class="code">tapply()</code> and ragged arrays</a></li>
-    <li><a id="toc-Ordered-factors-1" href="#Ordered-factors">4.3 Ordered factors</a></li>
+    <li><a id="toc-The-function-tapply_0028_0029-and-ragged-arrays" href="#The-function-tapply_0028_0029-and-ragged-arrays">4.2 The function <code class="code">tapply()</code> and ragged arrays</a></li>
+    <li><a id="toc-Ordered-factors" href="#Ordered-factors">4.3 Ordered factors</a></li>
   </ul></li>
-  <li><a id="toc-Arrays-and-matrices-1" href="#Arrays-and-matrices">5 Arrays and matrices</a>
+  <li><a id="toc-Arrays-and-matrices" href="#Arrays-and-matrices">5 Arrays and matrices</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Arrays-1" href="#Arrays">5.1 Arrays</a></li>
+    <li><a id="toc-Arrays" href="#Arrays">5.1 Arrays</a></li>
     <li><a id="toc-Array-indexing_002e-Subsections-of-an-array" href="#Array-indexing">5.2 Array indexing.  Subsections of an array</a></li>
-    <li><a id="toc-Index-matrices-1" href="#Index-matrices">5.3 Index matrices</a></li>
-    <li><a id="toc-The-array_0028_0029-function-1" href="#The-array_0028_0029-function">5.4 The <code class="code">array()</code> function</a>
+    <li><a id="toc-Index-matrices" href="#Index-matrices">5.3 Index matrices</a></li>
+    <li><a id="toc-The-array_0028_0029-function" href="#The-array_0028_0029-function">5.4 The <code class="code">array()</code> function</a>
     <ul class="toc-numbered-mark">
       <li><a id="toc-Mixed-vector-and-array-arithmetic_002e-The-recycling-rule" href="#The-recycling-rule">5.4.1 Mixed vector and array arithmetic.  The recycling rule</a></li>
     </ul></li>
-    <li><a id="toc-The-outer-product-of-two-arrays-1" href="#The-outer-product-of-two-arrays">5.5 The outer product of two arrays</a></li>
-    <li><a id="toc-Generalized-transpose-of-an-array-1" href="#Generalized-transpose-of-an-array">5.6 Generalized transpose of an array</a></li>
-    <li><a id="toc-Matrix-facilities-1" href="#Matrix-facilities">5.7 Matrix facilities</a>
+    <li><a id="toc-The-outer-product-of-two-arrays" href="#The-outer-product-of-two-arrays">5.5 The outer product of two arrays</a></li>
+    <li><a id="toc-Generalized-transpose-of-an-array" href="#Generalized-transpose-of-an-array">5.6 Generalized transpose of an array</a></li>
+    <li><a id="toc-Matrix-facilities" href="#Matrix-facilities">5.7 Matrix facilities</a>
     <ul class="toc-numbered-mark">
       <li><a id="toc-Matrix-multiplication" href="#Multiplication">5.7.1 Matrix multiplication</a></li>
-      <li><a id="toc-Linear-equations-and-inversion-1" href="#Linear-equations-and-inversion">5.7.2 Linear equations and inversion</a></li>
-      <li><a id="toc-Eigenvalues-and-eigenvectors-1" href="#Eigenvalues-and-eigenvectors">5.7.3 Eigenvalues and eigenvectors</a></li>
-      <li><a id="toc-Singular-value-decomposition-and-determinants-1" href="#Singular-value-decomposition-and-determinants">5.7.4 Singular value decomposition and determinants</a></li>
-      <li><a id="toc-Least-squares-fitting-and-the-QR-decomposition-1" href="#Least-squares-fitting-and-the-QR-decomposition">5.7.5 Least squares fitting and the QR decomposition</a></li>
+      <li><a id="toc-Linear-equations-and-inversion" href="#Linear-equations-and-inversion">5.7.2 Linear equations and inversion</a></li>
+      <li><a id="toc-Eigenvalues-and-eigenvectors" href="#Eigenvalues-and-eigenvectors">5.7.3 Eigenvalues and eigenvectors</a></li>
+      <li><a id="toc-Singular-value-decomposition-and-determinants" href="#Singular-value-decomposition-and-determinants">5.7.4 Singular value decomposition and determinants</a></li>
+      <li><a id="toc-Least-squares-fitting-and-the-QR-decomposition" href="#Least-squares-fitting-and-the-QR-decomposition">5.7.5 Least squares fitting and the QR decomposition</a></li>
     </ul></li>
     <li><a id="toc-Forming-partitioned-matrices_002c-cbind_0028_0029-and-rbind_0028_0029" href="#Forming-partitioned-matrices">5.8 Forming partitioned matrices, <code class="code">cbind()</code> and <code class="code">rbind()</code></a></li>
     <li><a id="toc-The-concatenation-function_002c-c_0028_0029_002c-with-arrays" href="#The-concatenation-function-c_0028_0029-with-arrays">5.9 The concatenation function, <code class="code">c()</code>, with arrays</a></li>
-    <li><a id="toc-Frequency-tables-from-factors-1" href="#Frequency-tables-from-factors">5.10 Frequency tables from factors</a></li>
+    <li><a id="toc-Frequency-tables-from-factors" href="#Frequency-tables-from-factors">5.10 Frequency tables from factors</a></li>
   </ul></li>
-  <li><a id="toc-Lists-and-data-frames-1" href="#Lists-and-data-frames">6 Lists and data frames</a>
+  <li><a id="toc-Lists-and-data-frames" href="#Lists-and-data-frames">6 Lists and data frames</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Lists-1" href="#Lists">6.1 Lists</a></li>
-    <li><a id="toc-Constructing-and-modifying-lists-1" href="#Constructing-and-modifying-lists">6.2 Constructing and modifying lists</a>
+    <li><a id="toc-Lists" href="#Lists">6.1 Lists</a></li>
+    <li><a id="toc-Constructing-and-modifying-lists" href="#Constructing-and-modifying-lists">6.2 Constructing and modifying lists</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Concatenating-lists-1" href="#Concatenating-lists">6.2.1 Concatenating lists</a></li>
+      <li><a id="toc-Concatenating-lists" href="#Concatenating-lists">6.2.1 Concatenating lists</a></li>
     </ul></li>
-    <li><a id="toc-Data-frames-1" href="#Data-frames">6.3 Data frames</a>
+    <li><a id="toc-Data-frames" href="#Data-frames">6.3 Data frames</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Making-data-frames-1" href="#Making-data-frames">6.3.1 Making data frames</a></li>
-      <li><a id="toc-attach_0028_0029-and-detach_0028_0029-1" href="#attach_0028_0029-and-detach_0028_0029">6.3.2 <code class="code">attach()</code> and <code class="code">detach()</code></a></li>
-      <li><a id="toc-Working-with-data-frames-1" href="#Working-with-data-frames">6.3.3 Working with data frames</a></li>
-      <li><a id="toc-Attaching-arbitrary-lists-1" href="#Attaching-arbitrary-lists">6.3.4 Attaching arbitrary lists</a></li>
-      <li><a id="toc-Managing-the-search-path-1" href="#Managing-the-search-path">6.3.5 Managing the search path</a></li>
+      <li><a id="toc-Making-data-frames" href="#Making-data-frames">6.3.1 Making data frames</a></li>
+      <li><a id="toc-attach_0028_0029-and-detach_0028_0029" href="#attach_0028_0029-and-detach_0028_0029">6.3.2 <code class="code">attach()</code> and <code class="code">detach()</code></a></li>
+      <li><a id="toc-Working-with-data-frames" href="#Working-with-data-frames">6.3.3 Working with data frames</a></li>
+      <li><a id="toc-Attaching-arbitrary-lists" href="#Attaching-arbitrary-lists">6.3.4 Attaching arbitrary lists</a></li>
+      <li><a id="toc-Managing-the-search-path" href="#Managing-the-search-path">6.3.5 Managing the search path</a></li>
     </ul></li>
   </ul></li>
-  <li><a id="toc-Reading-data-from-files-1" href="#Reading-data-from-files">7 Reading data from files</a>
+  <li><a id="toc-Reading-data-from-files" href="#Reading-data-from-files">7 Reading data from files</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-The-read_002etable_0028_0029-function-1" href="#The-read_002etable_0028_0029-function">7.1 The <code class="code">read.table()</code> function</a></li>
-    <li><a id="toc-The-scan_0028_0029-function-1" href="#The-scan_0028_0029-function">7.2 The <code class="code">scan()</code> function</a></li>
-    <li><a id="toc-Accessing-builtin-datasets-1" href="#Accessing-builtin-datasets">7.3 Accessing builtin datasets</a>
+    <li><a id="toc-The-read_002etable_0028_0029-function" href="#The-read_002etable_0028_0029-function">7.1 The <code class="code">read.table()</code> function</a></li>
+    <li><a id="toc-The-scan_0028_0029-function" href="#The-scan_0028_0029-function">7.2 The <code class="code">scan()</code> function</a></li>
+    <li><a id="toc-Accessing-builtin-datasets" href="#Accessing-builtin-datasets">7.3 Accessing builtin datasets</a>
     <ul class="toc-numbered-mark">
       <li><a id="toc-Loading-data-from-other-R-packages" href="#Loading-data-from-other-R-packages">7.3.1 Loading data from other R packages</a></li>
     </ul></li>
-    <li><a id="toc-Editing-data-1" href="#Editing-data">7.4 Editing data</a></li>
+    <li><a id="toc-Editing-data" href="#Editing-data">7.4 Editing data</a></li>
   </ul></li>
-  <li><a id="toc-Probability-distributions-1" href="#Probability-distributions">8 Probability distributions</a>
+  <li><a id="toc-Probability-distributions" href="#Probability-distributions">8 Probability distributions</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-R-as-a-set-of-statistical-tables-1" href="#R-as-a-set-of-statistical-tables">8.1 R as a set of statistical tables</a></li>
-    <li><a id="toc-Examining-the-distribution-of-a-set-of-data-1" href="#Examining-the-distribution-of-a-set-of-data">8.2 Examining the distribution of a set of data</a></li>
-    <li><a id="toc-One_002d-and-two_002dsample-tests-1" href="#One_002d-and-two_002dsample-tests">8.3 One- and two-sample tests</a></li>
+    <li><a id="toc-R-as-a-set-of-statistical-tables" href="#R-as-a-set-of-statistical-tables">8.1 R as a set of statistical tables</a></li>
+    <li><a id="toc-Examining-the-distribution-of-a-set-of-data" href="#Examining-the-distribution-of-a-set-of-data">8.2 Examining the distribution of a set of data</a></li>
+    <li><a id="toc-One_002d-and-two_002dsample-tests" href="#One_002d-and-two_002dsample-tests">8.3 One- and two-sample tests</a></li>
   </ul></li>
   <li><a id="toc-Grouping_002c-loops-and-conditional-execution" href="#Loops-and-conditional-execution">9 Grouping, loops and conditional execution</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Grouped-expressions-1" href="#Grouped-expressions">9.1 Grouped expressions</a></li>
-    <li><a id="toc-Control-statements-1" href="#Control-statements">9.2 Control statements</a>
+    <li><a id="toc-Grouped-expressions" href="#Grouped-expressions">9.1 Grouped expressions</a></li>
+    <li><a id="toc-Control-statements" href="#Control-statements">9.2 Control statements</a>
     <ul class="toc-numbered-mark">
       <li><a id="toc-Conditional-execution_003a-if-statements" href="#Conditional-execution">9.2.1 Conditional execution: <code class="code">if</code> statements</a></li>
       <li><a id="toc-Repetitive-execution_003a-for-loops_002c-repeat-and-while" href="#Repetitive-execution">9.2.2 Repetitive execution: <code class="code">for</code> loops, <code class="code">repeat</code> and <code class="code">while</code></a></li>
     </ul></li>
   </ul></li>
-  <li><a id="toc-Writing-your-own-functions-1" href="#Writing-your-own-functions">10 Writing your own functions</a>
+  <li><a id="toc-Writing-your-own-functions" href="#Writing-your-own-functions">10 Writing your own functions</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Simple-examples-1" href="#Simple-examples">10.1 Simple examples</a></li>
-    <li><a id="toc-Defining-new-binary-operators-1" href="#Defining-new-binary-operators">10.2 Defining new binary operators</a></li>
-    <li><a id="toc-Named-arguments-and-defaults-1" href="#Named-arguments-and-defaults">10.3 Named arguments and defaults</a></li>
-    <li><a id="toc-The-_2026-argument" href="#The-three-dots-argument">10.4 The &lsquo;<samp class="samp">&hellip;</samp>&rsquo; argument</a></li>
+    <li><a id="toc-Simple-examples" href="#Simple-examples">10.1 Simple examples</a></li>
+    <li><a id="toc-Defining-new-binary-operators" href="#Defining-new-binary-operators">10.2 Defining new binary operators</a></li>
+    <li><a id="toc-Named-arguments-and-defaults" href="#Named-arguments-and-defaults">10.3 Named arguments and defaults</a></li>
+    <li><a id="toc-The-_002e_002e_002e-argument" href="#The-_002e_002e_002e-argument">10.4 The &lsquo;<samp class="samp">...</samp>&rsquo; argument</a></li>
     <li><a id="toc-Assignments-within-functions" href="#Assignment-within-functions">10.5 Assignments within functions</a></li>
-    <li><a id="toc-More-advanced-examples-1" href="#More-advanced-examples">10.6 More advanced examples</a>
+    <li><a id="toc-More-advanced-examples" href="#More-advanced-examples">10.6 More advanced examples</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Efficiency-factors-in-block-designs-1" href="#Efficiency-factors-in-block-designs">10.6.1 Efficiency factors in block designs</a></li>
-      <li><a id="toc-Dropping-all-names-in-a-printed-array-1" href="#Dropping-all-names-in-a-printed-array">10.6.2 Dropping all names in a printed array</a></li>
-      <li><a id="toc-Recursive-numerical-integration-1" href="#Recursive-numerical-integration">10.6.3 Recursive numerical integration</a></li>
+      <li><a id="toc-Efficiency-factors-in-block-designs" href="#Efficiency-factors-in-block-designs">10.6.1 Efficiency factors in block designs</a></li>
+      <li><a id="toc-Dropping-all-names-in-a-printed-array" href="#Dropping-all-names-in-a-printed-array">10.6.2 Dropping all names in a printed array</a></li>
+      <li><a id="toc-Recursive-numerical-integration" href="#Recursive-numerical-integration">10.6.3 Recursive numerical integration</a></li>
     </ul></li>
-    <li><a id="toc-Scope-1" href="#Scope">10.7 Scope</a></li>
-    <li><a id="toc-Customizing-the-environment-1" href="#Customizing-the-environment">10.8 Customizing the environment</a></li>
+    <li><a id="toc-Scope" href="#Scope">10.7 Scope</a></li>
+    <li><a id="toc-Customizing-the-environment" href="#Customizing-the-environment">10.8 Customizing the environment</a></li>
     <li><a id="toc-Classes_002c-generic-functions-and-object-orientation" href="#Object-orientation">10.9 Classes, generic functions and object orientation</a></li>
   </ul></li>
-  <li><a id="toc-Statistical-models-in-R-1" href="#Statistical-models-in-R">11 Statistical models in R</a>
+  <li><a id="toc-Statistical-models-in-R" href="#Statistical-models-in-R">11 Statistical models in R</a>
   <ul class="toc-numbered-mark">
     <li><a id="toc-Defining-statistical-models_003b-formulae" href="#Formulae-for-statistical-models">11.1 Defining statistical models; formulae</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Contrasts-1" href="#Contrasts">11.1.1 Contrasts</a></li>
+      <li><a id="toc-Contrasts" href="#Contrasts">11.1.1 Contrasts</a></li>
     </ul></li>
-    <li><a id="toc-Linear-models-1" href="#Linear-models">11.2 Linear models</a></li>
-    <li><a id="toc-Generic-functions-for-extracting-model-information-1" href="#Generic-functions-for-extracting-model-information">11.3 Generic functions for extracting model information</a></li>
-    <li><a id="toc-Analysis-of-variance-and-model-comparison-1" href="#Analysis-of-variance-and-model-comparison">11.4 Analysis of variance and model comparison</a>
+    <li><a id="toc-Linear-models" href="#Linear-models">11.2 Linear models</a></li>
+    <li><a id="toc-Generic-functions-for-extracting-model-information" href="#Generic-functions-for-extracting-model-information">11.3 Generic functions for extracting model information</a></li>
+    <li><a id="toc-Analysis-of-variance-and-model-comparison" href="#Analysis-of-variance-and-model-comparison">11.4 Analysis of variance and model comparison</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-ANOVA-tables-1" href="#ANOVA-tables">11.4.1 ANOVA tables</a></li>
+      <li><a id="toc-ANOVA-tables" href="#ANOVA-tables">11.4.1 ANOVA tables</a></li>
     </ul></li>
-    <li><a id="toc-Updating-fitted-models-1" href="#Updating-fitted-models">11.5 Updating fitted models</a></li>
-    <li><a id="toc-Generalized-linear-models-1" href="#Generalized-linear-models">11.6 Generalized linear models</a>
+    <li><a id="toc-Updating-fitted-models" href="#Updating-fitted-models">11.5 Updating fitted models</a></li>
+    <li><a id="toc-Generalized-linear-models" href="#Generalized-linear-models">11.6 Generalized linear models</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Families-1" href="#Families">11.6.1 Families</a></li>
-      <li><a id="toc-The-glm_0028_0029-function-1" href="#The-glm_0028_0029-function">11.6.2 The <code class="code">glm()</code> function</a></li>
+      <li><a id="toc-Families" href="#Families">11.6.1 Families</a></li>
+      <li><a id="toc-The-glm_0028_0029-function" href="#The-glm_0028_0029-function">11.6.2 The <code class="code">glm()</code> function</a></li>
     </ul></li>
-    <li><a id="toc-Nonlinear-least-squares-and-maximum-likelihood-models-1" href="#Nonlinear-least-squares-and-maximum-likelihood-models">11.7 Nonlinear least squares and maximum likelihood models</a>
+    <li><a id="toc-Nonlinear-least-squares-and-maximum-likelihood-models" href="#Nonlinear-least-squares-and-maximum-likelihood-models">11.7 Nonlinear least squares and maximum likelihood models</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Least-squares-1" href="#Least-squares">11.7.1 Least squares</a></li>
-      <li><a id="toc-Maximum-likelihood-1" href="#Maximum-likelihood">11.7.2 Maximum likelihood</a></li>
+      <li><a id="toc-Least-squares" href="#Least-squares">11.7.1 Least squares</a></li>
+      <li><a id="toc-Maximum-likelihood" href="#Maximum-likelihood">11.7.2 Maximum likelihood</a></li>
     </ul></li>
-    <li><a id="toc-Some-non_002dstandard-models-1" href="#Some-non_002dstandard-models">11.8 Some non-standard models</a></li>
+    <li><a id="toc-Some-non_002dstandard-models" href="#Some-non_002dstandard-models">11.8 Some non-standard models</a></li>
   </ul></li>
   <li><a id="toc-Graphical-procedures" href="#Graphics">12 Graphical procedures</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-High_002dlevel-plotting-commands-1" href="#High_002dlevel-plotting-commands">12.1 High-level plotting commands</a>
+    <li><a id="toc-High_002dlevel-plotting-commands" href="#High_002dlevel-plotting-commands">12.1 High-level plotting commands</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-The-plot_0028_0029-function-1" href="#The-plot_0028_0029-function">12.1.1 The <code class="code">plot()</code> function</a></li>
-      <li><a id="toc-Displaying-multivariate-data-1" href="#Displaying-multivariate-data">12.1.2 Displaying multivariate data</a></li>
-      <li><a id="toc-Display-graphics-1" href="#Display-graphics">12.1.3 Display graphics</a></li>
-      <li><a id="toc-Arguments-to-high_002dlevel-plotting-functions-1" href="#Arguments-to-high_002dlevel-plotting-functions">12.1.4 Arguments to high-level plotting functions</a></li>
+      <li><a id="toc-The-plot_0028_0029-function" href="#The-plot_0028_0029-function">12.1.1 The <code class="code">plot()</code> function</a></li>
+      <li><a id="toc-Displaying-multivariate-data" href="#Displaying-multivariate-data">12.1.2 Displaying multivariate data</a></li>
+      <li><a id="toc-Display-graphics" href="#Display-graphics">12.1.3 Display graphics</a></li>
+      <li><a id="toc-Arguments-to-high_002dlevel-plotting-functions" href="#Arguments-to-high_002dlevel-plotting-functions">12.1.4 Arguments to high-level plotting functions</a></li>
     </ul></li>
-    <li><a id="toc-Low_002dlevel-plotting-commands-1" href="#Low_002dlevel-plotting-commands">12.2 Low-level plotting commands</a>
+    <li><a id="toc-Low_002dlevel-plotting-commands" href="#Low_002dlevel-plotting-commands">12.2 Low-level plotting commands</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Mathematical-annotation-1" href="#Mathematical-annotation">12.2.1 Mathematical annotation</a></li>
-      <li><a id="toc-Hershey-vector-fonts-1" href="#Hershey-vector-fonts">12.2.2 Hershey vector fonts</a></li>
+      <li><a id="toc-Mathematical-annotation" href="#Mathematical-annotation">12.2.1 Mathematical annotation</a></li>
+      <li><a id="toc-Hershey-vector-fonts" href="#Hershey-vector-fonts">12.2.2 Hershey vector fonts</a></li>
     </ul></li>
-    <li><a id="toc-Interacting-with-graphics-1" href="#Interacting-with-graphics">12.3 Interacting with graphics</a></li>
-    <li><a id="toc-Using-graphics-parameters-1" href="#Using-graphics-parameters">12.4 Using graphics parameters</a>
+    <li><a id="toc-Interacting-with-graphics" href="#Interacting-with-graphics">12.3 Interacting with graphics</a></li>
+    <li><a id="toc-Using-graphics-parameters" href="#Using-graphics-parameters">12.4 Using graphics parameters</a>
     <ul class="toc-numbered-mark">
       <li><a id="toc-Permanent-changes_003a-The-par_0028_0029-function" href="#The-par_0028_0029-function">12.4.1 Permanent changes: The <code class="code">par()</code> function</a></li>
       <li><a id="toc-Temporary-changes_003a-Arguments-to-graphics-functions" href="#Arguments-to-graphics-functions">12.4.2 Temporary changes: Arguments to graphics functions</a></li>
     </ul></li>
     <li><a id="toc-Graphics-parameters-list" href="#Graphics-parameters">12.5 Graphics parameters list</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Graphical-elements-1" href="#Graphical-elements">12.5.1 Graphical elements</a></li>
-      <li><a id="toc-Axes-and-tick-marks-1" href="#Axes-and-tick-marks">12.5.2 Axes and tick marks</a></li>
-      <li><a id="toc-Figure-margins-1" href="#Figure-margins">12.5.3 Figure margins</a></li>
-      <li><a id="toc-Multiple-figure-environment-1" href="#Multiple-figure-environment">12.5.4 Multiple figure environment</a></li>
+      <li><a id="toc-Graphical-elements" href="#Graphical-elements">12.5.1 Graphical elements</a></li>
+      <li><a id="toc-Axes-and-tick-marks" href="#Axes-and-tick-marks">12.5.2 Axes and tick marks</a></li>
+      <li><a id="toc-Figure-margins" href="#Figure-margins">12.5.3 Figure margins</a></li>
+      <li><a id="toc-Multiple-figure-environment" href="#Multiple-figure-environment">12.5.4 Multiple figure environment</a></li>
     </ul></li>
-    <li><a id="toc-Device-drivers-1" href="#Device-drivers">12.6 Device drivers</a>
+    <li><a id="toc-Device-drivers" href="#Device-drivers">12.6 Device drivers</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-PostScript-diagrams-for-typeset-documents-1" href="#PostScript-diagrams-for-typeset-documents">12.6.1 PostScript diagrams for typeset documents</a></li>
-      <li><a id="toc-Multiple-graphics-devices-1" href="#Multiple-graphics-devices">12.6.2 Multiple graphics devices</a></li>
+      <li><a id="toc-PostScript-diagrams-for-typeset-documents" href="#PostScript-diagrams-for-typeset-documents">12.6.1 PostScript diagrams for typeset documents</a></li>
+      <li><a id="toc-Multiple-graphics-devices" href="#Multiple-graphics-devices">12.6.2 Multiple graphics devices</a></li>
     </ul></li>
-    <li><a id="toc-Dynamic-graphics-1" href="#Dynamic-graphics">12.7 Dynamic graphics</a></li>
+    <li><a id="toc-Dynamic-graphics" href="#Dynamic-graphics">12.7 Dynamic graphics</a></li>
   </ul></li>
-  <li><a id="toc-Packages-1" href="#Packages">13 Packages</a>
+  <li><a id="toc-Packages" href="#Packages">13 Packages</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Standard-packages-1" href="#Standard-packages">13.1 Standard packages</a></li>
-    <li><a id="toc-Contributed-packages-and-CRAN-1" href="#Contributed-packages-and-CRAN">13.2 Contributed packages and <abbr class="acronym">CRAN</abbr></a></li>
-    <li><a id="toc-Namespaces-1" href="#Namespaces">13.3 Namespaces</a></li>
+    <li><a id="toc-Standard-packages" href="#Standard-packages">13.1 Standard packages</a></li>
+    <li><a id="toc-Contributed-packages-and-CRAN" href="#Contributed-packages-and-CRAN">13.2 Contributed packages and <abbr class="acronym">CRAN</abbr></a></li>
+    <li><a id="toc-Namespaces" href="#Namespaces">13.3 Namespaces</a></li>
   </ul></li>
-  <li><a id="toc-OS-facilities-1" href="#OS-facilities">14 OS facilities</a>
+  <li><a id="toc-OS-facilities" href="#OS-facilities">14 OS facilities</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Files-and-directories-1" href="#Files-and-directories">14.1 Files and directories</a></li>
-    <li><a id="toc-Filepaths-1" href="#Filepaths">14.2 Filepaths</a></li>
-    <li><a id="toc-System-commands-1" href="#System-commands">14.3 System commands</a></li>
-    <li><a id="toc-Compression-and-Archives-1" href="#Compression-and-Archives">14.4 Compression and Archives</a></li>
+    <li><a id="toc-Files-and-directories" href="#Files-and-directories">14.1 Files and directories</a></li>
+    <li><a id="toc-Filepaths" href="#Filepaths">14.2 Filepaths</a></li>
+    <li><a id="toc-System-commands" href="#System-commands">14.3 System commands</a></li>
+    <li><a id="toc-Compression-and-Archives" href="#Compression-and-Archives">14.4 Compression and Archives</a></li>
   </ul></li>
-  <li><a id="toc-A-sample-session-1" href="#A-sample-session">Appendix A A sample session</a></li>
-  <li><a id="toc-Invoking-R-1" href="#Invoking-R">Appendix B Invoking R</a>
+  <li><a id="toc-A-sample-session" href="#A-sample-session">Appendix A A sample session</a></li>
+  <li><a id="toc-Invoking-R" href="#Invoking-R">Appendix B Invoking R</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Invoking-R-from-the-command-line-1" href="#Invoking-R-from-the-command-line">B.1 Invoking R from the command line</a></li>
-    <li><a id="toc-Invoking-R-under-Windows-1" href="#Invoking-R-under-Windows">B.2 Invoking R under Windows</a></li>
-    <li><a id="toc-Invoking-R-under-macOS-1" href="#Invoking-R-under-macOS">B.3 Invoking R under macOS</a></li>
-    <li><a id="toc-Scripting-with-R-1" href="#Scripting-with-R">B.4 Scripting with R</a></li>
+    <li><a id="toc-Invoking-R-from-the-command-line" href="#Invoking-R-from-the-command-line">B.1 Invoking R from the command line</a></li>
+    <li><a id="toc-Invoking-R-under-Windows" href="#Invoking-R-under-Windows">B.2 Invoking R under Windows</a></li>
+    <li><a id="toc-Invoking-R-under-macOS" href="#Invoking-R-under-macOS">B.3 Invoking R under macOS</a></li>
+    <li><a id="toc-Scripting-with-R" href="#Scripting-with-R">B.4 Scripting with R</a></li>
   </ul></li>
-  <li><a id="toc-The-command_002dline-editor-1" href="#The-command_002dline-editor">Appendix C The command-line editor</a>
+  <li><a id="toc-The-command_002dline-editor" href="#The-command_002dline-editor">Appendix C The command-line editor</a>
   <ul class="toc-numbered-mark">
     <li><a id="toc-Preliminaries" href="#Preliminaries">C.1 Preliminaries</a></li>
     <li><a id="toc-Editing-actions" href="#Editing-actions">C.2 Editing actions</a></li>
     <li><a id="toc-Command_002dline-editor-summary" href="#Command_002dline-editor-summary">C.3 Command-line editor summary</a></li>
   </ul></li>
-  <li><a id="toc-Function-and-variable-index-1" href="#Function-and-variable-index" rel="index">Appendix D Function and variable index</a></li>
-  <li><a id="toc-Concept-index-1" href="#Concept-index" rel="index">Appendix E Concept index</a></li>
-  <li><a id="toc-References-1" href="#References">Appendix F References</a></li>
+  <li><a id="toc-References" href="#References">References</a></li>
+  <li><a id="toc-Function-and-variable-index" href="#Function-and-variable-index" rel="index">Function and variable index</a></li>
+  <li><a id="toc-Concept-index" href="#Concept-index" rel="index">Concept index</a></li>
 </ul>
 </div>
 </div>
@@ -453,14 +534,15 @@ correspondence to <a class="email" href="mailto:R-help@R-project.org">R-help@R-p
 </p>
 <h4 class="subheading" id="Suggestions-to-the-reader"><span>Suggestions to the reader<a class="copiable-link" href="#Suggestions-to-the-reader"> &para;</a></span></h4>
 
-<p>Most R novices will start with the introductory session in Appendix
-A.  This should give some familiarity with the style of R sessions
+<p>Most R novices will start with <a class="ref" href="#A-sample-session">A sample session</a>.
+This should give some familiarity with the style of R sessions
 and more importantly some instant feedback on what actually happens.
 </p>
 <p>Many users will come to R mainly for its graphical facilities.
 See <a class="xref" href="#Graphics">Graphical procedures</a>, which can be read at almost any time and need not wait
 until all the preceding sections have been digested.
 </p>
+
 
 <hr>
 </div>
@@ -489,7 +571,7 @@ Next: <a href="#Simple-manipulations-numbers-and-vectors" accesskey="n" rel="nex
 <div class="section-level-extent" id="The-R-environment">
 <div class="nav-panel">
 <p>
-Next: <a href="#Related-software-and-documentation" accesskey="n" rel="next">Related software and documentation</a>, Previous: <a href="#Introduction-and-preliminaries" accesskey="p" rel="prev">Introduction and preliminaries</a>, Up: <a href="#Introduction-and-preliminaries" accesskey="u" rel="up">Introduction and preliminaries</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Related-software-and-documentation" accesskey="n" rel="next">Related software and documentation</a>, Up: <a href="#Introduction-and-preliminaries" accesskey="u" rel="up">Introduction and preliminaries</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="The-R-environment-1"><span>1.1 The R environment<a class="copiable-link" href="#The-R-environment-1"> &para;</a></span></h3>
 
@@ -521,6 +603,7 @@ large collection of <em class="emph">packages</em>.  However, most programs writ
 R are essentially ephemeral, written for a single piece of data
 analysis.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Related-software-and-documentation">
@@ -540,7 +623,7 @@ New S Language: A Programming Environment for Data Analysis and
 Graphics</em> by Richard A. Becker, John M. Chambers and
 Allan R. Wilks.  The new features of the 1991 release of S
 are covered in <em class="emph">Statistical Models in S</em> edited by John M.
-Chambers and Trevor J. Hastie.  The formal methods and classes of the 
+Chambers and Trevor J. Hastie.  The formal methods and classes of the
 <strong class="strong">methods</strong> package are based on those described in <em class="emph">Programming
 with Data</em> by John M. Chambers.  See <a class="xref" href="#References">References</a>, for precise
 references.
@@ -548,8 +631,9 @@ references.
 <p>There are now a number of books which describe how to use R for data
 analysis and statistics, and documentation for S/<small class="sc">S-PLUS</small> can
 typically be used with R, keeping the differences between the S
-implementations in mind.  
-See <a data-manual="R-FAQ" href="R-FAQ.html#What-documentation-exists-for-R_003f">What documentation exists for R?</a> in <cite class="cite">R FAQ</cite>.
+implementations in mind.
+See <a data-manual="R-FAQ" href="https://CRAN.R-project.org/doc/manuals/R-FAQ.html#What-documentation-exists-for-R_003f">What documentation exists for R?</a> in <cite class="cite">R FAQ</cite>
+for more information.
 </p>
 
 <hr>
@@ -585,6 +669,7 @@ copious output from a regression or discriminant analysis, R will
 give minimal output and store the results in a fit object for subsequent
 interrogation by further R functions.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="R-and-the-window-system">
@@ -611,12 +696,13 @@ features of R is a straightforward if somewhat tedious procedure, and
 will not be considered further here.  Users in difficulty should seek
 local expert help.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Using-R-interactively">
 <div class="nav-panel">
 <p>
-Next: <a href="#Getting-help" accesskey="n" rel="next">Getting help with functions and features</a>, Previous: <a href="#R-and-the-window-system" accesskey="p" rel="prev">R and the window system</a>, Up: <a href="#Introduction-and-preliminaries" accesskey="u" rel="up">Introduction and preliminaries</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#An-introductory-session" accesskey="n" rel="next">An introductory session</a>, Previous: <a href="#R-and-the-window-system" accesskey="p" rel="prev">R and the window system</a>, Up: <a href="#Introduction-and-preliminaries" accesskey="u" rel="up">Introduction and preliminaries</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Using-R-interactively-1"><span>1.5 Using R interactively<a class="copiable-link" href="#Using-R-interactively-1"> &para;</a></span></h3>
 
@@ -684,20 +770,27 @@ follow is basically the same.  Create a folder as the working directory,
 and set that in the <samp class="file">Start In</samp> field in your R shortcut.
 Then launch R by double clicking on the icon.
 </p>
+
+<hr>
 </div>
 <div class="section-level-extent" id="An-introductory-session">
-<h3 class="section"><span>1.6 An introductory session<a class="copiable-link" href="#An-introductory-session"> &para;</a></span></h3>
+<div class="nav-panel">
+<p>
+Next: <a href="#Getting-help" accesskey="n" rel="next">Getting help with functions and features</a>, Previous: <a href="#Using-R-interactively" accesskey="p" rel="prev">Using R interactively</a>, Up: <a href="#Introduction-and-preliminaries" accesskey="u" rel="up">Introduction and preliminaries</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+</div>
+<h3 class="section" id="An-introductory-session-1"><span>1.6 An introductory session<a class="copiable-link" href="#An-introductory-session-1"> &para;</a></span></h3>
 
 <p>Readers wishing to get a feel for R at a computer before proceeding
 are strongly advised to work through the introductory session
 given in <a class="ref" href="#A-sample-session">A sample session</a>.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Getting-help">
 <div class="nav-panel">
 <p>
-Next: <a href="#R-commands_003b-case-sensitivity-etc" accesskey="n" rel="next">R commands, case sensitivity, etc.</a>, Previous: <a href="#Using-R-interactively" accesskey="p" rel="prev">Using R interactively</a>, Up: <a href="#Introduction-and-preliminaries" accesskey="u" rel="up">Introduction and preliminaries</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#R-commands_003b-case-sensitivity-etc" accesskey="n" rel="next">R commands, case sensitivity, etc.</a>, Previous: <a href="#An-introductory-session" accesskey="p" rel="prev">An introductory session</a>, Up: <a href="#Introduction-and-preliminaries" accesskey="u" rel="up">Introduction and preliminaries</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Getting-help-with-functions-and-features"><span>1.7 Getting help with functions and features<a class="copiable-link" href="#Getting-help-with-functions-and-features"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-help"></a>
@@ -748,7 +841,7 @@ functions.  It can be a great way to get your bearings quickly and to
 understand the breadth of what R has to offer.
 </p>
 <a class="index-entry-id" id="index-help_002esearch"></a>
-<p>The <code class="code">help.search</code> command (alternatively <code class="code">??</code>) 
+<p>The <code class="code">help.search</code> command (alternatively <code class="code">??</code>)
 allows searching for help in various
 ways. For example,
 </p>
@@ -774,6 +867,7 @@ ways. For example,
 
 <p>for further details.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="R-commands_003b-case-sensitivity-etc">
@@ -823,6 +917,7 @@ and indicate continuation by simple indenting.
 </p>
 <p>Command lines entered at the console are limited<a class="footnote" id="DOCF4" href="#FOOT4"><sup>4</sup></a> to about 4095 bytes (not characters).
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Recall-and-correction-of-previous-commands">
@@ -846,8 +941,8 @@ You can find out how to do this by reading the manual entry for the
 </p>
 <p>Alternatively, the Emacs text editor provides more general support
 mechanisms (via <abbr class="acronym">ESS</abbr>, <em class="emph">Emacs Speaks Statistics</em>) for
-working interactively with R.  
-See <a data-manual="R-FAQ" href="R-FAQ.html#R-and-Emacs">R and Emacs</a> in <cite class="cite">R FAQ</cite>.
+working interactively with R.
+See <a data-manual="R-FAQ" href="https://CRAN.R-project.org/doc/manuals/R-FAQ.html#R-and-Emacs">R and Emacs</a> in <cite class="cite">R FAQ</cite> for more information.
 </p>
 
 <hr>
@@ -886,6 +981,7 @@ may be executed at any time in an R session with the command
 
 <p>restores it to the console once again.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Data-permanency-and-removing-objects">
@@ -939,6 +1035,8 @@ are often meaningful in the context of a single analysis, but it can be
 quite hard to decide what they might be when the several analyses have
 been conducted in the same directory.
 </p>
+
+
 <hr>
 </div>
 </div>
@@ -965,7 +1063,7 @@ Next: <a href="#Objects" accesskey="n" rel="next">Objects, their modes and attri
 <div class="section-level-extent" id="Vectors-and-assignment">
 <div class="nav-panel">
 <p>
-Next: <a href="#Vector-arithmetic" accesskey="n" rel="next">Vector arithmetic</a>, Previous: <a href="#Simple-manipulations-numbers-and-vectors" accesskey="p" rel="prev">Simple manipulations; numbers and vectors</a>, Up: <a href="#Simple-manipulations-numbers-and-vectors" accesskey="u" rel="up">Simple manipulations; numbers and vectors</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Vector-arithmetic" accesskey="n" rel="next">Vector arithmetic</a>, Up: <a href="#Simple-manipulations-numbers-and-vectors" accesskey="u" rel="up">Simple manipulations; numbers and vectors</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Vectors-and-assignment-1"><span>2.1 Vectors and assignment<a class="copiable-link" href="#Vectors-and-assignment-1"> &para;</a></span></h3>
 
@@ -1034,6 +1132,7 @@ the value of <code class="code">x</code>, of course, unchanged).
 <p>would create a vector <code class="code">y</code> with 11 entries consisting of two copies
 of <code class="code">x</code> with a zero in the middle place.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Vector-arithmetic">
@@ -1047,9 +1146,9 @@ Next: <a href="#Generating-regular-sequences" accesskey="n" rel="next">Generatin
 operations are performed element by element.  Vectors occurring in the
 same expression need not all be of the same length.  If they are not,
 the value of the expression is a vector with the same length as the
-longest vector which occurs in the expression.  Shorter vectors in the
-expression are <em class="emph">recycled</em> as often as need be (perhaps
-fractionally) until they match the length of the longest vector.  In
+longest vector which occurs in the expression.  <em class="emph">Recycling</em> occurs in each
+binary operation: the shorter vector is recycled as often as need be (perhaps
+fractionally) until it matches the length of the longer vector.  In
 particular a constant is simply repeated.  So with the above assignments
 the command
 <a class="index-entry-id" id="index-Recycling-rule"></a>
@@ -1224,6 +1323,7 @@ useful version is
 <p>which repeats each element of <code class="code">x</code> five times before moving on to
 the next.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Logical-vectors">
@@ -1278,6 +1378,7 @@ and <code class="code">TRUE</code> becoming <code class="code">1</code>.  Howeve
 logical vectors and their coerced numeric counterparts are not
 equivalent, for example see the next subsection.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Missing-values">
@@ -1339,6 +1440,7 @@ and <code class="code">NaN</code> values.  To differentiate these, <code class="
 <p>Missing values are sometimes printed as <code class="code">&lt;NA&gt;</code> when character
 vectors are printed without quotes.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Character-vectors">
@@ -1393,6 +1495,7 @@ thus <code class="code">c(&quot;X&quot;, &quot;Y&quot;)</code> is repeated 5 tim
 <code class="code">1:10</code>.
 <a class="footnote" id="DOCF9" href="#FOOT9"><sup>9</sup></a>
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Index-vectors">
@@ -1507,6 +1610,7 @@ expression in place of the vector name does not make much sense here.
 <pre class="example-preformatted">&gt; y &lt;- abs(y)
 </pre></div>
 
+
 <hr>
 </div>
 <div class="section-level-extent" id="Other-types-of-objects">
@@ -1546,6 +1650,8 @@ extend R.  See <a class="xref" href="#Writing-your-own-functions">Writing your o
 
 </li></ul>
 
+
+
 <hr>
 </div>
 </div>
@@ -1570,7 +1676,7 @@ Next: <a href="#Factors" accesskey="n" rel="next">Ordered and unordered factors<
 <div class="section-level-extent" id="The-intrinsic-attributes-mode-and-length">
 <div class="nav-panel">
 <p>
-Next: <a href="#Changing-the-length-of-an-object" accesskey="n" rel="next">Changing the length of an object</a>, Previous: <a href="#Objects" accesskey="p" rel="prev">Objects, their modes and attributes</a>, Up: <a href="#Objects" accesskey="u" rel="up">Objects, their modes and attributes</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Changing-the-length-of-an-object" accesskey="n" rel="next">Changing the length of an object</a>, Up: <a href="#Objects" accesskey="u" rel="up">Objects, their modes and attributes</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Intrinsic-attributes_003a-mode-and-length"><span>3.1 Intrinsic attributes: mode and length<a class="copiable-link" href="#Intrinsic-attributes_003a-mode-and-length"> &para;</a></span></h3>
 
@@ -1649,6 +1755,7 @@ with some other attribute it may not already possess.  The reader should
 consult the different help files to become familiar with them.
 </p>
 
+
 <hr>
 </div>
 <div class="section-level-extent" id="Changing-the-length-of-an-object">
@@ -1698,6 +1805,7 @@ then retain just the first three values by
 
 <p>and vectors can be extended (by missing values) in the same way.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Getting-and-setting-attributes">
@@ -1733,6 +1841,7 @@ change an existing one.  For example
 
 <p>allows R to treat <code class="code">z</code> as if it were a 10-by-10 matrix.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="The-class-of-an-object">
@@ -1778,6 +1887,7 @@ to terms with the idea of class and generic functions.
 </p>
 <p>Generic functions and classes will be discussed further in <a class="ref" href="#Object-orientation">Classes, generic functions and object orientation</a>, but only briefly.
 </p>
+
 <hr>
 </div>
 </div>
@@ -1851,7 +1961,7 @@ used.
 <div class="section-level-extent" id="The-function-tapply_0028_0029-and-ragged-arrays">
 <div class="nav-panel">
 <p>
-Next: <a href="#Ordered-factors" accesskey="n" rel="next">Ordered factors</a>, Previous: <a href="#Factors" accesskey="p" rel="prev">Ordered and unordered factors</a>, Up: <a href="#Factors" accesskey="u" rel="up">Ordered and unordered factors</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Ordered-factors" accesskey="n" rel="next">Ordered factors</a>, Up: <a href="#Factors" accesskey="u" rel="up">Ordered and unordered factors</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="The-function-tapply_0028_0029-and-ragged-arrays-1"><span>4.2 The function <code class="code">tapply()</code> and ragged arrays<a class="copiable-link" href="#The-function-tapply_0028_0029-and-ragged-arrays-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-tapply"></a>
@@ -1962,6 +2072,7 @@ ordering of the levels, but the contrasts generated for them in fitting
 linear models are different.
 </p>
 
+
 <hr>
 </div>
 </div>
@@ -1989,7 +2100,7 @@ Next: <a href="#Lists-and-data-frames" accesskey="n" rel="next">Lists and data f
 <div class="section-level-extent" id="Arrays">
 <div class="nav-panel">
 <p>
-Next: <a href="#Array-indexing" accesskey="n" rel="next">Array indexing.  Subsections of an array</a>, Previous: <a href="#Arrays-and-matrices" accesskey="p" rel="prev">Arrays and matrices</a>, Up: <a href="#Arrays-and-matrices" accesskey="u" rel="up">Arrays and matrices</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Array-indexing" accesskey="n" rel="next">Array indexing.  Subsections of an array</a>, Up: <a href="#Arrays-and-matrices" accesskey="u" rel="up">Arrays and matrices</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Arrays-1"><span>5.1 Arrays<a class="copiable-link" href="#Arrays-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-Arrays"></a>
@@ -2034,6 +2145,7 @@ with the first subscript moving fastest and the last subscript slowest.
 same way as vectors (including when printing), but the exceptions can
 cause confusion.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Array-indexing">
@@ -2170,6 +2282,7 @@ follows:
 logical or character matrix) supplied as a matrix is treated as an
 indexing vector.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="The-array_0028_0029-function">
@@ -2235,6 +2348,7 @@ concerning mixed array and vector calculations has to be considered a
 little more carefully.
 </p>
 
+
 <ul class="mini-toc">
 <li><a href="#The-recycling-rule" accesskey="1">Mixed vector and array arithmetic.  The recycling rule</a></li>
 </ul>
@@ -2242,7 +2356,7 @@ little more carefully.
 <div class="subsection-level-extent" id="The-recycling-rule">
 <div class="nav-panel">
 <p>
-Previous: <a href="#The-array_0028_0029-function" accesskey="p" rel="prev">The <code class="code">array()</code> function</a>, Up: <a href="#The-array_0028_0029-function" accesskey="u" rel="up">The <code class="code">array()</code> function</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Up: <a href="#The-array_0028_0029-function" accesskey="u" rel="up">The <code class="code">array()</code> function</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Mixed-vector-and-array-arithmetic_002e-The-recycling-rule"><span>5.4.1 Mixed vector and array arithmetic.  The recycling rule<a class="copiable-link" href="#Mixed-vector-and-array-arithmetic_002e-The-recycling-rule"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-Recycling-rule-1"></a>
@@ -2263,6 +2377,7 @@ arrays must all have the same <code class="code">dim</code> attribute or an erro
 been precipitated, the result is an array structure with the common
 <code class="code">dim</code> attribute of its array operands.
 </li></ul>
+
 
 <hr>
 </div>
@@ -2342,6 +2457,7 @@ to be impractical.
 <p>It is also perhaps surprising that about 1 in 20 such matrices is
 singular.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Generalized-transpose-of-an-array">
@@ -2372,6 +2488,7 @@ function <code class="code">t()</code>
 <a class="index-entry-id" id="index-t"></a>
 is available, so we could have used <code class="code">B &lt;- t(A)</code>.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Matrix-facilities">
@@ -2404,7 +2521,7 @@ number of rows and columns in the matrix <code class="code">A</code> respectivel
 <div class="subsection-level-extent" id="Multiplication">
 <div class="nav-panel">
 <p>
-Next: <a href="#Linear-equations-and-inversion" accesskey="n" rel="next">Linear equations and inversion</a>, Previous: <a href="#Matrix-facilities" accesskey="p" rel="prev">Matrix facilities</a>, Up: <a href="#Matrix-facilities" accesskey="u" rel="up">Matrix facilities</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Linear-equations-and-inversion" accesskey="n" rel="next">Linear equations and inversion</a>, Up: <a href="#Matrix-facilities" accesskey="u" rel="up">Matrix facilities</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Matrix-multiplication"><span>5.7.1 Matrix multiplication<a class="copiable-link" href="#Matrix-multiplication"> &para;</a></span></h4>
 
@@ -2543,7 +2660,6 @@ eigenvectors if they are not needed by using the expression
 <div class="example">
 <pre class="example-preformatted">&gt; evals &lt;- eigen(Sm, only.values = TRUE)$values
 </pre></div>
-
 
 <hr>
 </div>
@@ -2699,6 +2815,7 @@ Hence <code class="code">cbind(x)</code> and <code class="code">rbind(x)</code> 
 explicitly to allow the vector <code class="code">x</code> to be treated as a column or row
 matrix respectively.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="The-concatenation-function-c_0028_0029-with-arrays">
@@ -2734,6 +2851,7 @@ one argument, simply for this side-effect:
 between them is largely a matter of style (with the former being
 preferable).
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Frequency-tables-from-factors">
@@ -2790,6 +2908,8 @@ incomef   act nsw nt qld sa tas vic wa
 
 <p>Extension to higher-way frequency tables is immediate.
 </p>
+
+
 <hr>
 </div>
 </div>
@@ -2810,7 +2930,7 @@ Next: <a href="#Reading-data-from-files" accesskey="n" rel="next">Reading data f
 <div class="section-level-extent" id="Lists">
 <div class="nav-panel">
 <p>
-Next: <a href="#Constructing-and-modifying-lists" accesskey="n" rel="next">Constructing and modifying lists</a>, Previous: <a href="#Lists-and-data-frames" accesskey="p" rel="prev">Lists and data frames</a>, Up: <a href="#Lists-and-data-frames" accesskey="u" rel="up">Lists and data frames</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Constructing-and-modifying-lists" accesskey="n" rel="next">Constructing and modifying lists</a>, Up: <a href="#Lists-and-data-frames" accesskey="u" rel="up">Lists and data frames</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Lists-1"><span>6.1 Lists<a class="copiable-link" href="#Lists-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-Lists"></a>
@@ -2891,6 +3011,7 @@ as <code class="code">Lst$cov</code>.
 other and may be handled as such.  Other structures besides lists may,
 of course, similarly be given a <em class="emph">names</em> attribute also.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Constructing-and-modifying-lists">
@@ -2922,6 +3043,7 @@ additional components.  For example
 </pre></div>
 
 
+
 <ul class="mini-toc">
 <li><a href="#Concatenating-lists" accesskey="1">Concatenating lists</a></li>
 </ul>
@@ -2929,7 +3051,7 @@ additional components.  For example
 <div class="subsection-level-extent" id="Concatenating-lists">
 <div class="nav-panel">
 <p>
-Previous: <a href="#Constructing-and-modifying-lists" accesskey="p" rel="prev">Constructing and modifying lists</a>, Up: <a href="#Constructing-and-modifying-lists" accesskey="u" rel="up">Constructing and modifying lists</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Up: <a href="#Constructing-and-modifying-lists" accesskey="u" rel="up">Constructing and modifying lists</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Concatenating-lists-1"><span>6.2.1 Concatenating lists<a class="copiable-link" href="#Concatenating-lists-1"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-Concatenating-lists"></a>
@@ -2990,7 +3112,7 @@ conventions.
 <div class="subsection-level-extent" id="Making-data-frames">
 <div class="nav-panel">
 <p>
-Next: <a href="#attach_0028_0029-and-detach_0028_0029" accesskey="n" rel="next"><code class="code">attach()</code> and <code class="code">detach()</code></a>, Previous: <a href="#Data-frames" accesskey="p" rel="prev">Data frames</a>, Up: <a href="#Data-frames" accesskey="u" rel="up">Data frames</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#attach_0028_0029-and-detach_0028_0029" accesskey="n" rel="next"><code class="code">attach()</code> and <code class="code">detach()</code></a>, Up: <a href="#Data-frames" accesskey="u" rel="up">Data frames</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Making-data-frames-1"><span>6.3.1 Making data frames<a class="copiable-link" href="#Making-data-frames-1"> &para;</a></span></h4>
 
@@ -3173,6 +3295,8 @@ the search path.
 [1] &quot;.GlobalEnv&quot;   &quot;Autoloads&quot;    &quot;package:base&quot;
 </pre></div>
 
+
+
 <hr>
 </div>
 </div>
@@ -3199,7 +3323,7 @@ the <code class="code">read.table()</code> function.  There is also a more primi
 function, <code class="code">scan()</code>, that can be called directly.
 </p>
 <p>For more details on importing data into R and also exporting data,
-see the <em class="emph">R Data Import/Export</em> manual.
+see <cite class="cite"><a data-manual="R-data" href="https://CRAN.R-project.org/doc/manuals/R-data.html#Top">R Data Import/Export</a></cite>.
 </p>
 
 <ul class="mini-toc">
@@ -3212,7 +3336,7 @@ see the <em class="emph">R Data Import/Export</em> manual.
 <div class="section-level-extent" id="The-read_002etable_0028_0029-function">
 <div class="nav-panel">
 <p>
-Next: <a href="#The-scan_0028_0029-function" accesskey="n" rel="next">The <code class="code">scan()</code> function</a>, Previous: <a href="#Reading-data-from-files" accesskey="p" rel="prev">Reading data from files</a>, Up: <a href="#Reading-data-from-files" accesskey="u" rel="up">Reading data from files</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#The-scan_0028_0029-function" accesskey="n" rel="next">The <code class="code">scan()</code> function</a>, Up: <a href="#Reading-data-from-files" accesskey="u" rel="up">Reading data from files</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="The-read_002etable_0028_0029-function-1"><span>7.1 The <code class="code">read.table()</code> function<a class="copiable-link" href="#The-read_002etable_0028_0029-function-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-read_002etable"></a>
@@ -3233,7 +3357,7 @@ arrangement is presumed to be in force.  So the first few lines of a file
 to be read as a data frame might look as follows.
 </p>
 <blockquote class="quotation">
-<table summary="" class="cartouche" border="1"><tr><td>
+<table summary="" class="cartouche"><tr><td>
 <div class="example">
 <pre class="example-preformatted"><span class="r">Input file form with names and row labels:</span>
 
@@ -3264,7 +3388,7 @@ default labels.  In this case the file may omit the row label column as in
 the following.
 </p>
 <blockquote class="quotation">
-<table summary="" class="cartouche" border="1"><tr><td>
+<table summary="" class="cartouche"><tr><td>
 <div class="example">
 <pre class="example-preformatted"><span class="r">Input file form without row labels:</span>
 
@@ -3347,6 +3471,7 @@ dummy value.
 <p>There are more elaborate input facilities available and these are
 detailed in the manuals.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Accessing-builtin-datasets">
@@ -3399,6 +3524,7 @@ automatically included in the search.
 </p>
 <p>User-contributed packages can be a rich source of datasets.
 </p>
+
 <hr>
 </div>
 </div>
@@ -3432,6 +3558,7 @@ original dataset <code class="code">xold</code>, the simplest way is to use
 <p>to enter new data via the spreadsheet interface.
 </p>
 
+
 <hr>
 </div>
 </div>
@@ -3453,7 +3580,7 @@ Next: <a href="#Loops-and-conditional-execution" accesskey="n" rel="next">Groupi
 <div class="section-level-extent" id="R-as-a-set-of-statistical-tables">
 <div class="nav-panel">
 <p>
-Next: <a href="#Examining-the-distribution-of-a-set-of-data" accesskey="n" rel="next">Examining the distribution of a set of data</a>, Previous: <a href="#Probability-distributions" accesskey="p" rel="prev">Probability distributions</a>, Up: <a href="#Probability-distributions" accesskey="u" rel="up">Probability distributions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Examining-the-distribution-of-a-set-of-data" accesskey="n" rel="next">Examining the distribution of a set of data</a>, Up: <a href="#Probability-distributions" accesskey="u" rel="up">Probability distributions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="R-as-a-set-of-statistical-tables-1"><span>8.1 R as a set of statistical tables<a class="copiable-link" href="#R-as-a-set-of-statistical-tables-1"> &para;</a></span></h3>
 
@@ -3529,6 +3656,7 @@ contributed packages, notably <a class="url" href="https://CRAN.R-project.org/pa
 <p>See the on-line help on <code class="code">RNG</code> for how random-number generation is
 done in R.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Examining-the-distribution-of-a-set-of-data">
@@ -3590,6 +3718,8 @@ and a display of the numbers by <code class="code">stem</code> (a &ldquo;stem an
 &gt; rug(eruptions) # <span class="r">show the actual data points</span>
 </pre></div>
 
+<div class="center"><img class="image" src="images/hist.png" alt="images/hist">
+</div>
 <a class="index-entry-id" id="index-density"></a>
 <a class="index-entry-id" id="index-Density-estimation"></a>
 <p>More elegant density plots can be made by <code class="code">density</code>, and we added a
@@ -3599,8 +3729,6 @@ smoothing (it usually does for &ldquo;interesting&rdquo; densities).  (Better
 automated methods of bandwidth choice are available, and in this example
 <code class="code">bw = &quot;SJ&quot;</code> gives a good result.)
 </p>
-<img class="image" src="images/hist.png" alt="images/hist">
-
 <p>We can plot the empirical cumulative distribution function by using the
 function <code class="code">ecdf</code>.
 <a class="index-entry-id" id="index-ecdf"></a>
@@ -3621,8 +3749,8 @@ Let us fit a normal distribution and overlay the fitted CDF.
 &gt; lines(x, pnorm(x, mean=mean(long), sd=sqrt(var(long))), lty=3)
 </pre></div>
 
-<img class="image" src="images/ecdf.png" alt="images/ecdf">
-
+<div class="center"><img class="image" src="images/ecdf.png" alt="images/ecdf">
+</div>
 <p>Quantile-quantile (Q-Q) plots can help us examine this more carefully.
 <a class="index-entry-id" id="index-Quantile_002dquantile-plots"></a>
 <a class="index-entry-id" id="index-qqnorm"></a>
@@ -3633,12 +3761,12 @@ Let us fit a normal distribution and overlay the fitted CDF.
 qqnorm(long); qqline(long)
 </pre></div>
 
-<p>which shows a reasonable fit but a shorter right tail than one would
+<div class="center"><img class="image" src="images/QQ.png" alt="images/QQ">
+</div>
+<p>This shows a reasonable fit but a shorter right tail than one would
 expect from a normal distribution.  Let us compare this with some
 simulated data from a <em class="math">t</em> distribution
 </p>
-<img class="image" src="images/QQ.png" alt="images/QQ">
-
 <div class="example">
 <pre class="example-preformatted">x &lt;- rt(250, df = 5)
 qqnorm(x); qqline(x)
@@ -3685,6 +3813,7 @@ alternative hypothesis: two.sided
 have estimated the parameters of the normal distribution from the same
 sample.)
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="One_002d-and-two_002dsample-tests">
@@ -3724,12 +3853,11 @@ boxplot(A, B)
 <a class="index-entry-id" id="index-boxplot"></a>
 <a class="index-entry-id" id="index-Box-plots"></a>
 
-<p>which indicates that the first group tends to give higher results than
+<div class="center"><img class="image" src="images/ice.png" alt="images/ice">
+</div>
+<p>The plot indicates that the first group tends to give higher results than
 the second.
-</p>
-<img class="image" src="images/ice.png" alt="images/ice">
-
-<p>To test for the equality of the means of the two examples, we can use
+To test for the equality of the means of the two examples, we can use
 an <em class="emph">unpaired</em> <em class="math">t</em>-test by
 <a class="index-entry-id" id="index-Student_0027s-t-test"></a>
 <a class="index-entry-id" id="index-t_002etest"></a>
@@ -3838,6 +3966,8 @@ Warning message:
 cannot compute correct p-values with ties in: ks.test(A, B)
 </pre></div>
 
+
+
 <hr>
 </div>
 </div>
@@ -3858,7 +3988,7 @@ Next: <a href="#Writing-your-own-functions" accesskey="n" rel="next">Writing you
 <div class="section-level-extent" id="Grouped-expressions">
 <div class="nav-panel">
 <p>
-Next: <a href="#Control-statements" accesskey="n" rel="next">Control statements</a>, Previous: <a href="#Loops-and-conditional-execution" accesskey="p" rel="prev">Grouping, loops and conditional execution</a>, Up: <a href="#Loops-and-conditional-execution" accesskey="u" rel="up">Grouping, loops and conditional execution</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Control-statements" accesskey="n" rel="next">Control statements</a>, Up: <a href="#Loops-and-conditional-execution" accesskey="u" rel="up">Grouping, loops and conditional execution</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Grouped-expressions-1"><span>9.1 Grouped expressions<a class="copiable-link" href="#Grouped-expressions-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-Grouped-expressions"></a>
@@ -3875,6 +4005,7 @@ is the result of the last expression in the group evaluated.  Since such
 a group is also an expression it may, for example, be itself included in
 parentheses and used as part of an even larger expression, and so on.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Control-statements">
@@ -3894,7 +4025,7 @@ Previous: <a href="#Grouped-expressions" accesskey="p" rel="prev">Grouped expres
 <div class="subsection-level-extent" id="Conditional-execution">
 <div class="nav-panel">
 <p>
-Next: <a href="#Repetitive-execution" accesskey="n" rel="next">Repetitive execution: <code class="code">for</code> loops, <code class="code">repeat</code> and <code class="code">while</code></a>, Previous: <a href="#Control-statements" accesskey="p" rel="prev">Control statements</a>, Up: <a href="#Control-statements" accesskey="u" rel="up">Control statements</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Repetitive-execution" accesskey="n" rel="next">Repetitive execution: <code class="code">for</code> loops, <code class="code">repeat</code> and <code class="code">while</code></a>, Up: <a href="#Control-statements" accesskey="u" rel="up">Control statements</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Conditional-execution_003a-if-statements"><span>9.2.1 Conditional execution: <code class="code">if</code> statements<a class="copiable-link" href="#Conditional-execution_003a-if-statements"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-if"></a>
@@ -3925,7 +4056,6 @@ b)</code> and returns a vector of the same length as <code class="code">conditio
 elements <code class="code">a[i]</code> if <code class="code">condition[i]</code> is true, otherwise
 <code class="code">b[i]</code> (where <code class="code">a</code> and <code class="code">b</code> are recycled as necessary).
 </p>
-
 <hr>
 </div>
 <div class="subsection-level-extent" id="Repetitive-execution">
@@ -4006,6 +4136,7 @@ cycle and skip to the &ldquo;next&rdquo;.
 <em class="emph">functions</em> which are discussed in <a class="ref" href="#Writing-your-own-functions">Writing your own functions</a>, and where more examples will emerge.
 </p>
 
+
 <hr>
 </div>
 </div>
@@ -4051,7 +4182,7 @@ anywhere a function call is legitimate.
 <li><a href="#Simple-examples" accesskey="1">Simple examples</a></li>
 <li><a href="#Defining-new-binary-operators" accesskey="2">Defining new binary operators</a></li>
 <li><a href="#Named-arguments-and-defaults" accesskey="3">Named arguments and defaults</a></li>
-<li><a href="#The-three-dots-argument" accesskey="4">The &lsquo;<samp class="samp">&hellip;</samp>&rsquo; argument</a></li>
+<li><a href="#The-_002e_002e_002e-argument" accesskey="4">The &lsquo;<samp class="samp">...</samp>&rsquo; argument</a></li>
 <li><a href="#Assignment-within-functions" accesskey="5">Assignments within functions</a></li>
 <li><a href="#More-advanced-examples" accesskey="6">More advanced examples</a></li>
 <li><a href="#Scope" accesskey="7">Scope</a></li>
@@ -4062,7 +4193,7 @@ anywhere a function call is legitimate.
 <div class="section-level-extent" id="Simple-examples">
 <div class="nav-panel">
 <p>
-Next: <a href="#Defining-new-binary-operators" accesskey="n" rel="next">Defining new binary operators</a>, Previous: <a href="#Writing-your-own-functions" accesskey="p" rel="prev">Writing your own functions</a>, Up: <a href="#Writing-your-own-functions" accesskey="u" rel="up">Writing your own functions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Defining-new-binary-operators" accesskey="n" rel="next">Defining new binary operators</a>, Up: <a href="#Writing-your-own-functions" accesskey="u" rel="up">Writing your own functions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Simple-examples-1"><span>10.1 Simple examples<a class="copiable-link" href="#Simple-examples-1"> &para;</a></span></h3>
 
@@ -4132,6 +4263,7 @@ part isolated in a simple to use function if it is going to be in
 frequent use.  If so, we may wish to make it a matrix binary operator
 for even more convenient use.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Defining-new-binary-operators">
@@ -4165,12 +4297,13 @@ as it presents special problems in this context.)
 matrix operator <code class="code">%o%</code> are other examples of binary operators
 defined in this way.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Named-arguments-and-defaults">
 <div class="nav-panel">
 <p>
-Next: <a href="#The-three-dots-argument" accesskey="n" rel="next">The &lsquo;<samp class="samp">&hellip;</samp>&rsquo; argument</a>, Previous: <a href="#Defining-new-binary-operators" accesskey="p" rel="prev">Defining new binary operators</a>, Up: <a href="#Writing-your-own-functions" accesskey="u" rel="up">Writing your own functions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#The-_002e_002e_002e-argument" accesskey="n" rel="next">The &lsquo;<samp class="samp">...</samp>&rsquo; argument</a>, Previous: <a href="#Defining-new-binary-operators" accesskey="p" rel="prev">Defining new binary operators</a>, Up: <a href="#Writing-your-own-functions" accesskey="u" rel="up">Writing your own functions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Named-arguments-and-defaults-1"><span>10.3 Named arguments and defaults<a class="copiable-link" href="#Named-arguments-and-defaults-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-Named-arguments"></a>
@@ -4227,15 +4360,15 @@ as
 involving other arguments to the same function; they are not restricted
 to be constants as in our simple example here.
 </p>
+
 <hr>
 </div>
-<div class="section-level-extent" id="The-three-dots-argument">
+<div class="section-level-extent" id="The-_002e_002e_002e-argument">
 <div class="nav-panel">
 <p>
 Next: <a href="#Assignment-within-functions" accesskey="n" rel="next">Assignments within functions</a>, Previous: <a href="#Named-arguments-and-defaults" accesskey="p" rel="prev">Named arguments and defaults</a>, Up: <a href="#Writing-your-own-functions" accesskey="u" rel="up">Writing your own functions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
-<h3 class="section" id="The-_2026-argument"><span>10.4 The &lsquo;<samp class="samp">&hellip;</samp>&rsquo; argument<a class="copiable-link" href="#The-_2026-argument"> &para;</a></span></h3>
-
+<a class="anchor" id="The-three-dots-argument"></a><h3 class="section" id="The-_002e_002e_002e-argument-1"><span>10.4 The &lsquo;<samp class="samp">...</samp>&rsquo; argument<a class="copiable-link" href="#The-_002e_002e_002e-argument-1"> &para;</a></span></h3>
 
 <p>Another frequent requirement is to allow one function to pass on
 argument settings to another.  For example many graphics functions use
@@ -4256,17 +4389,18 @@ passed on.  An outline example is given below.
 </pre></div>
 
 <p>Less frequently, a function will need to refer to components of
-&lsquo;<samp class="samp">&hellip;</samp>&rsquo;.  The expression <code class="code">list(...)</code> evaluates all such
+&lsquo;<samp class="samp">...</samp>&rsquo;.  The expression <code class="code">list(...)</code> evaluates all such
 arguments and returns them in a named list, while <code class="code">..1</code>,
 <code class="code">..2</code>, etc. evaluate them one at a time, with &lsquo;<samp class="samp">..n</samp>&rsquo;
 returning the n-th unmatched argument.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Assignment-within-functions">
 <div class="nav-panel">
 <p>
-Next: <a href="#More-advanced-examples" accesskey="n" rel="next">More advanced examples</a>, Previous: <a href="#The-three-dots-argument" accesskey="p" rel="prev">The &lsquo;<samp class="samp">&hellip;</samp>&rsquo; argument</a>, Up: <a href="#Writing-your-own-functions" accesskey="u" rel="up">Writing your own functions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#More-advanced-examples" accesskey="n" rel="next">More advanced examples</a>, Previous: <a href="#The-_002e_002e_002e-argument" accesskey="p" rel="prev">The &lsquo;<samp class="samp">...</samp>&rsquo; argument</a>, Up: <a href="#Writing-your-own-functions" accesskey="u" rel="up">Writing your own functions</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Assignments-within-functions"><span>10.5 Assignments within functions<a class="copiable-link" href="#Assignments-within-functions"> &para;</a></span></h3>
 
@@ -4284,6 +4418,7 @@ topic and is not covered further here.
 either the &lsquo;superassignment&rsquo; operator, <code class="code">&lt;&lt;-</code> or the function
 <code class="code">assign()</code> can be used.  See the <code class="code">help</code> document for details.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="More-advanced-examples">
@@ -4303,7 +4438,7 @@ Next: <a href="#Scope" accesskey="n" rel="next">Scope</a>, Previous: <a href="#A
 <div class="subsection-level-extent" id="Efficiency-factors-in-block-designs">
 <div class="nav-panel">
 <p>
-Next: <a href="#Dropping-all-names-in-a-printed-array" accesskey="n" rel="next">Dropping all names in a printed array</a>, Previous: <a href="#More-advanced-examples" accesskey="p" rel="prev">More advanced examples</a>, Up: <a href="#More-advanced-examples" accesskey="u" rel="up">More advanced examples</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Dropping-all-names-in-a-printed-array" accesskey="n" rel="next">Dropping all names in a printed array</a>, Up: <a href="#More-advanced-examples" accesskey="u" rel="up">More advanced examples</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Efficiency-factors-in-block-designs-1"><span>10.6.1 Efficiency factors in block designs<a class="copiable-link" href="#Efficiency-factors-in-block-designs-1"> &para;</a></span></h4>
 
@@ -4574,6 +4709,7 @@ ross$balance()
 ross$withdraw(500)
 </pre></div>
 
+
 <hr>
 </div>
 <div class="section-level-extent" id="Customizing-the-environment">
@@ -4637,6 +4773,7 @@ at the very end of the session.  An example is given below.
 }
 </pre></div>
 <a class="index-entry-id" id="index-_002eLast"></a>
+
 
 <hr>
 </div>
@@ -4704,36 +4841,39 @@ To see what methods are available we can use <code class="code">methods()</code>
 </p>
 <div class="example">
 <pre class="example-preformatted">&gt; methods(coef)
-[1] coef.aov*         coef.Arima*       coef.default*     coef.listof*
-[5] coef.nls*         coef.summary.nls*
-
-   Non-visible functions are asterisked
+[1] coef.aov*     coef.Arima*   coef.default* coef.listof*  coef.maov*
+[6] coef.nls*
+see '?methods' for accessing help and source code
 </pre></div>
 
 <p>In this example there are six methods, none of which can be seen by
-typing its name.  We can read these by either of
+typing its name (as indicated by the asterisk).  We can read these by either of
 </p>
 <a class="index-entry-id" id="index-getAnywhere"></a>
 <a class="index-entry-id" id="index-getS3method"></a>
 <div class="example">
 <pre class="example-preformatted">&gt; getAnywhere(&quot;coef.aov&quot;)
-A single object matching ‘coef.aov’ was found
+A single object matching 'coef.aov' was found
 It was found in the following places
   registered S3 method for coef from namespace stats
   namespace:stats
 with value
 
-function (object, ...)
+function (object, complete = FALSE, ...)
 {
-    z &lt;- object$coef
-    z[!is.na(z)]
+    cf &lt;- object$coefficients
+    if (complete)
+        cf
+    else cf[!is.na(cf)]
 }
 
 &gt; getS3method(&quot;coef&quot;, &quot;aov&quot;)
-function (object, ...)
+function (object, complete = FALSE, ...)
 {
-    z &lt;- object$coef
-    z[!is.na(z)]
+    cf &lt;- object$coefficients
+    if (complete)
+        cf
+    else cf[!is.na(cf)]
 }
 </pre></div>
 
@@ -4741,9 +4881,10 @@ function (object, ...)
 generic <code class="code"><var class="var">gen</var></code> for class <code class="code"><var class="var">cl</var></code>, so do not name
 functions in this style unless they are intended to be methods.
 </p>
-<p>The reader is referred to the <em class="emph">R Language Definition</em> for a more
+<p>The reader is referred to <cite class="cite"><a data-manual="R-lang" href="https://CRAN.R-project.org/doc/manuals/R-lang.html#Top">The R Language Definition</a></cite> for a more
 complete discussion of this mechanism.
 </p>
+
 
 <hr>
 </div>
@@ -4786,7 +4927,7 @@ extractor functions.
 <div class="section-level-extent" id="Formulae-for-statistical-models">
 <div class="nav-panel">
 <p>
-Next: <a href="#Linear-models" accesskey="n" rel="next">Linear models</a>, Previous: <a href="#Statistical-models-in-R" accesskey="p" rel="prev">Statistical models in R</a>, Up: <a href="#Statistical-models-in-R" accesskey="u" rel="up">Statistical models in R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Linear-models" accesskey="n" rel="next">Linear models</a>, Up: <a href="#Statistical-models-in-R" accesskey="u" rel="up">Statistical models in R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Defining-statistical-models_003b-formulae"><span>11.1 Defining statistical models; formulae<a class="copiable-link" href="#Defining-statistical-models_003b-formulae"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-Formulae"></a>
@@ -4989,6 +5130,7 @@ implicit.  This is not the case in other contexts, for example in
 specifying nonlinear models.
 </p>
 
+
 <ul class="mini-toc">
 <li><a href="#Contrasts" accesskey="1">Contrasts</a></li>
 </ul>
@@ -4996,7 +5138,7 @@ specifying nonlinear models.
 <div class="subsection-level-extent" id="Contrasts">
 <div class="nav-panel">
 <p>
-Previous: <a href="#Formulae-for-statistical-models" accesskey="p" rel="prev">Defining statistical models; formulae</a>, Up: <a href="#Formulae-for-statistical-models" accesskey="u" rel="up">Defining statistical models; formulae</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Up: <a href="#Formulae-for-statistical-models" accesskey="u" rel="up">Defining statistical models; formulae</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Contrasts-1"><span>11.1.1 Contrasts<a class="copiable-link" href="#Contrasts-1"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-Contrasts"></a>
@@ -5089,6 +5231,7 @@ should come first from the <code class="code">production</code> <em class="emph"
 <em class="emph">This is the case regardless of whether data frame
 <code class="code">production</code> has been attached on the search path or not</em>.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Generic-functions-for-extracting-model-information">
@@ -5174,6 +5317,7 @@ fitted model object.
 </p></dd>
 </dl>
 
+
 <hr>
 </div>
 <div class="section-level-extent" id="Analysis-of-variance-and-model-comparison">
@@ -5218,6 +5362,7 @@ as that in:
 &ldquo;within farms, between blocks&rdquo; and &ldquo;within blocks&rdquo;.
 </p>
 
+
 <ul class="mini-toc">
 <li><a href="#ANOVA-tables" accesskey="1">ANOVA tables</a></li>
 </ul>
@@ -5225,7 +5370,7 @@ as that in:
 <div class="subsection-level-extent" id="ANOVA-tables">
 <div class="nav-panel">
 <p>
-Previous: <a href="#Analysis-of-variance-and-model-comparison" accesskey="p" rel="prev">Analysis of variance and model comparison</a>, Up: <a href="#Analysis-of-variance-and-model-comparison" accesskey="u" rel="up">Analysis of variance and model comparison</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Up: <a href="#Analysis-of-variance-and-model-comparison" accesskey="u" rel="up">Analysis of variance and model comparison</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="ANOVA-tables-1"><span>11.4.1 ANOVA tables<a class="copiable-link" href="#ANOVA-tables-1"> &para;</a></span></h4>
 
@@ -5255,6 +5400,7 @@ would usually be an hierarchical sequence, of course.  This does not
 give different information to the default, but rather makes it easier to
 comprehend and control.
 </p>
+
 <hr>
 </div>
 </div>
@@ -5314,6 +5460,7 @@ different meaning.  For example
 The names of these give a good clue to their purpose, but for full
 details see the on-line help.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Generalized-linear-models">
@@ -5363,7 +5510,7 @@ predictor:
 <pre class="display-preformatted">mu = m(eta),    eta = m^{-1}(mu) = ell(mu)
 </pre></div>
 <p>and this inverse function, ell(), is called the <em class="emph">link
-function</em>. 
+function</em>.
 </p></li></ul>
 
 <p>These assumptions are loose enough to encompass a wide class of models
@@ -5371,7 +5518,7 @@ useful in statistical practice, but tight enough to allow the
 development of a unified methodology of estimation and inference, at
 least approximately.  The reader is referred to any of the current
 reference works on the subject for full details, such as McCullagh &amp;
-Nelder (1989) or Dobson (1990). 
+Nelder (1989) or Dobson (1990).
 </p>
 
 <ul class="mini-toc">
@@ -5382,7 +5529,7 @@ Nelder (1989) or Dobson (1990).
 <div class="subsection-level-extent" id="Families">
 <div class="nav-panel">
 <p>
-Next: <a href="#The-glm_0028_0029-function" accesskey="n" rel="next">The <code class="code">glm()</code> function</a>, Previous: <a href="#Generalized-linear-models" accesskey="p" rel="prev">Generalized linear models</a>, Up: <a href="#Generalized-linear-models" accesskey="u" rel="up">Generalized linear models</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#The-glm_0028_0029-function" accesskey="n" rel="next">The <code class="code">glm()</code> function</a>, Up: <a href="#Generalized-linear-models" accesskey="u" rel="up">Generalized linear models</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Families-1"><span>11.6.1 Families<a class="copiable-link" href="#Families-1"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-Families"></a>
@@ -5617,6 +5764,7 @@ non-linear regression as
 <p>The reader is referred to the manual and the help document for further
 information, as needed.
 </p>
+
 <hr>
 </div>
 </div>
@@ -5653,7 +5801,7 @@ starting values.
 <div class="subsection-level-extent" id="Least-squares">
 <div class="nav-panel">
 <p>
-Next: <a href="#Maximum-likelihood" accesskey="n" rel="next">Maximum likelihood</a>, Previous: <a href="#Nonlinear-least-squares-and-maximum-likelihood-models" accesskey="p" rel="prev">Nonlinear least squares and maximum likelihood models</a>, Up: <a href="#Nonlinear-least-squares-and-maximum-likelihood-models" accesskey="u" rel="up">Nonlinear least squares and maximum likelihood models</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Maximum-likelihood" accesskey="n" rel="next">Maximum likelihood</a>, Up: <a href="#Nonlinear-least-squares-and-maximum-likelihood-models" accesskey="u" rel="up">Nonlinear least squares and maximum likelihood models</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Least-squares-1"><span>11.7.1 Least squares<a class="copiable-link" href="#Least-squares-1"> &para;</a></span></h4>
 
@@ -5794,6 +5942,7 @@ parameters.  To obtain the approximate <abbr class="abbr">SE</abbr>s of the esti
 <p>A 95% confidence interval would be the parameter estimate +/-
 1.96 SE.
 </p>
+
 <hr>
 </div>
 </div>
@@ -5879,6 +6028,8 @@ packages <a class="url" href="https://CRAN.R-project.org/package=rpart"><strong 
 </p>
 </li></ul>
 
+
+
 <hr>
 </div>
 </div>
@@ -5943,7 +6094,7 @@ multi-panel plots akin to those in the <em class="emph">Trellis</em> system in S
 <div class="section-level-extent" id="High_002dlevel-plotting-commands">
 <div class="nav-panel">
 <p>
-Next: <a href="#Low_002dlevel-plotting-commands" accesskey="n" rel="next">Low-level plotting commands</a>, Previous: <a href="#Graphics" accesskey="p" rel="prev">Graphical procedures</a>, Up: <a href="#Graphics" accesskey="u" rel="up">Graphical procedures</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Low_002dlevel-plotting-commands" accesskey="n" rel="next">Low-level plotting commands</a>, Up: <a href="#Graphics" accesskey="u" rel="up">Graphical procedures</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="High_002dlevel-plotting-commands-1"><span>12.1 High-level plotting commands<a class="copiable-link" href="#High_002dlevel-plotting-commands-1"> &para;</a></span></h3>
 
@@ -5964,7 +6115,7 @@ erasing the current plot if necessary.
 <div class="subsection-level-extent" id="The-plot_0028_0029-function">
 <div class="nav-panel">
 <p>
-Next: <a href="#Displaying-multivariate-data" accesskey="n" rel="next">Displaying multivariate data</a>, Previous: <a href="#High_002dlevel-plotting-commands" accesskey="p" rel="prev">High-level plotting commands</a>, Up: <a href="#High_002dlevel-plotting-commands" accesskey="u" rel="up">High-level plotting commands</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Displaying-multivariate-data" accesskey="n" rel="next">Displaying multivariate data</a>, Up: <a href="#High_002dlevel-plotting-commands" accesskey="u" rel="up">High-level plotting commands</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="The-plot_0028_0029-function-1"><span>12.1.1 The <code class="code">plot()</code> function<a class="copiable-link" href="#The-plot_0028_0029-function-1"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-plot-1"></a>
@@ -6204,6 +6355,7 @@ call to the high-level plotting function.
 </p></dd>
 </dl>
 
+
 <hr>
 </div>
 </div>
@@ -6328,7 +6480,7 @@ may be used to specify positions on a plot interactively.
 <div class="subsection-level-extent" id="Mathematical-annotation">
 <div class="nav-panel">
 <p>
-Next: <a href="#Hershey-vector-fonts" accesskey="n" rel="next">Hershey vector fonts</a>, Previous: <a href="#Low_002dlevel-plotting-commands" accesskey="p" rel="prev">Low-level plotting commands</a>, Up: <a href="#Low_002dlevel-plotting-commands" accesskey="u" rel="up">Low-level plotting commands</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Hershey-vector-fonts" accesskey="n" rel="next">Hershey vector fonts</a>, Up: <a href="#Low_002dlevel-plotting-commands" accesskey="u" rel="up">Low-level plotting commands</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Mathematical-annotation-1"><span>12.2.1 Mathematical annotation<a class="copiable-link" href="#Mathematical-annotation-1"> &para;</a></span></h4>
 
@@ -6382,6 +6534,7 @@ within R using the commands:
 &gt; help(Japanese)
 &gt; demo(Japanese)
 </pre></div>
+
 
 <hr>
 </div>
@@ -6456,6 +6609,7 @@ terminated (see above), <code class="code">identify()</code> returns the indices
 selected points; you can use these indices to extract the selected
 points from the original vectors <code class="code">x</code> and <code class="code">y</code>.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Using-graphics-parameters">
@@ -6489,7 +6643,7 @@ device; or temporarily, affecting only a single graphics function call.
 <div class="subsection-level-extent" id="The-par_0028_0029-function">
 <div class="nav-panel">
 <p>
-Next: <a href="#Arguments-to-graphics-functions" accesskey="n" rel="next">Temporary changes: Arguments to graphics functions</a>, Previous: <a href="#Using-graphics-parameters" accesskey="p" rel="prev">Using graphics parameters</a>, Up: <a href="#Using-graphics-parameters" accesskey="u" rel="up">Using graphics parameters</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Arguments-to-graphics-functions" accesskey="n" rel="next">Temporary changes: Arguments to graphics functions</a>, Up: <a href="#Using-graphics-parameters" accesskey="u" rel="up">Using graphics parameters</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Permanent-changes_003a-The-par_0028_0029-function"><span>12.4.1 Permanent changes: The <code class="code">par()</code> function<a class="copiable-link" href="#Permanent-changes_003a-The-par_0028_0029-function"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-par"></a>
@@ -6543,7 +6697,6 @@ complete.
   <span class="r">... plotting commands ...</span>
 &gt; par(oldpar)
 </pre></div>
-
 
 <hr>
 </div>
@@ -6611,7 +6764,7 @@ argument to a few <code class="code">plot</code> methods: see <code class="code"
 <div class="subsection-level-extent" id="Graphical-elements">
 <div class="nav-panel">
 <p>
-Next: <a href="#Axes-and-tick-marks" accesskey="n" rel="next">Axes and tick marks</a>, Previous: <a href="#Graphics-parameters" accesskey="p" rel="prev">Graphics parameters list</a>, Up: <a href="#Graphics-parameters" accesskey="u" rel="up">Graphics parameters list</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Axes-and-tick-marks" accesskey="n" rel="next">Axes and tick marks</a>, Up: <a href="#Graphics-parameters" accesskey="u" rel="up">Graphics parameters list</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Graphical-elements-1"><span>12.5.1 Graphical elements<a class="copiable-link" href="#Graphical-elements-1"> &para;</a></span></h4>
 
@@ -6780,7 +6933,6 @@ Next: <a href="#Multiple-figure-environment" accesskey="n" rel="next">Multiple f
 </div>
 <h4 class="subsection" id="Figure-margins-1"><span>12.5.3 Figure margins<a class="copiable-link" href="#Figure-margins-1"> &para;</a></span></h4>
 
-
 <p>A single plot in R is known as a <code class="code">figure</code> and comprises a
 <em class="emph">plot region</em> surrounded by margins (possibly containing axis
 labels, titles, etc.) and (usually) bounded by the axes themselves.
@@ -6888,6 +7040,7 @@ however, so you must create them explicitly using <code class="code">oma</code> 
 <code class="code">split.screen()</code> and <code class="code">layout()</code> functions, as well as by the
 <strong class="strong">grid</strong> and <a class="url" href="https://CRAN.R-project.org/package=lattice"><strong class="strong">lattice</strong></a> packages.
 </p>
+
 <hr>
 </div>
 </div>
@@ -6964,7 +7117,7 @@ end of a session.)
 <div class="subsection-level-extent" id="PostScript-diagrams-for-typeset-documents">
 <div class="nav-panel">
 <p>
-Next: <a href="#Multiple-graphics-devices" accesskey="n" rel="next">Multiple graphics devices</a>, Previous: <a href="#Device-drivers" accesskey="p" rel="prev">Device drivers</a>, Up: <a href="#Device-drivers" accesskey="u" rel="up">Device drivers</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Multiple-graphics-devices" accesskey="n" rel="next">Multiple graphics devices</a>, Up: <a href="#Device-drivers" accesskey="u" rel="up">Device drivers</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="PostScript-diagrams-for-typeset-documents-1"><span>12.6.1 PostScript diagrams for typeset documents<a class="copiable-link" href="#PostScript-diagrams-for-typeset-documents-1"> &para;</a></span></h4>
 
@@ -6998,7 +7151,6 @@ specification).  Thus to produce a plot for inclusion use something like
 <pre class="example-preformatted">&gt; postscript(&quot;plot1.eps&quot;, horizontal=FALSE, onefile=FALSE,
              height=8, width=6, pointsize=10)
 </pre></div>
-
 
 <hr>
 </div>
@@ -7081,6 +7233,7 @@ printing hardcopies, are immediately performed.
 </p></dd>
 </dl>
 
+
 <hr>
 </div>
 </div>
@@ -7108,6 +7261,8 @@ and Buja available from
 <p>Also, package <a class="url" href="https://CRAN.R-project.org/package=rgl"><strong class="strong">rgl</strong></a> provides ways to interact with 3D plots, for example
 of surfaces.
 </p>
+
+
 <hr>
 </div>
 </div>
@@ -7125,7 +7280,7 @@ for efficiency (the full list would take more memory and would take
 longer to search than a subset), and to aid package developers, who are
 protected from name clashes with other code.  The process of developing
 packages is described in
-<a data-manual="R-exts" href="https://cran.r-project.org/doc/manuals/R-exts.html#Creating-R-packages">Creating R packages</a> in <cite class="cite">Writing R Extensions</cite>.
+<a data-manual="R-exts" href="https://CRAN.R-project.org/doc/manuals/R-exts.html#Creating-R-packages">Creating R packages</a> in <cite class="cite">Writing R Extensions</cite>.
 Here, we will describe them from a user&rsquo;s point of view.
 </p>
 <p>To see which packages are installed at your site, issue the command
@@ -7144,7 +7299,7 @@ command like
 
 <p>Users connected to the Internet can use the <code class="code">install.packages()</code>
 and <code class="code">update.packages()</code> functions (available through the
-<code class="code">Packages</code> menu in the Windows and macOS GUIs, see <a data-manual="R-admin" href="https://cran.r-project.org/doc/manuals/R-admin.html#Installing-packages">Installing
+<code class="code">Packages</code> menu in the Windows and macOS GUIs, see <a data-manual="R-admin" href="https://CRAN.R-project.org/doc/manuals/R-admin.html#Installing-packages">Installing
 packages</a> in <cite class="cite">R Installation and Administration</cite>) to install
 and update packages.
 </p>
@@ -7183,7 +7338,7 @@ listing in the <code class="code">Reference</code> section.
 <div class="section-level-extent" id="Standard-packages">
 <div class="nav-panel">
 <p>
-Next: <a href="#Contributed-packages-and-CRAN" accesskey="n" rel="next">Contributed packages and <abbr class="acronym">CRAN</abbr></a>, Previous: <a href="#Packages" accesskey="p" rel="prev">Packages</a>, Up: <a href="#Packages" accesskey="u" rel="up">Packages</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Contributed-packages-and-CRAN" accesskey="n" rel="next">Contributed packages and <abbr class="acronym">CRAN</abbr></a>, Up: <a href="#Packages" accesskey="u" rel="up">Packages</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Standard-packages-1"><span>13.1 Standard packages<a class="copiable-link" href="#Standard-packages-1"> &para;</a></span></h3>
 
@@ -7191,9 +7346,9 @@ Next: <a href="#Contributed-packages-and-CRAN" accesskey="n" rel="next">Contribu
 source code.  They contain the basic functions that allow R to work,
 and the datasets and standard statistical and graphical functions that
 are described in this manual.  They should be automatically available in
-any R installation.  
+any R installation.
 For a complete list, see
-<a data-manual="R-FAQ" href="R-FAQ.html#Which-add_002don-packages-exist-for-R_003f">R packages</a> in <cite class="cite">R FAQ</cite>.
+<a data-manual="R-FAQ" href="https://CRAN.R-project.org/doc/manuals/R-FAQ.html#Which-add_002don-packages-exist-for-R_003f">Which add-on packages exist for R?</a> in <cite class="cite">R FAQ</cite>.
 </p>
 
 <hr>
@@ -7218,6 +7373,7 @@ The <em class="emph">R FAQ</em>
 contains a list of CRAN packages current at the time of release, but the
 collection of available packages changes very frequently.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Namespaces">
@@ -7259,6 +7415,8 @@ cause automatic loading of the associated package.  When packages with
 namespaces are loaded automatically they are not added to the search
 list.
 </p>
+
+
 <hr>
 </div>
 </div>
@@ -7288,7 +7446,7 @@ platform-independent as is feasible.
 <div class="section-level-extent" id="Files-and-directories">
 <div class="nav-panel">
 <p>
-Next: <a href="#Filepaths" accesskey="n" rel="next">Filepaths</a>, Previous: <a href="#OS-facilities" accesskey="p" rel="prev">OS facilities</a>, Up: <a href="#OS-facilities" accesskey="u" rel="up">OS facilities</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Filepaths" accesskey="n" rel="next">Filepaths</a>, Up: <a href="#OS-facilities" accesskey="u" rel="up">OS facilities</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Files-and-directories-1"><span>14.1 Files and directories<a class="copiable-link" href="#Files-and-directories-1"> &para;</a></span></h3>
 
@@ -7409,6 +7567,7 @@ session) are recognized.  Access Control Lists (<abbr class="abbr">ACL</abbr>s) 
 several filesystems, but do not have an agreed standard and R has no
 facilities to control them.  Use <code class="code">Sys.chmod</code> to change permissions.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="System-commands">
@@ -7435,6 +7594,7 @@ standard OS service).
 <p>Function <code class="code">shQuote</code> will quote filepaths as needed for commands in
 the current OS.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Compression-and-Archives">
@@ -7471,6 +7631,8 @@ R packages.  R can list and unpack both (see functions <code class="code">untar<
 and <code class="code">unzip</code>) and create both (for <code class="command">zip</code> with the help of an
 external program).
 </p>
+
+
 <hr>
 </div>
 </div>
@@ -7748,6 +7910,8 @@ want to save it.
 </p></dd>
 </dl>
 
+
+
 <hr>
 </div>
 <div class="appendix-level-extent" id="Invoking-R">
@@ -7771,7 +7935,7 @@ first, but command-line use is also supported.
 <div class="appendixsec-level-extent" id="Invoking-R-from-the-command-line">
 <div class="nav-panel">
 <p>
-Next: <a href="#Invoking-R-under-Windows" accesskey="n" rel="next">Invoking R under Windows</a>, Previous: <a href="#Invoking-R" accesskey="p" rel="prev">Invoking R</a>, Up: <a href="#Invoking-R" accesskey="u" rel="up">Invoking R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Invoking-R-under-Windows" accesskey="n" rel="next">Invoking R under Windows</a>, Up: <a href="#Invoking-R" accesskey="u" rel="up">Invoking R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="appendixsec" id="Invoking-R-from-the-command-line-1"><span>B.1 Invoking R from the command line<a class="copiable-link" href="#Invoking-R-from-the-command-line-1"> &para;</a></span></h3>
 
@@ -7962,10 +8126,14 @@ value accepted is 100000.
 <dt><samp class="option">--quiet</samp></dt>
 <dt><samp class="option">--silent</samp></dt>
 <dt><samp class="option">-q</samp></dt>
-<dd><p>Do not print out the initial copyright and welcome messages.
+<dd><p>Do not print out the initial copyright and welcome messages.  Additionally
+set <code class="code">options(&quot;quiet&quot;)</code> or equivalently, <code class="code">getOption(&quot;quiet&quot;)</code>, to
+<code class="code">TRUE</code> which other R functions may use to be more quiet than
+usually.
 </p>
 </dd>
 <dt><samp class="option">--no-echo</samp></dt>
+<dt><samp class="option">-s</samp></dt>
 <dd><p>Make R run as quietly as possible.  This option is intended to
 support programs which use R to compute results for them.  It implies
 <samp class="option">--quiet</samp> and <samp class="option">--no-save</samp>.
@@ -8139,7 +8307,6 @@ or the specific commands run under, for example to run <code class="command">ldd
 batch file, or if it has extension <code class="code">.sh</code> or <code class="code">.pl</code> the
 appropriate interpreter (if available) is called to run it.
 </p>
-
 <hr>
 </div>
 <div class="appendixsec-level-extent" id="Invoking-R-under-Windows">
@@ -8162,7 +8329,7 @@ this is not always defined on Windows.  If the environment variable
 environment variable <code class="env">HOME</code> is defined, that gives the home
 directory.  After those two user-controllable settings, R tries to
 find system defined home directories.  It first tries to use the
-Windows &quot;personal&quot; directory (typically <code class="code">My Documents</code> in 
+Windows &quot;personal&quot; directory (typically <code class="code">My Documents</code> in
 recent versions of Windows).  If that fails, and
 environment variables <code class="env">HOMEDRIVE</code> and <code class="env">HOMEPATH</code> are defined
 (and they normally are) these define the home directory.  Failing all
@@ -8190,9 +8357,9 @@ invoking <code class="code">RGui.exe</code>.
 <dt><samp class="option">--mdi</samp></dt>
 <dt><samp class="option">--sdi</samp></dt>
 <dt><samp class="option">--no-mdi</samp></dt>
-<dd><p>Control whether <code class="code">Rgui</code> will operate as an MDI program 
+<dd><p>Control whether <code class="code">Rgui</code> will operate as an MDI program
 (with multiple child windows within one main window) or an SDI application
-(with multiple top-level windows for the console, graphics and pager).  The 
+(with multiple top-level windows for the console, graphics and pager).  The
 command-line setting overrides the setting in the user&rsquo;s <samp class="file">Rconsole</samp> file.
 </p>
 </dd>
@@ -8213,9 +8380,9 @@ example, if you already have <samp class="file">latex.exe</samp> on your path, t
 <pre class="example-preformatted">R CMD latex.exe mydoc
 </pre></div>
 <p>will run LaTeX on <samp class="file">mydoc.tex</samp>, with the path to R&rsquo;s
-<samp class="file">share/texmf</samp> macros appended to <code class="env">TEXINPUTS</code>.  (Unfortunately,
-this does not help with the MiKTeX build of LaTeX, but
-<code class="command">R CMD texify mydoc</code> will work in that case.)
+<samp class="file">share/texmf</samp> macros appended to <code class="env">TEXINPUTS</code>.
+(With the MiKTeX build of LaTeX, using
+<code class="command">R CMD texify mydoc</code> is often more convenient.)
 </p>
 <hr>
 </div>
@@ -8309,7 +8476,7 @@ to their path), use
 </pre></div>
 
 <p>At least in Bourne and bash shells, the <code class="code">#!</code> mechanism does
-<strong class="strong">not</strong> allow extra arguments like 
+<strong class="strong">not</strong> allow extra arguments like
 <code class="code">#! /usr/bin/env Rscript --vanilla</code>.
 </p>
 <p>One thing to consider is what <code class="code">stdin()</code> refers to.  It is
@@ -8348,13 +8515,14 @@ EOF
 should not contain spaces nor shell metacharacters.
 </p>
 
+
 <hr>
 </div>
 </div>
 <div class="appendix-level-extent" id="The-command_002dline-editor">
 <div class="nav-panel">
 <p>
-Next: <a href="#Function-and-variable-index" accesskey="n" rel="next">Function and variable index</a>, Previous: <a href="#Invoking-R" accesskey="p" rel="prev">Invoking R</a>, Up: <a href="#Top" accesskey="u" rel="up">An Introduction to R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#References" accesskey="n" rel="next">References</a>, Previous: <a href="#Invoking-R" accesskey="p" rel="prev">Invoking R</a>, Up: <a href="#Top" accesskey="u" rel="up">An Introduction to R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h2 class="appendix" id="The-command_002dline-editor-1"><span>Appendix C The command-line editor<a class="copiable-link" href="#The-command_002dline-editor-1"> &para;</a></span></h2>
 
@@ -8521,15 +8689,66 @@ conditioned on application <code class="code">R</code>, that is by including a s
 $endif
 </pre></div>
 
+
+
 <hr>
 </div>
 </div>
-<div class="appendix-level-extent" id="Function-and-variable-index">
+<div class="unnumbered-level-extent" id="References">
 <div class="nav-panel">
 <p>
-Next: <a href="#Concept-index" accesskey="n" rel="next">Concept index</a>, Previous: <a href="#The-command_002dline-editor" accesskey="p" rel="prev">The command-line editor</a>, Up: <a href="#Top" accesskey="u" rel="up">An Introduction to R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Function-and-variable-index" accesskey="n" rel="next">Function and variable index</a>, Previous: <a href="#The-command_002dline-editor" accesskey="p" rel="prev">The command-line editor</a>, Up: <a href="#Top" accesskey="u" rel="up">An Introduction to R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
-<h2 class="appendix" id="Function-and-variable-index-1"><span>Appendix D Function and variable index<a class="copiable-link" href="#Function-and-variable-index-1"> &para;</a></span></h2>
+<h2 class="unnumbered" id="References-1"><span>References<a class="copiable-link" href="#References-1"> &para;</a></span></h2>
+
+<p>D. M. Bates and D. G. Watts (1988),
+<em class="emph">Nonlinear Regression Analysis and Its Applications.</em>
+John Wiley &amp; Sons, New York.
+</p>
+<p>Richard A. Becker, John M. Chambers and Allan R. Wilks (1988),
+<em class="emph">The New S Language.</em>
+Chapman &amp; Hall, New York.
+This book is often called the &ldquo;<em class="emph">Blue Book</em>&rdquo;.
+</p>
+<p>John M. Chambers and Trevor J. Hastie eds. (1992),
+<em class="emph">Statistical Models in S.</em>
+Chapman &amp; Hall, New York.
+This is also called the &ldquo;<em class="emph">White Book</em>&rdquo;.
+</p>
+<p>John M. Chambers (1998)
+<em class="emph">Programming with Data</em>.
+Springer, New York.
+This is also called the &ldquo;<em class="emph">Green Book</em>&rdquo;.
+</p>
+<p>A. C. Davison and D. V. Hinkley (1997),
+<em class="emph">Bootstrap Methods and Their Applications</em>,
+Cambridge University Press.
+</p>
+<p>Annette J. Dobson (1990),
+<em class="emph">An Introduction to Generalized Linear Models</em>,
+Chapman and Hall, London.
+</p>
+<p>Peter McCullagh and John A. Nelder (1989),
+<em class="emph">Generalized Linear Models.</em>
+Second edition, Chapman and Hall, London.
+</p>
+<p>John A.&nbsp;Rice (1995),
+<em class="emph">Mathematical Statistics and Data Analysis.</em>
+Second edition.  Duxbury Press, Belmont, CA.
+</p>
+<p>S. D. Silvey (1970),
+<em class="emph">Statistical Inference.</em>
+Penguin, London.
+</p>
+
+<hr>
+</div>
+<div class="unnumbered-level-extent" id="Function-and-variable-index">
+<div class="nav-panel">
+<p>
+Next: <a href="#Concept-index" accesskey="n" rel="next">Concept index</a>, Previous: <a href="#References" accesskey="p" rel="prev">References</a>, Up: <a href="#Top" accesskey="u" rel="up">An Introduction to R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+</div>
+<h2 class="unnumbered" id="Function-and-variable-index-1"><span>Function and variable index<a class="copiable-link" href="#Function-and-variable-index-1"> &para;</a></span></h2>
 
 <div class="printindex vr-printindex">
 <table summary="" class="vr-letters-header-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Function-and-variable-index_vr_symbol-1"><b>-</b></a>
@@ -8614,7 +8833,7 @@ Next: <a href="#Concept-index" accesskey="n" rel="next">Concept index</a>, Previ
 <a class="summary-letter-printindex" href="#Function-and-variable-index_vr_letter-X"><b>X</b></a>
  &nbsp; 
 </td></tr></table>
-<table summary="" class="vr-entries-printindex" border="0">
+<table summary="" class="vr-entries-printindex">
 <tr><td></td><th class="entries-header-printindex">Index Entry</th><th class="sections-header-printindex">Section</th></tr>
 <tr><td colspan="3"><hr></td></tr>
 <tr><th id="Function-and-variable-index_vr_symbol-1">-</th></tr>
@@ -9001,14 +9220,15 @@ Next: <a href="#Concept-index" accesskey="n" rel="next">Concept index</a>, Previ
 </td></tr></table>
 </div>
 
+
 <hr>
 </div>
-<div class="appendix-level-extent" id="Concept-index">
+<div class="unnumbered-level-extent" id="Concept-index">
 <div class="nav-panel">
 <p>
-Next: <a href="#References" accesskey="n" rel="next">References</a>, Previous: <a href="#Function-and-variable-index" accesskey="p" rel="prev">Function and variable index</a>, Up: <a href="#Top" accesskey="u" rel="up">An Introduction to R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Previous: <a href="#Function-and-variable-index" accesskey="p" rel="prev">Function and variable index</a>, Up: <a href="#Top" accesskey="u" rel="up">An Introduction to R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
-<h2 class="appendix" id="Concept-index-1"><span>Appendix E Concept index<a class="copiable-link" href="#Concept-index-1"> &para;</a></span></h2>
+<h2 class="unnumbered" id="Concept-index-1"><span>Concept index<a class="copiable-link" href="#Concept-index-1"> &para;</a></span></h2>
 
 <div class="printindex cp-printindex">
 <table summary="" class="cp-letters-header-printindex"><tr><th>Jump to: &nbsp; </th><td><a class="summary-letter-printindex" href="#Concept-index_cp_letter-A"><b>A</b></a>
@@ -9054,7 +9274,7 @@ Next: <a href="#References" accesskey="n" rel="next">References</a>, Previous: <
 <a class="summary-letter-printindex" href="#Concept-index_cp_letter-W"><b>W</b></a>
  &nbsp; 
 </td></tr></table>
-<table summary="" class="cp-entries-printindex" border="0">
+<table summary="" class="cp-entries-printindex">
 <tr><td></td><th class="entries-header-printindex">Index Entry</th><th class="sections-header-printindex">Section</th></tr>
 <tr><td colspan="3"><hr></td></tr>
 <tr><th id="Concept-index_cp_letter-A">A</th></tr>
@@ -9227,54 +9447,7 @@ Next: <a href="#References" accesskey="n" rel="next">References</a>, Previous: <
 </td></tr></table>
 </div>
 
-<hr>
-</div>
-<div class="appendix-level-extent" id="References">
-<div class="nav-panel">
-<p>
-Previous: <a href="#Concept-index" accesskey="p" rel="prev">Concept index</a>, Up: <a href="#Top" accesskey="u" rel="up">An Introduction to R</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
-</div>
-<h2 class="appendix" id="References-1"><span>Appendix F References<a class="copiable-link" href="#References-1"> &para;</a></span></h2>
 
-<p>D. M. Bates and D. G. Watts (1988),
-<em class="emph">Nonlinear Regression Analysis and Its Applications.</em>
-John Wiley &amp; Sons, New York.
-</p>
-<p>Richard A. Becker, John M. Chambers and Allan R. Wilks (1988),
-<em class="emph">The New S Language.</em>
-Chapman &amp; Hall, New York.
-This book is often called the &ldquo;<em class="emph">Blue Book</em>&rdquo;.
-</p>
-<p>John M. Chambers and Trevor J. Hastie eds. (1992),
-<em class="emph">Statistical Models in S.</em>
-Chapman &amp; Hall, New York.
-This is also called the &ldquo;<em class="emph">White Book</em>&rdquo;.
-</p>
-<p>John M. Chambers (1998)
-<em class="emph">Programming with Data</em>.
-Springer, New York.
-This is also called the &ldquo;<em class="emph">Green Book</em>&rdquo;.
-</p>
-<p>A. C. Davison and D. V. Hinkley (1997),
-<em class="emph">Bootstrap Methods and Their Applications</em>,
-Cambridge University Press.
-</p>
-<p>Annette J. Dobson (1990),
-<em class="emph">An Introduction to Generalized Linear Models</em>,
-Chapman and Hall, London.
-</p>
-<p>Peter McCullagh and John A. Nelder (1989), 
-<em class="emph">Generalized Linear Models.</em> 
-Second edition, Chapman and Hall, London.
-</p>
-<p>John A.&nbsp;Rice (1995),
-<em class="emph">Mathematical Statistics and Data Analysis.</em>
-Second edition.  Duxbury Press, Belmont, CA.
-</p>
-<p>S. D. Silvey (1970),
-<em class="emph">Statistical Inference.</em> 
-Penguin, London.
-</p>
 </div>
 </div>
 <div class="footnotes-segment">

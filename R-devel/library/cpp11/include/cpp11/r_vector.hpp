@@ -1,9 +1,8 @@
 #pragma once
 
-#include <stddef.h>  // for ptrdiff_t, size_t
-
 #include <algorithm>         // for max
 #include <array>             // for array
+#include <cstddef>           // for ptrdiff_t, size_t
 #include <cstdio>            // for snprintf
 #include <cstring>           // for memcpy
 #include <exception>         // for exception
@@ -420,7 +419,7 @@ inline r_vector<T>& r_vector<T>::operator=(const r_vector& rhs) {
   length_ = rhs.length_;
 
   return *this;
-};
+}
 
 // Same reasoning as `r_vector(r_vector&& x)` constructor
 template <typename T>
@@ -446,7 +445,7 @@ inline r_vector<T>& r_vector<T>::operator=(r_vector&& rhs) {
   rhs.length_ = 0;
 
   return *this;
-};
+}
 
 template <typename T>
 inline r_vector<T>::operator SEXP() const {
@@ -864,10 +863,9 @@ inline r_vector<T>::r_vector(std::initializer_list<named_arg> il)
     valid_length(value, 1);
   }
 
-  unwind_protect([&] {
-    SEXP names = Rf_allocVector(STRSXP, capacity_);
-    Rf_setAttrib(data_, R_NamesSymbol, names);
+  sexp names = safe[Rf_allocVector](STRSXP, capacity_);
 
+  unwind_protect([&] {
     auto it = il.begin();
 
     for (R_xlen_t i = 0; i < capacity_; ++i, ++it) {
@@ -891,6 +889,8 @@ inline r_vector<T>::r_vector(std::initializer_list<named_arg> il)
       SET_STRING_ELT(names, i, name);
     }
   });
+
+  safe[Rf_setAttrib](data_, R_NamesSymbol, names);
 }
 
 template <typename T>
@@ -1323,7 +1323,8 @@ inline SEXP r_vector<T>::reserve_data(SEXP x, bool is_altrep, R_xlen_t size) {
   SEXP out = PROTECT(resize_data(x, is_altrep, size));
 
   // Resize names, if required
-  SEXP names = Rf_getAttrib(x, R_NamesSymbol);
+  // Protection seems needed to make rchk happy
+  SEXP names = PROTECT(Rf_getAttrib(x, R_NamesSymbol));
   if (names != R_NilValue) {
     if (Rf_xlength(names) != size) {
       names = resize_names(names, size);
@@ -1338,7 +1339,7 @@ inline SEXP r_vector<T>::reserve_data(SEXP x, bool is_altrep, R_xlen_t size) {
   // Does not look like it would ever error in our use cases, so no `safe[]`.
   Rf_copyMostAttrib(x, out);
 
-  UNPROTECT(1);
+  UNPROTECT(2);
   return out;
 }
 

@@ -1,12 +1,12 @@
 pkgdown-package	pkgdown-package
 as_pkgdown	as_pkgdown
-autolink_html	autolink_html
 build_article	build_articles
 build_articles	build_articles
 build_articles_index	build_articles
 build_favicons	build_favicons
 build_home	build_home
 build_home_index	build_home
+build_llm_docs	build_llm_docs
 build_news	build_news
 build_redirects	build_redirects
 build_reference	build_reference
@@ -28,10 +28,10 @@ in_pkgdown	in_pkgdown
 pkgdown	pkgdown-package
 pkgdown_print	pkgdown_print
 pkgdown_sitrep	check_pkgdown
-preview_page	preview_page
 preview_site	preview_site
 rd2html	rd2html
 render_page	render_page
+stop_preview	stop_preview
 template_articles	templates
 template_navbar	templates
 template_reference	templates
@@ -42,6 +42,7 @@ test-index	index
 test-links	test-links
 test-lists	test-lists
 test-long-lines	test-long-lines
+test-math-examples	test-math-examples
 test-output-styles	test-output-styles
 test-params	test-params
 test-sexpr-title	test-sexpr-title

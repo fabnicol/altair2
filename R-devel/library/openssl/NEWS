@@ -1,3 +1,45 @@
+2.6.0
+ - aes_gcm_decrypt() gains a tag parameter
+ - aes_gcm_encrypt() and aes_gcm_decrypt() gain an aad parameter (#147)
+ - New aes_keywrap() and aes_keyunwrap() functions (RFC 3394) (#148)
+ - The oaep parameter of rsa_encrypt() and rsa_decrypt() now accepts a hash name, e.g. "sha256" (#149)
+ - Fix reading PKCS12 files with an empty password (#144)
+
+2.5.0
+ - base64_decode() raises an error for some invalid input instead of returning raw(0)
+ - ca_bundle() now prefers the system CA bundle, falling back on a recent cacert.pem
+   that is downloaded from curl.se at install time (#143)
+ - Fix memory leak in base64_encode() by switching to EVP_EncodeBlock (#142, #132)
+
+2.4.2
+ - Added rsa_sign() to bypass FIPS when using legacy hashes
+
+2.4.1
+ - Fix build on msys2 with dynamic openssl
+
+2.4.0
+ - Small fixes for OpenSSL 4
+
+2.3.5
+ - Windows: add workaround for 'bcrypt' name conflict
+
+2.3.4
+ - Fix build on legacy openssl 1.0.2
+
+2.3.3
+ - Fix a unit test for CRAN Fedora builds
+
+2.3.2
+ - Remove R_unload_openssl() as it may interfere with other packages
+ - Windows: update to openssl 3.4.0 and fix build on compilers without zlib
+
+2.3.1
+ - Fix case base64_decode(NA) for libssl 3.4.0 (#130)
+ - Refactor to build with R_NO_REMAP
+
+2.3.0
+ - Windows: use OpenSSL from Rtools if found
+
 2.2.2
  - Reduce test verbosity per CRAN request
  - Update maintainer email address

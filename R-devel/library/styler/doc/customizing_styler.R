@@ -90,15 +90,15 @@ set_line_break_before_curly_opening_style <- function() {
 style_text(code, style = set_line_break_before_curly_opening_style)
 
 ## ----eval = FALSE-------------------------------------------------------------
-#  a <- function() # comments should remain EOL
-#  {
-#    3
-#  }
+# a <- function() # comments should remain EOL
+# {
+#   3
+# }
 
 ## ----eval = FALSE-------------------------------------------------------------
-#  a <- function() # comments should remain EOL {
-#    3
-#  }
+# a <- function() # comments should remain EOL {
+#   3
+# }
 
 ## -----------------------------------------------------------------------------
 styler:::remove_line_break_before_round_closing_after_curly

@@ -1,3 +1,31 @@
+# ragg 1.5.2
+
+* Fixed a sanitizer issue from not correctly closing down the recording device
+
+# ragg 1.5.1
+
+* Fix support for the default symbol font on many linux distros
+  (StandardSymbolPS) by ensuring proper fallback during character metric
+  calculation (#136, #201)
+* `agg_capture()` now reports the current "page number" as well as whether any
+  drawing has occured since the last time the capture was taken as attributes
+  in the return value (but only if you request native raster) (#204)
+* Avoid compile time warnings from implicit casting during enum arithmetic
+* `agg_capture()` and `agg_record()` no longer advance the RNG (#212)
+
+# ragg 1.5.0
+
+* Fix gradient rendering bug introduced by trying to fix #177 (#192)
+* Add support for WebP output, both static and animated (#190, @klausbrunner)
+
+# ragg 1.4.0
+
+* Added `agg_record()` for optimised plot recording
+* Added support for hold and flushing, mainly in service of Positron
+* Added support for `saturate` composition operator
+* Sanitise file name before plotting (#176)
+* Tiff files can now include unicode characters on all platforms (#87)
+
 # ragg 1.3.3
 
 * Fixed a regression from upstream changes in Freetype (#172)

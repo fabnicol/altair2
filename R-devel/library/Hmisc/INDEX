@@ -1,6 +1,7 @@
 %nin%                   Find Matching (or Non-Matching) Elements
 Cs                      Character strings from unquoted names
 Ecdf                    Empirical Cumulative Distribution Plot
+Fdebug                  Debug Printing Function Generator
 GiniMd                  Gini's Mean Difference
 HmiscOverview           Overview of Hmisc Library
 Lag                     Lag a Numeric, Character, or Factor Vector
@@ -57,6 +58,7 @@ dotchart2               Enhanced Dot Chart
 dotchart3               Enhanced Version of dotchart Function
 dotchartpl              Enhanced Version of dotchart Function for
                         plotly
+dualSD                  Dual Standard Deviations
 ebpcomp                 ebpcomp
 ecdfSteps               ecdfSteps
 equalBins               Multicolumn Formating
@@ -77,6 +79,7 @@ format.pval             Format P Values
 gbayes                  Gaussian Bayesian Posterior and Predictive
                         Distributions
 gbayesSeqSim            gbayesSeqSim
+geom_stepconfint        Step function confidence intervals for ggplot2
 getHdata                Download and Install Datasets for 'Hmisc',
                         'rms', and Statistical Modeling
 getRs                   Interact with github rscripts Project
@@ -115,6 +118,7 @@ latexTabular            Convert a Data Frame or Matrix to a LaTeX
 latexTherm              Create LaTeX Thermometers and Colored Needles
 legendfunctions         Legend Creation Functions
 list.tree               Pretty-print the Structure of a Data Object
+loess.surv              Loess/Lowess Smoother for Censored Data
 mApply                  Apply a Function to Rows of a Matrix or Vector
 mChoice                 Methods for Storing and Analyzing Multiple
                         Choice Variables
@@ -136,6 +140,10 @@ nobsY                   Compute Number of Observations for Left Hand
                         Side of Formula
 nstr                    Creates a string of arbitry length
 num.intercepts          Extract number of intercepts
+ordGroupBoot            Minimally Group an Ordinal Variable So
+                        Bootstrap Samples Will Contain All Distinct
+                        Values
+pMedian                 pMedian
 pairUpDiff              pairUpDiff
 panel.bpplot            Box-Percentile Panel Function for Trellis
 partition               Patitions an object into different sets
@@ -145,6 +153,9 @@ plotCorrM               plotCorrM
 plotCorrPrecision       Plot Precision of Estimate of Pearson
                         Correlation Coefficient
 plotlyM                 plotly Multiple
+plotlyParm              Parameters for Plotly Graphics
+plotlySave              Save a Plotly Graphic to PNG
+plotp                   Generic Method for Making Plotly Graphics
 plsmo                   Plot smoothed estimates
 popower                 Power and Sample Size for Ordinal Response
 princmp                 princmp
@@ -157,6 +168,7 @@ prn                     Print and Object with its Name
 prselect                Selectively Print Lines of a Text Vector
 pstamp                  Date/Time/Directory Stamp the Current Plot
 qcrypt                  qcrypt
+qrxcenter               qrxcenter
 r2describe              r2describe
 rMultinom               Generate Multinomial Random Variables with
                         Varying Probabilities
@@ -172,6 +184,7 @@ reShape                 Reshape Matrices and Serial Data
 redun                   Redundancy Analysis
 rlegend                 Special Version of legend for R
 rm.boot                 Bootstrap Repeated Measurements Model
+rmClose                 rmClose
 runParallel             runParallel
 runifChanged            runifChanged
 samplesize.bin          Sample Size for 2-sample Binomial
@@ -232,6 +245,12 @@ transcan                Transformations/Imputations using Canonical
 translate               Translate Vector or Matrix of Text Strings
 truncPOSIXt             Return the floor, ceiling, or rounded value of
                         date or time to specified unit.
+typstAsis               Emit Raw Typst Markup Without Requiring
+                        'results='asis"
+typstDotchart           Enhanced Dot Chart Rendered as Typst Markup
+typstTranslate          Translate a Character String for Typst Markup
+unicodeSN               Format Numbers in Scientific Notation Using
+                        Unicode Superscripts
 units                   Units Attribute of a Vector
 upData                  Update a Data Frame or Cleanup a Data Frame
                         after Importing
@@ -239,6 +258,7 @@ upFirst                 Change First Letters to Upper Case
 valueTags               Store Descriptive Information About an Object
 varclus                 Variable Clustering
 vlab                    vlab
+warn_once               Issue a Warning Only Once Per Session
 wtd.mean                Weighted Statistical Estimates
 xYplot                  xyplot and dotplot with Matrix Variables to
                         Plot Error Bars and Bands

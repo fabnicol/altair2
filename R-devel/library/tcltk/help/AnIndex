@@ -125,6 +125,7 @@ tkgrab.set	TkCommands
 tkgrab.status	TkCommands
 tkgrid	TkCommands
 tkgrid.bbox	TkCommands
+tkgrid.child	TkCommands
 tkgrid.columnconfigure	TkCommands
 tkgrid.configure	TkCommands
 tkgrid.forget	TkCommands
@@ -172,6 +173,7 @@ tkmove	TkWidgetcmds
 tknearest	TkWidgetcmds
 tkopen	tcltk-defunct
 tkpack	TkCommands
+tkpack.child	TkCommands
 tkpack.configure	TkCommands
 tkpack.forget	TkCommands
 tkpack.info	TkCommands
@@ -179,6 +181,7 @@ tkpack.propagate	TkCommands
 tkpack.slaves	TkCommands
 tkpager	tkpager
 tkplace	TkCommands
+tkplace.child	TkCommands
 tkplace.configure	TkCommands
 tkplace.forget	TkCommands
 tkplace.info	TkCommands

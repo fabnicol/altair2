@@ -244,7 +244,10 @@
 -,diagonalMatrix,missing-method	diagonalMatrix-class
 -,dsparseVector,missing-method	sparseVector-class
 -,indMatrix,missing-method	indMatrix-class
+-,ldenseMatrix,missing-method	ldenseMatrix-class
+-,lsparseMatrix,missing-method	lsparseMatrix-class
 -,Matrix,missing-method	Matrix-class
+-,ndenseMatrix,missing-method	ldenseMatrix-class
 -,nsparseMatrix,missing-method	nsparseMatrix-class
 -,sparseMatrix,missing-method	sparseMatrix-class
 ..2dge	Matrix-deprecated
@@ -1482,6 +1485,7 @@ Ops,Matrix,matrix-method	Matrix-class
 Ops,matrix,Matrix-method	Matrix-class
 Ops,Matrix,NULL-method	Matrix-class
 Ops,Matrix,sparseVector-method	Matrix-class
+Ops,matrix,sparseVector-method	sparseVector-class
 Ops,ndenseMatrix,ndenseMatrix-method	ndenseMatrix-class
 Ops,ndiMatrix,ddiMatrix-method	ldiMatrix-class
 Ops,ndiMatrix,ldiMatrix-method	ldiMatrix-class
@@ -1506,6 +1510,7 @@ Ops,sparseMatrix,numeric-method	sparseMatrix-class
 Ops,sparseMatrix,sparseMatrix-method	sparseMatrix-class
 Ops,sparseVector,ANY-method	sparseVector-class
 Ops,sparseVector,Matrix-method	sparseVector-class
+Ops,sparseVector,matrix-method	sparseVector-class
 Ops,sparseVector,sparseVector-method	sparseVector-class
 Ops,sparseVector,vector-method	sparseVector-class
 Ops,vector,sparseVector-method	sparseVector-class

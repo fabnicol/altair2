@@ -1,27 +1,35 @@
 Package: rbenchmark
 Type: Package
-Title: Benchmarking routine for R
-Version: 1.0.0
-Date: 2012-08-30
-Authors@R: c( person("Wacek", "Kusnierczyk", role=c("aut", "cre"),
-        email="waku@idi.ntnu.no"), person("Dirk", "Eddelbuettel",
-        role="ctb", email="edd@debian.org"), person("Berend",
-        "Hasselman", role="ctb", email="bhh@xs4all.nl"))
-Author: Wacek Kusnierczyk <waku@idi.ntnu.no>
-Maintainer: Wacek Kusnierczyk <waku@idi.ntnu.no>
-Description: rbenchmark is inspired by the Perl module Benchmark, and
-        is intended to facilitate benchmarking of arbitrary R code. The
-        library consists of just one function, benchmark, which is a
-        simple wrapper around system.time.  Given a specification of
-        the benchmarking process (counts of replications, evaluation
-        environment) and an arbitrary number of expressions, benchmark
-        evaluates each of the expressions in the specified environment,
-        replicating the evaluation as many times as specified, and
-        returning the results conveniently wrapped into a data frame.
+Title: Benchmarking Routine for R
+Version: 1.0.1
+Date: 2026-06-14
+Authors@R: c(
+ person("Wacek", "Kusnierczyk", role="aut"),
+ person("Dirk", "Eddelbuettel", role=c("aut","cre"), email="edd@debian.org",
+        comment = c(ORCID = "0000-0001-6419-907X")),
+ person("Berend", "Hasselman", role="aut"))
+Description: Benchmarking of arbitrary R code, inspired by similar functionality
+ in a Perl module, is implemented via a simple wrapper around system.time().
+ Given a specification of the benchmarking process (counts of replications,
+ evaluation environment) and an arbitrary number of expressions, the function
+ evaluates each of the expressions in the specified environment, replicating the
+ evaluation as many times as specified, and returning the results conveniently
+ wrapped into a data frame.
 License: GPL (>= 2)
-LazyLoad: yes
-URL: http://rbenchmark.googlecode.com
-Packaged: 2012-08-30 10:04:59 UTC; waku
+URL: https://github.com/eddelbuettel/rbenchmark
+BugReports: https://github.com/eddelbuettel/rbenchmark/issues
+NeedsCompilation: no
+Packaged: 2026-06-14 14:02:30 UTC; edd
+Author: Wacek Kusnierczyk [aut],
+  Dirk Eddelbuettel [aut, cre] (ORCID:
+    <https://orcid.org/0000-0001-6419-907X>),
+  Berend Hasselman [aut]
+Maintainer: Dirk Eddelbuettel <edd@debian.org>
 Repository: CRAN
-Date/Publication: 2012-08-30 12:26:04
-Built: R 4.4.0; ; 2024-04-23 00:25:54 UTC; windows
+Date/Publication: 2026-06-14 17:30:02 UTC
+Built: R 4.6.1; ; 2026-08-19 12:48:08 UTC; windows
+RemoteType: standard
+RemotePkgRef: rbenchmark
+RemoteRef: rbenchmark
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.0.1

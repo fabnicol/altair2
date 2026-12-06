@@ -1,8 +1,10 @@
 webfakes-package	webfakes-package
 git_app	git_app
 glossary	glossary
+how-to	how-to
 httpbin_app	httpbin_app
 http_time_stamp	http_time_stamp
+introduction	introduction
 local_app_process	local_app_process
 mw_cgi	mw_cgi
 mw_cookie_parser	mw_cookie_parser

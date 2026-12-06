@@ -1,6 +1,6 @@
 Package: s2
 Title: Spherical Geometry Operators Using the S2 Geometry Library
-Version: 1.1.7
+Version: 1.1.13
 Authors@R: c(
      person(given = "Dewey",
            family = "Dunnington",
@@ -19,30 +19,36 @@ Authors@R: c(
 Description: Provides R bindings for Google's s2 library for geometric calculations on
     the sphere. High-performance constructors and exporters provide high compatibility
     with existing spatial packages, transformers construct new geometries from existing
-    geometries, predicates provide a means to select geometries based on spatial 
+    geometries, predicates provide a means to select geometries based on spatial
     relationships, and accessors extract information about geometries.
 License: Apache License (== 2.0)
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.2.3
-SystemRequirements: OpenSSL >= 1.0.1
+SystemRequirements: cmake, OpenSSL >= 1.0.1, Abseil >= 20230802.0
 LinkingTo: Rcpp, wk
 Imports: Rcpp, wk (>= 0.6.0)
 Suggests: bit64, testthat (>= 3.0.0), vctrs
 URL: https://r-spatial.github.io/s2/, https://github.com/r-spatial/s2,
-        http://s2geometry.io/
+        https://s2geometry.io/
 BugReports: https://github.com/r-spatial/s2/issues
 Depends: R (>= 3.0.0)
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.0.0
 NeedsCompilation: yes
-Packaged: 2024-07-17 06:46:09 UTC; edzer
-Author: Dewey Dunnington [aut] (<https://orcid.org/0000-0002-9415-4582>),
-  Edzer Pebesma [aut, cre] (<https://orcid.org/0000-0001-8049-7069>),
+Packaged: 2026-09-28 07:24:41 UTC; edzer
+Author: Dewey Dunnington [aut] (ORCID: <https://orcid.org/0000-0002-9415-4582>),
+  Edzer Pebesma [aut, cre] (ORCID:
+    <https://orcid.org/0000-0001-8049-7069>),
   Ege Rubak [aut],
   Jeroen Ooms [ctb] (configure script),
   Google, Inc. [cph] (Original s2geometry.io source code)
 Maintainer: Edzer Pebesma <edzer.pebesma@uni-muenster.de>
 Repository: CRAN
-Date/Publication: 2024-07-17 13:50:02 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-07-29 01:22:27 UTC; windows
+Date/Publication: 2026-09-28 08:30:02 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 12:49:32 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: s2
+RemoteRef: s2
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.1.13

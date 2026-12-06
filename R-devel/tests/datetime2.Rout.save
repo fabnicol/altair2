@@ -264,7 +264,7 @@ Type 'q()' to quit R.
 > 
 > ## ------------- Tests of far-distant dates -----------
 > Sys.setenv(TZ = "Europe/London")
-> ## the pre-1902 POSIXct values wil be 75s out on platdorm that do not
+> ## the pre-1902 POSIXct values will be 75s out on platforms that do not
 > ## know about UK changes prior to 1902 (in fact in 1847-12-01: see below).
 > as.POSIXct("4000-07-01")
 [1] "4000-07-01 BST"
@@ -526,4 +526,7 @@ List of 11
  - attr(*, "balanced")= logi TRUE
 > format(y5, "%a, %d %b %Y %H:%M:%S %z")
 [1] "Thu, 01 Mar 1900 00:00:00 +0009"
+> 
+> cat('Time elapsed: ', proc.time(),'\n')
+Time elapsed:  0.141 0.032 0.17 0.001 0 
 > 

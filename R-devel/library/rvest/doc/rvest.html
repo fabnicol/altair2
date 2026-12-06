@@ -48,8 +48,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -479,17 +480,17 @@ web docs</a>.</p>
 <code>html_element()</code> or all matching elements with
 <code>html_elements()</code>. Both functions take a document<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a> and a css
 selector:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>html <span class="sc">%&gt;%</span> <span class="fu">html_element</span>(<span class="st">&quot;h1&quot;</span>)</span>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>html <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">&quot;h1&quot;</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt; {html_node}</span></span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; &lt;h1&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>html <span class="sc">%&gt;%</span> <span class="fu">html_elements</span>(<span class="st">&quot;p&quot;</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>html <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">&quot;p&quot;</span>)</span>
 <span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; {xml_nodeset (2)}</span></span>
 <span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; [1] &lt;p id=&quot;first&quot;&gt;This is a paragraph&lt;/p&gt;</span></span>
 <span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; [2] &lt;p class=&quot;important&quot;&gt;This is an important paragraph&lt;/p&gt;</span></span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>html <span class="sc">%&gt;%</span> <span class="fu">html_elements</span>(<span class="st">&quot;.important&quot;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>html <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">&quot;.important&quot;</span>)</span>
 <span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a><span class="co">#&gt; {xml_nodeset (1)}</span></span>
 <span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a><span class="co">#&gt; [1] &lt;p class=&quot;important&quot;&gt;This is an important paragraph&lt;/p&gt;</span></span>
-<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>html <span class="sc">%&gt;%</span> <span class="fu">html_elements</span>(<span class="st">&quot;#first&quot;</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>html <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">&quot;#first&quot;</span>)</span>
 <span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; {xml_nodeset (1)}</span></span>
 <span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a><span class="co">#&gt; [1] &lt;p id=&quot;first&quot;&gt;This is a paragraph&lt;/p&gt;</span></span></code></pre></div>
 <p>Selectors can also be combined in various ways using
@@ -519,8 +520,8 @@ an HTML element:</p>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="st">    &lt;li&gt;pineapple&lt;/li&gt;</span></span>
 <span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="st">  &lt;/ol&gt;</span></span>
 <span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="st">&quot;</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;li&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;li&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>  <span class="fu">html_text2</span>()</span>
 <span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; [1] &quot;apple &amp; pear&quot; &quot;banana&quot;       &quot;pineapple&quot;</span></span></code></pre></div>
 <p>Note that the escaped ampersand is automatically converted to
@@ -528,8 +529,8 @@ an HTML element:</p>
 HTML, not in the data returned by rvest.</p>
 <p>You might wonder why I used <code>html_text2()</code>, since it seems
 to give the same result as <code>html_text()</code>:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;li&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;li&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="fu">html_text</span>()</span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;apple &amp; pear&quot; &quot;banana&quot;       &quot;pineapple&quot;</span></span></code></pre></div>
 <p>The main difference is how the two functions handle white space. In
@@ -548,18 +549,18 @@ of white space that HTML ignores.</p>
 <span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="st">&quot;</span>)</span></code></pre></div>
 <p><code>html_text2()</code> gives you what you expect: two paragraphs
 of text separated by a blank line.</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">html_element</span>(<span class="st">&quot;body&quot;</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="fu">html_text2</span>() <span class="sc">%&gt;%</span> </span>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="fu">html_element</span>(<span class="st">&quot;body&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="fu">html_text2</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="fu">cat</span>()</span>
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt; This is a paragraph.</span></span>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; This is another paragraph. It has two sentences.</span></span></code></pre></div>
 <p>Whereas <code>html_text()</code> returns the garbled raw underlying
 text:</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="fu">html_element</span>(<span class="st">&quot;body&quot;</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="fu">html_text</span>() <span class="sc">%&gt;%</span> </span>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="fu">html_element</span>(<span class="st">&quot;body&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="fu">html_text</span>() <span class="sc">|&gt;</span> </span>
 <span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="fu">cat</span>()</span>
 <span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a><span class="co">#&gt;   </span></span>
@@ -581,27 +582,27 @@ source of images (the <code>src</code> attribute of the
 <span id="cb12-4"><a href="#cb12-4" tabindex="-1"></a><span class="st">&quot;</span>)</span></code></pre></div>
 <p>The value of an attribute can be retrieved with
 <code>html_attr()</code>:</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;a&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;a&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>  <span class="fu">html_attr</span>(<span class="st">&quot;href&quot;</span>)</span>
 <span id="cb13-4"><a href="#cb13-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;https://en.wikipedia.org/wiki/Cat&quot;</span></span>
 <span id="cb13-5"><a href="#cb13-5" tabindex="-1"></a></span>
-<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;img&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb13-7"><a href="#cb13-7" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;img&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb13-8"><a href="#cb13-8" tabindex="-1"></a>  <span class="fu">html_attr</span>(<span class="st">&quot;src&quot;</span>)</span>
 <span id="cb13-9"><a href="#cb13-9" tabindex="-1"></a><span class="co">#&gt; [1] &quot;https://cataas.com/cat&quot;</span></span></code></pre></div>
 <p>Note that <code>html_attr()</code> always returns a string, so you
 may need to post-process with
 <code>as.integer()</code>/<code>readr::parse_integer()</code> or
 similar.</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;img&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;img&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="fu">html_attr</span>(<span class="st">&quot;width&quot;</span>)</span>
 <span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;100&quot;</span></span>
 <span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;img&quot;</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="fu">html_attr</span>(<span class="st">&quot;width&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a>  <span class="fu">html_elements</span>(<span class="st">&quot;img&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a>  <span class="fu">html_attr</span>(<span class="st">&quot;width&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb14-9"><a href="#cb14-9" tabindex="-1"></a>  <span class="fu">as.integer</span>()</span>
 <span id="cb14-10"><a href="#cb14-10" tabindex="-1"></a><span class="co">#&gt; [1] 100</span></span></code></pre></div>
 </div>
@@ -635,8 +636,8 @@ rows:</p>
 <p>Because tables are a common way to store data, rvest includes the
 handy <code>html_table()</code> which converts a table into a data
 frame:</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>html <span class="sc">%&gt;%</span> </span>
-<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="fu">html_node</span>(<span class="st">&quot;table&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>html <span class="sc">|&gt;</span> </span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>  <span class="fu">html_node</span>(<span class="st">&quot;table&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>  <span class="fu">html_table</span>()</span>
 <span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 3 × 2</span></span>
 <span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a><span class="co">#&gt;       x     y</span></span>
@@ -670,30 +671,30 @@ constructed using a few entries from <code>dplyr::starwars</code>:</p>
 <p>If you try to extract name, species, and weight directly, you end up
 with one vector of length four and two vectors of length three, and no
 way to align them:</p>
-<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>html <span class="sc">%&gt;%</span> <span class="fu">html_elements</span>(<span class="st">&quot;b&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>()</span>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>html <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">&quot;b&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>()</span>
 <span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="co">#&gt; [1] &quot;C-3PO&quot;  &quot;R2-D2&quot;  &quot;Yoda&quot;   &quot;R4-P17&quot;</span></span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>html <span class="sc">%&gt;%</span> <span class="fu">html_elements</span>(<span class="st">&quot;i&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>()</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>html <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">&quot;i&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>()</span>
 <span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;droid&quot; &quot;droid&quot; &quot;droid&quot;</span></span>
-<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>html <span class="sc">%&gt;%</span> <span class="fu">html_elements</span>(<span class="st">&quot;.weight&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>()</span>
+<span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>html <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">&quot;.weight&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>()</span>
 <span id="cb18-6"><a href="#cb18-6" tabindex="-1"></a><span class="co">#&gt; [1] &quot;167 kg&quot; &quot;96 kg&quot;  &quot;66 kg&quot;</span></span></code></pre></div>
 <p>Instead, use <code>html_elements()</code> to find a element that
 corresponds to each character, then use <code>html_element()</code> to
 extract each variable for all observations:</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>characters <span class="ot">&lt;-</span> html <span class="sc">%&gt;%</span> <span class="fu">html_elements</span>(<span class="st">&quot;li&quot;</span>)</span>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a>characters <span class="ot">&lt;-</span> html <span class="sc">|&gt;</span> <span class="fu">html_elements</span>(<span class="st">&quot;li&quot;</span>)</span>
 <span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a></span>
-<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>characters <span class="sc">%&gt;%</span> <span class="fu">html_element</span>(<span class="st">&quot;b&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>()</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>characters <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">&quot;b&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>()</span>
 <span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;C-3PO&quot;  &quot;R2-D2&quot;  &quot;Yoda&quot;   &quot;R4-P17&quot;</span></span>
-<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>characters <span class="sc">%&gt;%</span> <span class="fu">html_element</span>(<span class="st">&quot;i&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>()</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>characters <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">&quot;i&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>()</span>
 <span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a><span class="co">#&gt; [1] &quot;droid&quot; &quot;droid&quot; NA      &quot;droid&quot;</span></span>
-<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>characters <span class="sc">%&gt;%</span> <span class="fu">html_element</span>(<span class="st">&quot;.weight&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>()</span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a>characters <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">&quot;.weight&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>()</span>
 <span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a><span class="co">#&gt; [1] &quot;167 kg&quot; &quot;96 kg&quot;  &quot;66 kg&quot;  NA</span></span></code></pre></div>
 <p><code>html_element()</code> automatically fills in <code>NA</code>
 when no elements match, keeping all of the variables aligned and making
 it easy to create a data frame:</p>
 <div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="fu">data.frame</span>(</span>
-<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>  <span class="at">name =</span> characters <span class="sc">%&gt;%</span> <span class="fu">html_element</span>(<span class="st">&quot;b&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>(),</span>
-<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  <span class="at">species =</span> characters <span class="sc">%&gt;%</span> <span class="fu">html_element</span>(<span class="st">&quot;i&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>(),</span>
-<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="at">weight =</span> characters <span class="sc">%&gt;%</span> <span class="fu">html_element</span>(<span class="st">&quot;.weight&quot;</span>) <span class="sc">%&gt;%</span> <span class="fu">html_text2</span>()</span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>  <span class="at">name =</span> characters <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">&quot;b&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>(),</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  <span class="at">species =</span> characters <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">&quot;i&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>(),</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="at">weight =</span> characters <span class="sc">|&gt;</span> <span class="fu">html_element</span>(<span class="st">&quot;.weight&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">html_text2</span>()</span>
 <span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>)</span>
 <span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a><span class="co">#&gt;     name species weight</span></span>
 <span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a><span class="co">#&gt; 1  C-3PO   droid 167 kg</span></span>

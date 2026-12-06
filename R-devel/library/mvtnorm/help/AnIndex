@@ -1,10 +1,5 @@
 mvtnorm-package	mvtnorm-package
 adddiag	ltMatrices
-aperm.chol	ltMatrices
-aperm.invchol	ltMatrices
-aperm.ltMatrices	ltMatrices
-aperm.mvnorm	interface
-aperm.syMatrices	ltMatrices
 as.array.ltMatrices	ltMatrices
 as.array.syMatrices	ltMatrices
 as.chol	ltMatrices
@@ -22,7 +17,11 @@ chol2pre	ltMatrices
 condDist	interface
 condDist.mvnorm	interface
 cond_mvnorm	margcond
+cov2chol	ltMatrices
+cov2invchol	ltMatrices
 Crossprod	ltMatrices
+crossprod.ltMatrices	ltMatrices
+crossprod.syMatrices	ltMatrices
 Dchol	ltMatrices
 deperma	ltMatrices
 destandardize	ltMatrices
@@ -37,6 +36,8 @@ diagonals<-.syMatrices	ltMatrices
 dmvnorm	Mvnorm
 dmvt	Mvt
 GenzBretz	algorithms
+invchol	ltMatrices
+invchol.syMatrices	ltMatrices
 invchol2chol	ltMatrices
 invchol2cor	ltMatrices
 invchol2cov	ltMatrices
@@ -55,6 +56,7 @@ logdet	ltMatrices
 logLik.mvnorm	interface
 Lower_tri	ltMatrices
 lpmvnorm	lpmvnorm
+lpRR	lpRR
 ltMatrices	ltMatrices
 margDist	interface
 margDist.mvnorm	interface
@@ -65,6 +67,12 @@ Mult.ltMatrices	ltMatrices
 Mult.syMatrices	ltMatrices
 mvnorm	interface
 mvtnorm	mvtnorm-package
+perm	ltMatrices
+perm.chol	ltMatrices
+perm.invchol	ltMatrices
+perm.ltMatrices	ltMatrices
+perm.mvnorm	interface
+perm.syMatrices	ltMatrices
 pmvnorm	pmvnorm
 pmvt	pmvt
 qmvnorm	qmvnorm
@@ -75,9 +83,12 @@ simulate.mvnorm	interface
 sldmvnorm	lpmvnorm
 sldpmvnorm	lpmvnorm
 slpmvnorm	lpmvnorm
+slpRR	lpRR
 solve.ltMatrices	ltMatrices
 standardize	ltMatrices
 syMatrices	ltMatrices
 Tcrossprod	ltMatrices
+tcrossprod.ltMatrices	ltMatrices
+tcrossprod.syMatrices	ltMatrices
 TVPACK	algorithms
 vectrick	ltMatrices

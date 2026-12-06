@@ -33,7 +33,7 @@ kable                   Create tables in LaTeX, HTML, Markdown and
                         reStructuredText
 knit                    Knit a document
 knit2html               Convert markdown to HTML using knit() and
-                        mark_html()
+                        litedown::mark()
 knit2pandoc             Convert various input files to various output
                         files using 'knit()' and Pandoc
 knit2pdf                Convert Rnw or Rrst files to PDF
@@ -46,8 +46,7 @@ knit_exit               Exit knitting early
 knit_expand             A simple macro preprocessor for templating
                         purposes
 knit_filter             Spell check filter for source documents
-knit_global             The global environment in which code chunks are
-                        evaluated
+knit_global             The global environment for evaluating code
 knit_hooks              Hooks for R code chunks, inline R code and
                         output
 knit_meta               Metadata about objects to be printed
@@ -77,7 +76,6 @@ rand_seed               An unevaluated expression to return
 raw_block               Mark character strings as raw blocks in R
                         Markdown
 read_chunk              Read chunks from an external script
-read_rforge             Read source code from R-Forge
 render_html             Set or get output hooks for different output
                         formats
 rnw2pdf                 Convert an 'Rnw' document to PDF

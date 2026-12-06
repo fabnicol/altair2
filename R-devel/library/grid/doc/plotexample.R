@@ -461,5 +461,3 @@ plot <- editGrob(plot, vp = NULL, gp = gpar(cex = 1))
 date <- editGrob(date, y = unit(1, "npc") - unit(1, "lines"), vp = NULL)
 grid.draw(plot)
 grid.draw(date)
-
-

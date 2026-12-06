@@ -44,6 +44,7 @@ tar_glimpse             Visualize an abridged fast dependency graph.
 tar_group               Group a data frame to iterate over subsets of
                         rows.
 tar_helper              Write a helper R script.
+tar_igraph              Get the igraph.
 tar_interactive         Run if Target Markdown interactive mode is on.
 tar_invalidate          Delete one or more metadata records (e.g. to
                         rerun a target).
@@ -76,14 +77,16 @@ tar_older               List old targets
 tar_option_get          Get a target option.
 tar_option_reset        Reset all target options.
 tar_option_set          Set target options.
+tar_option_unset        Unset one or more target options.
+tar_option_with         Locally set target options.
 tar_outdated            Check which targets are outdated.
 tar_path_script         Current target script path
 tar_path_script_support
                         Directory path to the support scripts of the
                         current target script
 tar_path_store          Current data store path
-tar_path_target         Identify the file path where a target will be
-                        stored.
+tar_path_target         Identify the file path where the current target
+                        will be stored.
 tar_pattern             Emulate dynamic branching.
 tar_pid                 Get main process ID.
 tar_poll                Repeatedly poll progress in the R console.
@@ -141,6 +144,7 @@ tar_timestamp           Get the timestamp(s) of a target.
 tar_toggle              Choose code to run based on Target Markdown
                         mode.
 tar_traceback           Get a target's traceback
+tar_unblock_process     Unblock the pipeline process
 tar_unscript            Remove target script helper files.
 tar_unversion           Delete cloud object version IDs from local
                         metadata.
@@ -149,8 +153,11 @@ tar_visnetwork          visNetwork dependency graph.
 tar_watch               Shiny app to watch the dependency graph.
 tar_watch_server        Shiny module server for tar_watch()
 tar_watch_ui            Shiny module UI for tar_watch()
-tar_workspace           Load a saved workspace and seed for debugging.
-tar_workspaces          List saved target workspaces.
+tar_workspace           Load a locally saved workspace and seed for
+                        debugging.
+tar_workspace_download
+                        Download a workspace from the cloud.
+tar_workspaces          List locally saved target workspaces.
 targets-package         targets: Dynamic Function-Oriented Make-Like
                         Declarative Pipelines for R
 use_targets             Use targets

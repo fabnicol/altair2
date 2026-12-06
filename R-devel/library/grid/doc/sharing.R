@@ -136,5 +136,3 @@ popViewport(2)
 grid.edit("xaxis", at = c(1, 5, 9), global = TRUE)
 
 dev.off()
-
-

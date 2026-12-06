@@ -48,8 +48,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -381,22 +382,6 @@ Actions annotations, you can set
 which will make sure that the annotations point to the correct
 paths.</p>
 </div>
-<div id="travis-ci" class="section level3">
-<h3>Travis CI</h3>
-<p>If you want to run <code>lintr</code> on <a href="https://www.travis-ci.com/">Travis-CI</a>, you will need to have
-Travis install the package first. This can be done by adding the
-following line to your <code>.travis.yml</code></p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">r_github_packages</span><span class="kw">:</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> r-lib/lintr</span></span></code></pre></div>
-<p>We recommend running <code>lintr::lint_package()</code> as an
-after_success step in your build process:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">after_success</span><span class="kw">:</span></span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> R CMD INSTALL $PKG_TARBALL</span></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> Rscript -e &#39;lintr::lint_package()&#39;</span></span></code></pre></div>
-<p>If lints are found in the commit or pull request they will be printed
-on Travis-CI. The environment variable <code>LINTR_ERROR_ON_LINT</code>
-mentioned for GitHub actions also works with Travis CI builds.</p>
-</div>
 </div>
 <div id="for-projects" class="section level2">
 <h2>For projects</h2>
@@ -408,7 +393,7 @@ project.</p>
 <p>If your project is on GitHub, you could take advantage of GitHub
 Actions and the <code>usethis</code> functionality. <a href="https://github.com/r-lib/actions/">r-lib/actions</a> includes a <a href="https://github.com/r-lib/actions/tree/v2-branch/examples#lint-project-workflow"><code>lint-project</code>
 example</a>, which you can use by calling:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_github_action</span>(<span class="st">&quot;lint-project&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>usethis<span class="sc">::</span><span class="fu">use_github_action</span>(<span class="st">&quot;lint-project&quot;</span>)</span></code></pre></div>
 </div>
 <div id="super-linter" class="section level3">
 <h3>Super-Linter</h3>

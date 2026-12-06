@@ -24,6 +24,15 @@
     Automatically snapshot changes to the project library when the project
     dependencies change?
 
+- name: "bioconductor.init"
+  type: "*"
+  default: ~
+  description: >
+    The default value to be used for the `bioconductor` parameter in calls
+    to `renv::init()`. This can be used if you'd like to automatically enable
+    or disable Bioconductor by default for newly-initialized `renv` projects.
+    See the documentation in `?renv::init` for more details.
+
 - name: "bitbucket.host"
   type: "character[1]"
   default: "api.bitbucket.org/2.0"
@@ -36,6 +45,18 @@
   description: >
     The method to use when attempting to copy directories. See **Copy Methods**
     for more information.
+
+- name: "crandb.enabled"
+  type: "logical[1]"
+  default: false
+  description: >
+    Use the [crandb](https://github.com/r-hub/crandb) service when
+    looking up packages from CRAN which are not available in the configured
+    repositories? When enabled, renv will query the crandb API to find the
+    latest version of a package compatible with the current version of R.
+    This can be useful when an older version of R is being used, and the
+    latest version of a package on CRAN requires a newer version of R.
+    Disabled by default.
 
 - name: "connect.timeout"
   type: "integer[1]"
@@ -157,6 +178,17 @@
     Because building packages before installation may require packages within 'Suggests'
     to be available, this option is not enabled by default.
 
+- name: "install.keep.source"
+  type: "logical[1]"
+  default: true
+  description: >
+    Should `R CMD INSTALL` be invoked with `--with-keep.source` when installing
+    packages from source? When `TRUE` (the default), renv preserves source
+    references on installed functions, which can be useful for debugging. Set
+    to `FALSE` to install packages with `--without-keep.source`; this can
+    significantly reduce the serialized size of functions defined by installed
+    packages.
+
 - name: "install.remotes"
   type: "logical[1]"
   default: true
@@ -189,6 +221,15 @@
     were successfully downloaded and installed. This can be useful if you'd like to
     avoid mutating your project library if installation of one or more packages fails.
 
+- name: "install.jobs"
+  type: "integer[1]"
+  default: 4
+  description: >
+    The number of packages to install concurrently during `install()` and
+    `restore()`. Packages within the same dependency wave are installed in
+    parallel using this many concurrent R CMD INSTALL processes. Set to `1L`
+    for sequential installation.
+
 - name: "install.verbose"
   type: "logical[1]"
   default: false
@@ -213,11 +254,24 @@
   description: >
     DEPRECATED: MRAN is no longer maintained by Microsoft.
 
+- name: "namespaces.check"
+  type: "logical[1]"
+  default: true
+  description: >
+    Check, on project load, whether any namespaces have already been loaded
+    from a path outside the project's active library paths? Packages loaded
+    before renv activates are not managed by renv and can cause
+    `renv::status()` and `renv::snapshot()` to report inconsistencies. When
+    enabled, renv emits a warning listing the offending packages and the
+    paths they were loaded from.
+
 - name: "pak.enabled"
   type: "logical[1]"
   default: false
   description: >
     Use the [pak](https://pak.r-lib.org/) package to install packages?
+    If `pak` is itself recorded in the lockfile, `restore()` will install
+    and use that version of `pak` when possible.
 
 - name: "ppm.enabled"
   type: "logical[1]"
@@ -258,6 +312,10 @@
     useful for deployment / continuous integration, where you might want to enforce
     the usage of some set of repositories over what is defined in `renv.lock` or otherwise
     set by the R session.
+
+    This can be specified as a single repository URL (e.g., "https://cloud.r-project.org"),
+    or as multiple named repositories separated by semicolons using the format
+    NAME=URL (e.g., "CRAN=https://p3m.dev/cran/latest;R_UNIV=https://posit-dev.r-universe.dev").
 
 - name: "rspm.enabled"
   type: "logical[1]"
@@ -320,6 +378,14 @@
   default: true
   description: >
     Check that the project library is synchronized with the lockfile on load?
+
+- name: "sysreqs.check"
+  type: "logical[1]"
+  default: true
+  description: >
+    Check whether the requisite system packages are installed during package
+    installation and restore? This feature uses the R System Requirements
+    database maintained at <https://github.com/rstudio/r-system-requirements>.
 
 - name: "updates.check"
   type: "logical[1]"

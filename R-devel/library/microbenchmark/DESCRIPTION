@@ -30,5 +30,10 @@ Author: Olaf Mersmann [aut],
 Maintainer: Joshua M. Ulrich <josh.m.ulrich@gmail.com>
 Repository: CRAN
 Date/Publication: 2024-09-04 18:30:02 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-10-17 01:18:30 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:52:16 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: microbenchmark
+RemoteRef: microbenchmark
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.5.0

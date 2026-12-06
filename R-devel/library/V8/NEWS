@@ -1,3 +1,52 @@
+8.3.0
+  - Fix build on libv8 16.0 and up (#209)
+
+8.2.1
+  - Fix a stack limit crash under ASAN on Debian with recent libv8
+
+8.2.0
+  - Windows: fix threading bug in libv8
+
+8.1.0
+  - Windows / MacOS: update to libv8 version 14.6
+
+8.0.1
+  - Windows: downgrade libv8 to 11.9 for now due to WASM bug in 14.0
+  - Enable experimental temporal api on libv8 > 14.1
+
+8.0.0
+  - Add shim for emscripten to run JS/WASM in a web worker.
+  - Windows: update libv8 and fix threading bug.
+
+7.0.0
+  - Static library for Linux has been updated to libv8 12.4.254.21 (node-22)
+  - Static library for MacOS arm64 updated to libv8 13.6.233.10 (node-24)
+  - Static library for Windows updated to libv8 14.0.365.4
+  - We now support arm64 and amd64 static libs for all platforms.
+
+6.0.6
+  - Update to wasm-feature-detect@1.8.0
+  - ctx$call() gains argument simplify which is passed to fromJSON()
+  - ctx$eval('null', TRUE) now returns "null" instead of NULL
+
+6.0.5
+  - Remove -DV8_ENABLE_CHECKS from standard build flags because it causes
+    problems with node24 on Fedora (#190)
+  - Add scope to start_v8_isolate() for libv8 v14 and up (#189)
+
+6.0.4
+  - Enable wasm-reftypes on libv8 v8.5 - v9.9 which was opt-in back then. This
+    feature is needed for rust compiled wasm.
+
+6.0.3
+  - Explicitly include <fstream> in bindings as required by latest libv8
+
+6.0.2
+  - Windows: minor update of libv8 to fix a warning with rtools45
+
+6.0.1
+  - Fix build for legacy libv8 versions on CondaForge and Centos-7
+
 6.0.0
   - Experimental support for dynamic ES modules
   - Linux: update static libv8 to version 11.9

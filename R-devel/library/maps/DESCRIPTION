@@ -1,21 +1,52 @@
 Package: maps
 Title: Draw Geographical Maps
-Version: 3.4.2
-Date: 2023-12-14
-Author: Original S code by Richard A. Becker and Allan R. Wilks.
-	R version by Ray Brownrigg.
-        Enhancements by Thomas P Minka and Alex Deckmyn.
+Version: 3.4.4
+Date: 2026-10-22
 Description: Display of maps.  Projection code and larger maps are in
              separate packages ('mapproj' and 'mapdata').
 Depends: R (>= 3.5.0)
 Imports: graphics, utils
 LazyData: yes
-Suggests: mapproj (>= 1.2-0), mapdata (>= 2.3.0), sp, rnaturalearth
+Suggests: mapproj (>= 1.2-0), mapdata (>= 2.3.0), sf, rnaturalearth
 License: GPL-2
-Maintainer: Alex Deckmyn <alex.deckmyn@meteo.be>
+URL: https://github.com/adeckmyn/maps
+BugReports: https://github.com/adeckmyn/maps/issues
+Authors@R: c(person(given  = c("Richard", "A."),
+                    family = "Becker",
+                    role   = "aut",
+                    comment= "Original S code"),
+             person(given  = c("Allan", "R."),
+                    family = "Wilks",
+                    role   = "aut",
+                    comment= "Original S code"),
+             person(given  = "Ray",
+                    family = "Brownrigg",
+                    role   = c("trl", "aut"),
+                    comment= "R version"),
+             person(given  = c("Thomas", "P."),
+                    family = "Minka",
+                    role   = "aut",
+                    comment= "Enhancements"),
+             person(given  = "Alex",
+                    family = "Deckmyn",
+                    role   = c("aut", "cre"),
+                    comment= c(ORCID="0009-0002-2010-8310"),
+                    email  = "alex.deckmyn@meteo.be"))
 NeedsCompilation: yes
 Repository: CRAN
-Packaged: 2023-12-15 11:26:58 UTC; alex
-Date/Publication: 2023-12-15 12:40:02 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-07-29 00:41:51 UTC; windows
+Packaged: 2026-10-22 20:43:15 UTC; alex
+Author: Richard A. Becker [aut] (Original S code),
+  Allan R. Wilks [aut] (Original S code),
+  Ray Brownrigg [trl, aut] (R version),
+  Thomas P. Minka [aut] (Enhancements),
+  Alex Deckmyn [aut, cre] (ORCID:
+    <https://orcid.org/0009-0002-2010-8310>)
+Maintainer: Alex Deckmyn <alex.deckmyn@meteo.be>
+Date/Publication: 2026-10-23 16:20:02 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:42:52 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: maps
+RemoteRef: maps
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 3.4.4

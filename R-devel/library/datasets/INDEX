@@ -2,7 +2,7 @@ AirPassengers           Monthly Airline Passenger Numbers 1949-1960
 BJsales                 Sales Data with Leading Indicator
 BOD                     Biochemical Oxygen Demand
 CO2                     Carbon Dioxide Uptake in Grass Plants
-ChickWeight             Weight versus age of chicks on different diets
+ChickWeight             Weight Versus Age of Chicks on Different Diets
 DNase                   Elisa assay of DNase
 EuStockMarkets          Daily Closing Prices of Major European Stock
                         Indices, 1991-1998
@@ -60,6 +60,7 @@ eurodist                Distances Between European Cities and Between
                         US Cities
 faithful                Old Faithful Geyser Data
 freeny                  Freeny's Revenue Data
+gait                    Hip and Knee Angle while Walking
 infert                  Infertility after Spontaneous and Induced
                         Abortion
 iris                    Edgar Anderson's Iris Data
@@ -74,7 +75,9 @@ nottem                  Average Monthly Temperatures at Nottingham,
                         1920-1939
 npk                     Classical N, P, K Factorial Experiment
 occupationalStatus      Occupational Status of Fathers and their Sons
-precip                  Annual Precipitation in US Cities
+penguins                Measurements of Penguins near Palmer Station,
+                        Antarctica
+precip                  Annual Precipitation in Selected US Cities
 presidents              Quarterly Approval Ratings of US Presidents
 pressure                Vapor Pressure of Mercury as a Function of
                         Temperature

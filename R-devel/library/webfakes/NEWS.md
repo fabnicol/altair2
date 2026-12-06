@@ -1,3 +1,44 @@
+# webfakes 1.5.0
+
+* New `keep_alive_timeout_ms` option in `server_opts()` to configure the
+  idle timeout of keep-alive connections. The default is 5000 ms, up from
+  the underlying CivetWeb default of 500 ms (#114).
+
+* Handler functions may now declare a `locals` argument, in which case
+  webfakes passes `app$locals` to it directly, without having to access
+  it through `req$app$locals` (#112).
+
+* webfakes now builds on platforms where `ar` does not writes a symbol
+  index by default (@barracuda156, #121).
+
+* webfakes now parses HTTP date headers (e.g. `Date`, `Last-Modified`,
+  `Expires`) correctly regardless of the user's `LC_TIME` setting
+  (@lbm364dl, #124).
+
+* Route matching now ignores trailing slashes. Use regular expressions
+  (`new_regexp()`) if you need exact trailing slash matching (#120).
+
+* `httpbin_app()`'s `/post`, `/put`, `/patch`, `/delete` and `/anything*`
+  endpoints now return the request body in the `data` field for any
+  `Content-Type`, matching `httpbin.org` (#115).
+
+# webfakes 1.4.1
+
+No changes.
+
+# webfakes 1.4.0
+
+* webfakes now supports HTTPS (#110).
+
+* The cleanup of a `new_app_process()` (and thus `local_app_process()`)
+  is now faster. Instead of sending an interrupt first and waiting for
+  the subprocess to quite, it is killed instantly.
+
+# webfakes 1.3.2
+
+* New server option: `decode_url`. If set to `FALSE`, then the web server
+  will not URL-decode the URL (#106).
+
 # webfakes 1.3.1
 
 No changes.
@@ -14,7 +55,7 @@ No changes.
 
 * `tmpl_glue()` now works correctly on platforms with an issue in
   `readChar(..., useBytes = TRUE)`, e.g. on macOS 14.x Sonoma:
-  <https://bugs.r-project.org/show_bug.cgi?id=18605>.
+  https://bugs.r-project.org/show_bug.cgi?id=18605.
 
 # webfakes 1.2.0
 

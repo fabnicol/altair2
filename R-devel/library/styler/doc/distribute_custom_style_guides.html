@@ -49,7 +49,7 @@ overflow: visible;
 </style>
 <style type="text/css" data-origin="pandoc">
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -60,7 +60,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -349,16 +349,21 @@ understand how to create a style guide with
 <p>There are a few packages that implement a third-party style guide
 that are maintained by styler contributors:</p>
 <ul>
-<li><a href="https://github.com/lorenzwalthert/styler.nocomments">lorenzwalthert/styler.nocomments</a></li>
-<li><a href="https://github.com/lorenzwalthert/semicoloner">lorenzwalthert/semicoloner</a></li>
-<li><a href="https://github.com/lorenzwalthert/oneliner">lorenzwalthert/oneliner</a></li>
-<li><a href="https://github.com/mlr-org/styler.mlr">mlr-org/styler.mlr</a></li>
+<li><a href="https://github.com/lorenzwalthert/styler.nocomments">lorenzwalthert/styler.nocomments</a>:
+Drops comments.</li>
+<li><a href="https://github.com/lorenzwalthert/semicoloner">lorenzwalthert/semicoloner</a>:
+Puts <code>;</code> at the end of lines.</li>
+<li><a href="https://github.com/lorenzwalthert/oneliner">lorenzwalthert/oneliner</a>:
+Puts all code on one line.</li>
+<li><a href="https://github.com/mlr-org/styler.mlr">mlr-org/styler.mlr</a>:
+Implements mlr’s style guide.</li>
 </ul>
-<p>Other available style guides include:</p>
-<ul>
-<li><a href="https://github.com/ropensci-review-tools/spaceout">ropensci-review-tools/spaceout</a></li>
-<li><a href="https://github.com/gadenbuie/grkstyle">gadenbuie/grkstyle</a></li>
-</ul>
+<p>Other available style guides include: - <a href="https://github.com/Robinlovelace/styler.equals">Robinlovelace/styler.equals</a>:
+Tidyverse style but <code>=</code> instead of <code>&lt;-</code> for
+assignment. - <a href="https://github.com/ropensci-review-tools/spaceout">ropensci-review-tools/spaceout</a>:
+More spaces around braces. - <a href="https://github.com/gadenbuie/grkstyle">gadenbuie/grkstyle</a>:
+Styles indention differently and allows to use tabs for it instead of
+spaces.</p>
 <p>To start out, you can use the <a href="https://github.com/lorenzwalthert/styler.yours">GitHub
 Template</a> for third-party style guides that has already the right
 directory structure and patterns described below in place.</p>

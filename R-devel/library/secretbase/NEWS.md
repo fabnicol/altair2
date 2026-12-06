@@ -1,3 +1,41 @@
+# secretbase 1.3.1
+
+* Fixes possible compilation failures under strict C standards compliance by using the `__asm__` keyword in place of `asm` (thanks @MichaelChirico, #41).
+
+# secretbase 1.3.0
+
+* `base64enc()` and `base64dec()` gain a `url` argument for the URL- and filename-safe base64 variant (RFC 4648 section 5), using the `-` and `_` alphabet without padding.
+
+# secretbase 1.2.2
+
+* Speeds up hex string conversion for hash output (`convert = TRUE`).
+* `jsondec()` now tags decoded strings as UTF-8 per RFC 8259.
+
+# secretbase 1.2.1
+
+* Fixes UB as detected when compiling under GCC 16.
+
+# secretbase 1.2.0
+
+* Adds `jsonenc()` and `jsondec()` for a minimal JSON encoding/decoding implementation.
+
+# secretbase 1.1.1
+
+* CBOR: performance optimizations; scalar values with attributes now encode as scalars rather than arrays.
+
+# secretbase 1.1.0
+
+* Adds `cborenc()` and `cbordec()` for CBOR (RFC 8949) encoding/decoding, supporting integers, floats, strings, raw vectors, lists and simple values.
+* Adds `base58enc()` and `base58dec()` for base58 encoding/decoding with a 4-byte double SHA-256 checksum.
+
+# secretbase 1.0.5
+
+* Package is re-licensed under the MIT licence.
+
+# secretbase 1.0.4
+
+* `base64dec()` now errors if `convert = TRUE` and conversion to a character string fails, no longer returning a raw vector (accompanied by a warning).
+
 # secretbase 1.0.3
 
 * `base64dec()` now emits a suppressable warning when failing to convert back to a character string.

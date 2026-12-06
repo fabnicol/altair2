@@ -1,25 +1,41 @@
-## ----include = FALSE----------------------------------------------------------
+## ----include=FALSE------------------------------------------------------------
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  eval = FALSE
 )
 
 ## ----setup--------------------------------------------------------------------
-library(renv)
+# library(renv)
 
-## ----eval = FALSE-------------------------------------------------------------
-#  # use the latest-available Bioconductor release
-#  renv::init(bioconductor = TRUE)
-#  
-#  # use a specific version of Bioconductor
-#  renv::init(bioconductor = "3.14")
+## -----------------------------------------------------------------------------
+# repos <- c(CRAN = "https://cloud.r-project.org", WORK = "https://work.example.org")
+# options(repos = repos)
 
-## ----eval = FALSE-------------------------------------------------------------
-#  renv::settings$bioconductor.version("3.14")
+## -----------------------------------------------------------------------------
+# # use packages as they were on 2024-01-15
+# renv::checkout(date = "2024-01-15")
 
-## ----eval = FALSE-------------------------------------------------------------
-#  options(renv.bioconductor.repos = c(...))
+## -----------------------------------------------------------------------------
+# renv::checkout(date = "2024-01-15", actions = "snapshot")
 
-## ----eval=FALSE---------------------------------------------------------------
-#  renv:::renv_paths_cellar()
+## -----------------------------------------------------------------------------
+# # use the latest-available Bioconductor release
+# renv::init(bioconductor = TRUE)
+# 
+# # use a specific version of Bioconductor
+# renv::init(bioconductor = "3.20")
+
+## -----------------------------------------------------------------------------
+# renv::settings$bioconductor.version("3.20")
+
+## -----------------------------------------------------------------------------
+# renv::settings$bioconductor.enabled(FALSE)
+
+## -----------------------------------------------------------------------------
+# renv:::renv_paths_cellar()
+
+## -----------------------------------------------------------------------------
+# # please don't do this!
+# `%>%` <- magrittr::`%>%`
 

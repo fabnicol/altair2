@@ -48,8 +48,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -370,7 +371,7 @@ package.</p>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="fu">local_edition</span>(<span class="dv">3</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="fu">expect_true</span>(<span class="cn">TRUE</span>)</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>})</span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; Test passed</span></span></code></pre></div>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; Test passed with 1 success 🎊.</span></span></code></pre></div>
 <p>This is also useful if you’ve switched to the 3rd edition and have a
 couple of tests that fail. You can use <code>local_edition(2)</code> to
 revert back to the old behaviour, giving you some breathing room to
@@ -379,7 +380,7 @@ figure out the underlying issue.</p>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="fu">local_edition</span>(<span class="dv">2</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="fu">expect_true</span>(<span class="cn">TRUE</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>})</span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; Test passed</span></span></code></pre></div>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; Test passed with 1 success 🥇.</span></span></code></pre></div>
 </div>
 <div id="changes" class="section level2">
 <h2>Changes</h2>
@@ -417,10 +418,8 @@ class along with the expected OO system.</p></li>
 This was an overly clever API that I regretted even before the release
 of testthat 1.0.0.</p></li>
 <li><p><code>expect_equivalent()</code> has been deprecated since it is
-now equivalent (HA HA) to <code>expect_equal(ignore_attr = TRUE)</code>.
-The main difference is that it won’t ignore names; so you’ll need an
-explicit <code>unname()</code> if you deliberately want to ignore
-names.</p></li>
+now equivalent (HA HA) to
+<code>expect_equal(ignore_attr = TRUE)</code>.</p></li>
 <li><p><code>setup()</code> and <code>teardown()</code> are deprecated
 in favour of test fixtures. See <code>vignette(&quot;test-fixtures&quot;)</code>
 for details.</p></li>
@@ -456,32 +455,32 @@ one warning so the others will bubble up:</p>
 <span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; Warning in f(): Third warning</span></span></code></pre></div>
 <p>You can either add additional expectations to catch these warnings,
 or silence them all with <code>suppressWarnings()</code>:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">f</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">expect_warning</span>(<span class="st">&quot;First&quot;</span>) <span class="sc">%&gt;%</span> </span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="fu">expect_warning</span>(<span class="st">&quot;Second&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">f</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="fu">expect_warning</span>(<span class="st">&quot;First&quot;</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="fu">expect_warning</span>(<span class="st">&quot;Second&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="fu">expect_warning</span>(<span class="st">&quot;Third&quot;</span>)</span>
 <span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="fu">f</span>() <span class="sc">%&gt;%</span> </span>
-<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>  <span class="fu">expect_warning</span>(<span class="st">&quot;First&quot;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="fu">f</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>  <span class="fu">expect_warning</span>(<span class="st">&quot;First&quot;</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>  <span class="fu">suppressWarnings</span>()</span></code></pre></div>
 <p>Alternatively, you might want to capture them all in a snapshot
 test:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">test_that</span>(<span class="st">&quot;f() produces expected outputs/messages/warnings&quot;</span>, {</span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="fu">expect_snapshot</span>(<span class="fu">f</span>())  </span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>})</span>
-<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; Can&#39;t compare snapshot to reference when testing interactively.</span></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; i Run `devtools::test()` or `testthat::test_file()` to see changes.</span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; Current value:</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; Code</span></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;   f()</span></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; Condition</span></span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt;   Warning in `f()`:</span></span>
-<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;   First warning</span></span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;   Warning in `f()`:</span></span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;   Second warning</span></span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt;   Warning in `f()`:</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt;   Third warning</span></span>
-<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt; -- Skip: f() produces expected outputs/messages/warnings -----------------------</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; ── Snapshot ────────────────────────────────────────────────────────────────────</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; ℹ Can&#39;t save or compare to reference when testing interactively.</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; Code</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;   f()</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; Condition</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;   Warning in `f()`:</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt;   First warning</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;   Warning in `f()`:</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;   Second warning</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;   Warning in `f()`:</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt;   Third warning</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; ────────────────────────────────────────────────────────────────────────────────</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt; ── Skip: f() produces expected outputs/messages/warnings ───────────────────────</span></span>
 <span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt; Reason: empty test</span></span></code></pre></div>
 <p>The same principle also applies to <code>expect_message()</code>, but
 message handling has changed in a more radical way, as described
@@ -510,20 +509,18 @@ unit tests.</p>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="fu">local_edition</span>(<span class="dv">2</span>)</span>
 <span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="fu">expect_equal</span>(f1, f2)</span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; Error: `f1` not equal to `f2`.</span></span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; Attributes: &lt; Component &quot;class&quot;: Lengths (1, 2) differ (string compare on first 1) &gt;</span></span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; Attributes: &lt; Component &quot;class&quot;: 1 string mismatch &gt;</span></span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; Attributes: &lt; Component &quot;levels&quot;: Lengths (3, 4) differ (string compare on first 3) &gt;</span></span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="fu">local_edition</span>(<span class="dv">3</span>)</span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="fu">expect_equal</span>(f1, f2)</span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; Error: `f1` (`actual`) not equal to `f2` (`expected`).</span></span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; `class(actual)`:   &quot;factor&quot;          </span></span>
-<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; `class(expected)`: &quot;ordered&quot; &quot;factor&quot;</span></span>
-<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; </span></span>
-<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt; `levels(actual)`:   &quot;a&quot; &quot;b&quot; &quot;c&quot;    </span></span>
-<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt; `levels(expected)`: &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;d&quot;</span></span></code></pre></div>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; Error: Expected `f1` to equal `f2`.</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; Differences:</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; Attributes: &lt; Component &quot;class&quot;: Lengths (1, 2) differ (string compare on first 1) &gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; Attributes: &lt; Component &quot;class&quot;: 1 string mismatch &gt;</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; Attributes: &lt; Component &quot;levels&quot;: Lengths (3, 4) differ (string compare on first 3) &gt;</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="fu">local_edition</span>(<span class="dv">3</span>)</span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="fu">expect_equal</span>(f1, f2)</span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; Error: Expected `f1` to equal `f2`.</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt; Differences:</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; `levels(actual)`:   &quot;a&quot; &quot;b&quot; &quot;c&quot;    </span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; `levels(expected)`: &quot;a&quot; &quot;b&quot; &quot;c&quot; &quot;d&quot;</span></span></code></pre></div>
 <p>waldo looks even better in your console because it carefully uses
 colours to help highlight the differences.</p>
 <p>The use of waldo also makes precise the difference between
@@ -549,7 +546,7 @@ if that is to annoying you can opt out of the comparison with
 <code>testthat::compare()</code> which unfortunately used a slightly
 different definition of tolerance. Now <code>expect_equal()</code>
 always uses the same definition of tolerance everywhere, which may
-require tweaks to your exising tolerance values.</p></li>
+require tweaks to your existing tolerance values.</p></li>
 <li><p><code>expect_equal()</code> previously ignored timezone
 differences when one object had the current timezone set implicitly
 (with <code>&quot;&quot;</code>) and the other had it set explicitly:</p>
@@ -562,8 +559,8 @@ differences when one object had the current timezone set implicitly
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a></span>
 <span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="fu">local_edition</span>(<span class="dv">3</span>)</span>
 <span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="fu">expect_equal</span>(dt1, dt2)</span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; Error: `dt1` (`actual`) not equal to `dt2` (`expected`).</span></span>
-<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; Error: Expected `dt1` to equal `dt2`.</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; Differences:</span></span>
 <span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; `attr(actual, &#39;tzone&#39;)`:   &quot;&quot;               </span></span>
 <span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; `attr(expected, &#39;tzone&#39;)`: &quot;America/Chicago&quot;</span></span></code></pre></div></li>
 </ul>

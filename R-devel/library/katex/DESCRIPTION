@@ -28,4 +28,9 @@ Author: Jeroen Ooms [aut, cre] (<https://orcid.org/0000-0002-4035-0289>),
 Maintainer: Jeroen Ooms <jeroenooms@gmail.com>
 Repository: CRAN
 Date/Publication: 2024-09-29 09:20:02 UTC
-Built: R 4.4.1; ; 2024-10-17 01:42:20 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 11:49:54 UTC; windows
+RemoteType: standard
+RemotePkgRef: katex
+RemoteRef: katex
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.5.0

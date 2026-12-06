@@ -1,9 +1,9 @@
 <!DOCTYPE html><html><head><title>R: R News</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
-<script type="text/javascript">
-const macros = { "\\R": "\\textsf{R}", "\\code": "\\texttt"};
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
 function processMathHTML() {
     var l = document.getElementsByClassName('reqn');
     for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
@@ -11,18 +11,2812 @@ function processMathHTML() {
 }</script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
     onload="processMathHTML();"></script>
-<link rel="stylesheet" type="text/css" href="R.css" />
+<link rel="stylesheet" type="text/css" href="R.css">
 </head><body><div class="container"><main>
 
 <table style="width: 100%;"><tr><td>NEWS</td><td style="text-align: right;">R Documentation</td></tr></table>
 
 <h2>R News</h2>
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.4.1</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.6.2</h3>
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li><p> In plain-text help (<code>Rd2txt</code>), paragraphs are again
+recognized even when started with a non-indented Rd comment,
+fixing a regression in <span class="rlang"><b>R</b></span> 4.4.0.
+</p>
+</li>
+<li> <p><code>rhyper(N, m, n, k)</code> now switches to the &ldquo;large&rdquo;
+scenario when <code>m + n</code> is larger than
+<code>.Machine$integer.max</code>, preventing integer overflow, thanks to
+Jonathan Blood's report on R-devel.
+</p>
+</li>
+<li><p> Fix long standing (Fortran compiler optimization related) bug
+in <code>nlminb</code> with constraints, thanks to Kasper Kristensen's
+<a href="https://bugs.R-project.org/show_bug.cgi?id=19086">PR#19086</a> report and patch.
+</p>
+</li>
+<li><p> Fix for <a href="https://bugs.R-project.org/show_bug.cgi?id=19100">PR#19100</a>: <code>seq.int</code> was not handling
+non-vector <code>along.width</code> arguments properly. Thanks to
+Mitchell O'Hara-Wild.
+</p>
+</li>
+<li><p> Wrappers now duplicate even a wrapped object that might be
+shared before returning a read-only pointer. This prevents cached
+read-only pointers from becoming invalid. Reported by Ivan Krylov.
+</p>
+</li>
+<li> <p><code>dummy.coef()</code> becomes more robust to non-syntactic
+variable names, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18468">PR#18468</a>.  Thanks to Bill Dunlap and
+&lsquo;R Dev Day&rsquo; participants Vincent Arel-Bundock,
+Cynthia Huang, Tina Rozsos and Marina Marinelli.
+</p>
+</li>
+<li><p> Now <code>PROTECT()</code> in <code>SubassignTypeFix</code>, fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=19110">PR#19110</a> thanks to Kevin Ushey.
+</p>
+</li>
+<li> <p><code>writeChar()</code> in a multibyte locale counts characters and
+bytes consistently and no longer overflows, thanks to Kevin
+	Ushey's report and patch in <a href="https://bugs.R-project.org/show_bug.cgi?id=19112">PR#19112</a>.
+</p>
+</li>
+<li> <p><code>dim(a) &lt;- vec</code> now checks for too large <code>prod(vec)</code>,
+thanks to Kevin Ushey's report and patch in <a href="https://bugs.R-project.org/show_bug.cgi?id=19109">PR#19109</a>.
+</p>
+</li>
+<li><p> Tweaks (including to the parsers) for the C23 behaviour
+(preserving <code>const</code>) of <code>strchr</code>, <code>strrchr</code> and
+<code>strstr</code>.  (By Brian Ripley and Duncan Murdoch.)
+</p>
+</li>
+<li> <p><code>make check-devel</code> now works without recommended
+packages.
+</p>
+</li>
+<li> <p><code>&lt;matrix&gt;[[i, j]]</code> with negative <code>i</code> occasionally
+gives no error but accesses <code>previous content</code>; thanks to
+Kevin Ushey's report and very simple fix in <a href="https://bugs.R-project.org/show_bug.cgi?id=19116">PR#19116</a>.
+</p>
+</li>
+<li><p> Quartz device now correctly draws long paths (work-around
+for Quartz built-in stroker breaking long paths). Thanks to
+R Dev Day @ useR! 2026 contributors, notably
+Tomek Gieorgijewski, report in <a href="https://bugs.R-project.org/show_bug.cgi?id=18680">PR#18680</a>.
+</p>
+</li>
+<li> <p><code>strptime(ch, "...%OS&lt;n&gt;...")</code> now disregards contiguous
+digits in &quot;&lt;n&gt;&quot;, for symmetry with <code>strftime()</code>, fulfilling
+Frederick Eaton's wish in <a href="https://bugs.R-project.org/show_bug.cgi?id=17209">PR#17209</a>, thanks to a patch by
+Suharto Anggono.
+</p>
+</li>
+<li> <p><code>strptime()</code> now also returns <code>NA</code> for out of range
+<code>"%OS"</code> and a correct error message in some wrong multibyte
+cases, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19117">PR#19117</a> comment #1 and <a href="https://bugs.R-project.org/show_bug.cgi?id=19122">PR#19122</a> by Michael
+	Chirico; additionally, some overflow to <code>Inf</code> times no longer
+result in <code>NA</code>.
+</p>
+</li>
+<li> <p><code>strptime("0", "%w")</code> in a <code>"C"</code> locale now works in
+valid cases, returning <code>NA</code> for invalid week numbers
+(<code>"%U"</code> or <code>"%W"</code>), fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19124">PR#19124</a> thanks to
+Michael Chirico's report and notably Suharto Anggono's
+analysis, also correctly fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=15195">PR#15195</a>.
+</p>
+</li>
+<li> <p><code>ksmooth(x,y, x.points=NULL)</code> now returns an empty (x,y)
+pair instead of crashing <span class="rlang"><b>R</b></span>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19153">PR#19153</a>.
+</p>
+<p>Additionally, also by Adam Berkeš, <code>x &lt;- rep(999,0);
+	ksmooth(x, x, x.points = 1)</code> no longer writes out of bounds, fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=19171">PR#19171</a>.  Ditto for <code>ksmooth(x, x, n.points = 0)</code>, <a href="https://bugs.R-project.org/show_bug.cgi?id=19219">PR#19219</a>.
+</p>
+</li>
+<li> <p><code>besselI(1, 1e11)</code> and <code>besselK(..)</code> now signal a
+warning and return <code>NaN</code> instead of typically segfaulting,
+fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19175">PR#19175</a> thanks to Ben Bolker.
+</p>
+<p>Further, <code>besselK(1, -1e11)</code> and similar warn about too large
+<code>|nu|</code>, returning <code>NaN</code> rather than segfaulting, fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=19196">PR#19196</a> thanks to Adam Berkeš.
+</p>
+</li>
+<li> <p><code>text.default(.., col = numeric(0))</code> and similar no longer
+segfault in &quot;instrumented&quot; versions of R, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19178">PR#19178</a> thanks to
+Jiang Yuancheng's <code>fusion-fuzz</code> and Ivan Krylov.
+</p>
+</li>
+<li> <p><code>R CMD rtags</code> (on Unix-alikes) no longer fails from
+a bad escape if <code>sh</code> is <code>bash</code> or <code>busybox</code>.
+</p>
+</li>
+<li> <p><code>capabilities("X11")</code> no longer incorrectly returns
+<code>TRUE</code> on a Unix-alike where X11 is not actually available when
+built by a C compiler without C23 <code>enum</code> base types, thanks to
+Trevor Davis' report and patch in <a href="https://bugs.R-project.org/show_bug.cgi?id=19180">PR#19180</a>.
+</p>
+</li>
+<li> <p><code>predict(smooth.spline(..), deriv = -99)</code> and similar
+invalid <code>deriv</code> values now signal errors instead of segfaulting,
+thanks to Adam Berkeš' report and proposal in <a href="https://bugs.R-project.org/show_bug.cgi?id=19190">PR#19190</a>.
+</p>
+</li>
+<li> <p><code>format(x, width = 2^31 -1)</code> for an non-ascii
+character <code>x</code> such as <code>x = "\u00e9"</code> now signals an error
+as the required width is too large, rather than segfaulting,
+thanks to Adam Berkeš' report in <a href="https://bugs.R-project.org/show_bug.cgi?id=19188">PR#19188</a>.
+</p>
+</li>
+<li> <p><code>influence.measures()</code> inadvertently wasn't updated along
+with <code>dffits()</code>, <code>dfbetas()</code>, <code>covratio()</code>. <a href="https://bugs.R-project.org/show_bug.cgi?id=19167">PR#19167</a> by
+Amal Tawfik.
+</p>
+</li>
+<li><p> If <code>wilcox.test(..., exact=TRUE)</code>'s p-value is close to
+the 0 or 1 boundaries, the calculation no longer suffers severely
+from cancellation, thanks to Tasuku Kobayashi's reports and
+Ahmed Sattar Jabbar's suggestion in <a href="https://bugs.R-project.org/show_bug.cgi?id=19144">PR#19144</a>.
+</p>
+</li>
+<li><p> Long stringed error messages are now protected from premature
+garbage collection, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19210">PR#19210</a>, reported and analyzed by
+Yuancheng Jiang.
+</p>
+</li>
+<li> <p><code>strsplit(str, perl=TRUE, bytes=TRUE)</code> no longer accesses
+invalid memory in case <code>str</code> is an invalid UTF-8 string, fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=19212">PR#19212</a>, thanks to Kevin Ushey.
+</p>
+</li>
+<li> <p><code>isoreg(numeric(0))</code> no longer returns unallocated component
+<code>yc</code>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19224">PR#19224</a> thanks to Kevin Ushey.
+</p>
+</li>
+<li> <p><code>KalmanLike(1:5, list(1,2))</code> and similar no longer
+segfault, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19217">PR#19217</a> thanks to Kevin Ushey and Adam Berkeš.
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes (Windows)</h4>
+
+
+<ul>
+<li> <p><code>path.expand("~")</code> and similar now should work correctly
+on Windows when the user name is not in ASCII and neither
+<span class="env">%HOME%</span> nor <span class="env">%USER%</span> environment variables are set,
+fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18949">PR#18949</a> thanks to the report and patch from Ivan Krylov
+and Mauricio Vargas's R Dev Day work.
+</p>
+</li>
+<li> <p><code>file.copy(*, date=TRUE)</code> no longer opens files for
+exclusive access when copying the file time.  Consequently, the time
+<em>is</em> copied now and concurrent attempts to open the source file should
+work reliably, thanks to Kevin Ushey's report and patch in <a href="https://bugs.R-project.org/show_bug.cgi?id=19187">PR#19187</a>.
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.6.1</h3>
+
+
+
+<h4>New Features</h4>
+
+
+<ul>
+<li><p> The LaTeX class &lsquo;<span class="samp">&#8288;jss&#8288;</span>&rsquo; bundled in
+&lsquo;<span class="file">share/texmf/tex/latex/jss.cls</span>&rsquo; has been updated
+to work with &lsquo;<span class="samp">&#8288;hyperref&#8288;</span>&rsquo; version 7.01q (2026/04/24).
+</p>
+</li>
+<li><p> Plain-text (and legacy HTML) conversion for a simple Rd
+<code style="white-space: pre;">&#8288;\eqn{}&#8288;</code> now handles <code style="white-space: pre;">&#8288;\geq&#8288;</code>, <code style="white-space: pre;">&#8288;\leq&#8288;</code>, <code style="white-space: pre;">&#8288;\neq&#8288;</code>
+and <code style="white-space: pre;">&#8288;\ne&#8288;</code> in addition to <code style="white-space: pre;">&#8288;\ge&#8288;</code> and <code style="white-space: pre;">&#8288;\le&#8288;</code> (<a href="https://bugs.R-project.org/show_bug.cgi?id=19070">PR#19070</a>).
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li> <p><code>abbreviate(&lt;non-ASCII&gt;)</code> now works better, using
+<code>iswlower()</code> and <code>*upper()</code> to treat &ldquo;wide&rdquo;
+characters, thanks to Kevin's <a href="https://bugs.R-project.org/show_bug.cgi?id=19058">PR#19058</a>.
+</p>
+</li>
+<li> <p><code>cut(1:11, {})</code> now signals an error for the invalid
+<code>breaks</code>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19057">PR#19057</a>, thanks to Kevin Ushey.
+</p>
+</li>
+<li> <p><code>all(&lt;symbol&gt;)</code> signals an error now, as some similar
+coercions; previously, the coercion of the symbol resulted
+in <code>NULL</code> internally, raised a warning, and could access illegal
+memory; thanks to Kevin Ushey's <a href="https://bugs.R-project.org/show_bug.cgi?id=19054">PR#19054</a>.
+</p>
+</li>
+<li> <p><code>stl()</code> now checks its 3 x 3 tuning parameters on the R level;
+<code>stl(*, s.window = 0)</code> now &ldquo;works&rdquo; instead dumping core,
+<code>stl(*, s.window = 1)</code> &ldquo;works&rdquo; correctly, too.  Also, the
+<code>summary()</code> method mentions the robustness <code>weights</code> only
+if any robustness iterations happened.
+</p>
+<p>Further, <code>stl()</code> is now based on C code, translated from previous
+Fortran, triggered by a flang 22 compiler optimization bug
+(<code>-O2</code>).
+</p>
+</li>
+<li><p> The border case <code>zapsmall(x, digits=Inf)</code> where <code>x</code>
+contains an <code>Inf</code> entry no longer returns all <code>NaN</code> but
+rather <code>x</code>.
+The improved help page now has more non-default examples.
+</p>
+</li>
+<li> <p><code>wilcox.test(x, exact=FALSE, correct = k)</code>'s p-value
+computation got a missing <code>dnorm(z)</code> factor, and so did the
+2-sample case, in addition to more fixes.
+</p>
+</li>
+<li><p> The data part of <code>getGenerics()</code> listed package names for
+generic functions defined in more than one package.  Now it
+lists generic function names, as intended.  Thanks to Michael
+	Chirico for report and patch proposal (<a href="https://bugs.R-project.org/show_bug.cgi?id=19080">PR#19080</a>).
+</p>
+</li>
+<li><p> Overly long <code>dyn.load()</code> error messages (C level
+<code>dlerror()</code>), should no longer corrupt its state, thanks to
+Ivan Krylov's <a href="https://bugs.R-project.org/show_bug.cgi?id=19029">PR#19029</a> report and patch.
+</p>
+</li>
+<li> <p><code>as.matrix(&lt;POSIXlt&gt;)</code> again produces a <em>numeric</em>
+matrix, and the <code>c()</code> and subassignment methods for
+<code>POSIXlt</code> objects work correctly more often, e.g., without a
+<code>"tzone"</code> attribute, back porting a few of the <a href="https://bugs.R-project.org/show_bug.cgi?id=18989">PR#18989</a> fixes
+from R-devel, both thanks to Suharto Anggono.
+</p>
+</li>
+<li><p> In <span class="pkg">methods</span>, <code>as()</code> now correctly coerces S4
+objects to S4 superclasses extending old-style classes, instead
+of returning only the S3 part.
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.6.0</h3>
+
+
+
+<h4>Significant User-Visible Changes</h4>
+
+
+<ul>
+<li><p> The R citation now provides a <abbr>DOI</abbr>
+(10.32614/R.manuals): please update your
+bibliographies accordingly.
+</p>
+
+</li>
+<li><p> The default C++ standard has been changed to C++20 where
+available (which it is on all known platforms from 2021 on): if
+not C++17 is used if available otherwise C++ is not supported (as
+before).
+</p>
+<p>(GCC 16 has also switched to C++20 as its default.)
+</p>
+<p>Packages can request C++17 if essential.
+</p>
+</li>
+<li><p> The Sweave driver <code>Rtangle</code> no longer puts empty lines
+at the end of tangled scripts.
+</p>
+</li></ul>
+
+
+
+
+<h4>New Features</h4>
+
+
+<ul>
+<li><p> The default <code>AIC</code> and <code>BIC</code> methods now check whether
+the <span class="pkg">methods</span> namespace is loaded rather than <span class="pkg">stats4</span>. They
+still use <code>stats4::logLik</code> (and <code>stats4::nobs</code>), but packages
+no longer need to load <span class="pkg">stats4</span> explicitly.
+</p>
+</li>
+<li> <p><code>confint.default()</code> now also works on S4 objects, as long as
+suitable <code>coef()</code> and <code>vcov()</code> methods exist.
+</p>
+</li>
+<li> <p><code>binomial(identity)</code> and <code>quasibinomial(identity)</code> now work
+without having to quote the argument.
+</p>
+</li>
+<li> <p><code>str()</code> now shows more via <code>format()</code> for external
+pointers.
+</p>
+</li>
+<li> <p><code>terms(&lt;formula&gt;, specials = *)</code> now treats non-syntactic
+specials more gracefully, thanks to Mikael Jagan's <a href="https://bugs.R-project.org/show_bug.cgi?id=18568">PR#18568</a>.
+</p>
+</li>
+<li> <p><code>help.start()</code> gets a <code>lib.loc</code> option and its
+default for <code>make.packages.html()</code> is enhanced to allow, e.g.,
+fast access to <code>.Library</code> when that contains only base and
+recommended packages.
+</p>
+</li>
+<li><p> In &lsquo;<span class="file">*.Rd</span>&rsquo; help files, the <code style="white-space: pre;">&#8288;\linkS4class&#8288;</code> macro now
+also works for links to other packages via
+<code style="white-space: pre;">&#8288;\linkS4class[&lt;pkg&gt;]{&lt;myClass&gt;}&#8288;</code>, much nicer than the &ldquo;workaround&rdquo;
+<code style="white-space: pre;">&#8288;\link[&lt;pkg&gt;:&lt;myClass&gt;-class]{&lt;myClass&gt;}&#8288;</code> necessary in earlier
+versions of <span class="rlang"><b>R</b></span>.
+</p>
+<p>Packages with the new syntax need to formally depend on
+&lsquo;<span class="samp">&#8288;R &gt;= 4.6.0&#8288;</span>&rsquo;.
+</p>
+</li>
+<li> <p><code>tools::analyze_license()</code> now also computes
+<a href="https://spdx.dev/learn/handling-license-info/"><abbr>SPDX</abbr>
+license identifiers</a>,
+thanks to Thierry Onkelinx and LLuís Revilla.
+</p>
+</li>
+<li> <p><code>read.dcf()</code> now recognizes lines starting with
+&lsquo;<span class="samp">&#8288;#&#8288;</span>&rsquo; as comment lines.  By Dirk Eddelbuettel, Laurent
+      Gatto and Hugo Gruson.
+</p>
+</li>
+<li> <p><code>tcltk::tclVersion()</code> now only optionally includes the
+&lsquo;patch level&rsquo;, as Tcl full versions can be of the form
+<code>8.7a5</code> or <code>9.0b1</code> without three clear components.
+</p>
+</li>
+<li> <p><code>untar(tar = "internal")</code> supports <code>extras =
+	"-P"</code> to use unchanged the recorded file paths (as many external
+<code>tar</code> programs do).
+</p>
+</li>
+<li> <p><code>extSoftVersion()[["zstd"]]</code> now reports the version of
+the <code>zstd</code> compression library if available, thanks to
+Trevor Davis' patch proposal in <a href="https://bugs.R-project.org/show_bug.cgi?id=18914">PR#18914</a>.
+</p>
+</li>
+<li><p> New logical <code>option()</code> <code>quiet</code>, defaulting to
+false, set to <code>TRUE</code> by <span class="rlang"><b>R</b></span>'s command-line option
+<span class="option">--quiet</span> (and similar), now can be switched during an <span class="rlang"><b>R</b></span>
+session.  Prompted by Dirk Eddelbuettel's proposal in <a href="https://bugs.R-project.org/show_bug.cgi?id=18913">PR#18913</a>.
+</p>
+</li>
+<li><p> Credentials for basic HTTP authentication with download method
+<code>"libcurl"</code> can now be provided in a &lsquo;<span class="file">netrc</span>&rsquo; file.  The
+path to the file can be specified in <code>options("netrc")</code>.
+</p>
+</li>
+<li> <p><code>tools::deparseLatex()</code> gains a <code>math</code> argument,
+now used by the default <code>bibstyle</code> to format <code>bibentry()</code>
+fields with &lsquo;<span class="samp">&#8288;$...$&#8288;</span>&rsquo; syntax via Rd <code style="white-space: pre;">&#8288;\eqn&#8288;</code> markup.
+</p>
+</li>
+<li> <p><code>gzcon()</code> can now decompress a concatenation of compressed
+streams <a href="https://bugs.R-project.org/show_bug.cgi?id=18887">PR#18887</a>.
+</p>
+</li>
+<li><p> Bibliographic citations and references in Rd files can now
+be auto-generated from bibentries in bibliographic databases
+in R or BibTeX formats.
+See
+<code>RShowDoc("R-exts#Bibliographic-citations-and-references")</code>
+for more information.
+</p>
+</li>
+<li><p> Arguments to <code>loadNamespace()</code> which will be ignored
+because the namespace is already loaded are now noted.
+</p>
+</li>
+<li> <p><code>chkDots()</code>' optional argument <code>allowed</code> has been
+implemented thanks to Trevor Davis' proposal in <a href="https://bugs.R-project.org/show_bug.cgi?id=18936">PR#18936</a>.
+</p>
+</li>
+<li><p> New function <code>messageCondition()</code> to create structured
+<code>"message"</code> objects analogous to <code>warningCondition()</code>
+and <code>errorCondition()</code> (<a href="https://bugs.R-project.org/show_bug.cgi?id=18940">PR#18940</a>, by Trevor Davis).
+</p>
+</li>
+<li> <p><code>wilcox.test()</code> can now perform exact (conditional)
+inference in case of ties.  Based on contributions by
+Torsten Hothorn.
+</p>
+</li>
+<li> <p><code>wilcox.test()</code> can now optionally compute improved
+asymptotic p-values by including up to 3 correction terms of the
+Edgeworth series for the normal approximation.
+</p>
+</li>
+<li> <p><code>barplot(.., orderH = *)</code> for stacked bar plots allows to
+sort the stacks each according to size.
+</p>
+</li>
+<li><p> New argument <code>panel.first</code> for <code>hist()</code>
+(via <code>plot.histogram()</code>), <code>barplot()</code>, <code>bxp()</code>,
+and hence implicitly <code>boxplot()</code>.
+All except the former also gain a new <code>panel.last</code>.
+Suggested by Marieke Stolte and Julian Welz.
+</p>
+</li>
+<li> <p><code>plot.default()</code> gets a new switch <code>lim2</code> to indicate
+that the default <code>xlim</code> and <code>ylim</code> range computations only
+use <em>jointly</em> finite x- and y-values; indirectly suggested in
+<a href="https://bugs.R-project.org/show_bug.cgi?id=7986">PR#7986</a> by Jincai Jiang.
+</p>
+</li>
+<li> <p>&lsquo;<span class="file">Rman.css</span>&rsquo;, the stylesheet for the
+<code>texi2any</code>-generated HTML versions of the <span class="rlang"><b>R</b></span> manuals, was
+improved following joint efforts at the &lsquo;R Dev Days&rsquo;
+of useR! 2024 and RSECon25.
+</p>
+</li>
+<li><p> New system Rd macro <code>\manual{<var>name</var>}{<var>node</var>}</code>
+to refer to a specific section <em>etc</em> (possibly empty, for
+&lsquo;<span class="samp">&#8288;Top&#8288;</span>&rsquo;) of one of the <span class="rlang"><b>R</b></span> manuals (e.g., &lsquo;<span class="samp">&#8288;R-exts&#8288;</span>&rsquo;).
+</p>
+</li>
+<li> <p><code>list.files()</code> now has optional argument <code>fixed</code>
+to allow literal pattern matching.  Suggested and implemented
+by Duncan Murdoch in <a href="https://bugs.R-project.org/show_bug.cgi?id=18925">PR#18925</a>.
+</p>
+</li>
+<li> <p><code>substring(txt, i1, i2)</code>, <code>substr(..)</code> and their
+replacement versions now accept <code>i2 = NULL</code> to mean &ldquo;to
+the end_of_string&rdquo;, thus fulfilling Kevin Ushey (and others')
+suggestions in <a href="https://bugs.R-project.org/show_bug.cgi?id=18851">PR#18851</a>.
+</p>
+</li>
+<li><p> The default method for <code>pretty()</code> gets a new switch <code>bounds</code> for
+completeness, corresponding to <code>.pretty()</code>.  Also, it now
+catches typos such as <code>eps.corrected = 2</code>, noted in <a href="https://bugs.R-project.org/show_bug.cgi?id=18521">PR#18521</a>
+by Mikko Korpela.
+</p>
+</li>
+<li><p> Plain-text help now renders Rd <code style="white-space: pre;">&#8288;\describe&#8288;</code> lists using
+line breaks after item labels.  Set
+<code>tools::Rd2txt_options(descStyle=NULL)</code> to get the old
+behaviour with a simple space; a <code>"colon"</code> variant is also
+available.
+</p>
+</li>
+<li> <p><code>x %notin% table</code> newly in <span class="pkg">base</span> is an idiom
+for <code>!(x %in% table)</code> and provided almost entirely for
+convenience and code readability, from an R-devel suggestion, after
+many years of private definitions mostly hidden in packages,
+including in <span class="rlang"><b>R</b></span>'s <span class="pkg">tools</span> package.
+</p>
+</li>
+<li><p> The default method of <code>sequence()</code> gets a new option
+<code>recycle</code> to swap between current (not fully recycling) and
+future behaviour where all three of <code>(nvec, from, by)</code> are
+jointly recycled.
+</p>
+</li>
+<li> <p><code>ftable()</code>s default method and the <code>as.table()</code>
+method for <code>"ftable"</code>s get a <code>perm</code> argument with back
+compatible default.  The <code>as.table()</code> method also gets a
+<code>named.dim = FALSE</code> switch, no longer creating a named
+<code>dim(&lt;result&gt;)</code> by default.
+</p>
+</li>
+<li> <p><code>match.arg()</code> gets a new option <code>several.ok = "all"</code>,
+fulfilling the wish of Jim Hester in <a href="https://bugs.R-project.org/show_bug.cgi?id=16659">PR#16659</a>.
+</p>
+</li>
+<li> <p><code>provideDimnames()</code> gets new switch <code>use.names</code>, as
+proposed including patch by Mikael Jagan, in <a href="https://bugs.R-project.org/show_bug.cgi?id=18975">PR#18975</a>.
+</p>
+</li>
+<li><p> The default <code>summary()</code> is more informative for
+character vectors, optionally resorting to the factor method
+via the new argument <code>character.method = "factor"</code>, e.g.,
+when summarizing a data frame (<a href="https://bugs.R-project.org/show_bug.cgi?id=16750">PR#16750</a>).
+</p>
+<p>It also provides more useful summaries for complex vectors, with
+<code>polar</code> determining if polar or cartesian coordinates are more
+relevant; mostly based on a proposal by Mikael Jagan.
+</p>
+</li>
+<li><p> Error messages from failed Rd <code style="white-space: pre;">&#8288;\Sexpr&#8288;</code> code now include
+the call from the original condition (if available).
+Warning messages now include Rd source locations.
+</p>
+</li>
+<li><p> When the environment variable <span class="env">R_WARN_BOUNDS_OPT</span> is set to
+<code>"yes"</code>, <code>options(warn = val)</code> will check if <code>val</code> is
+inside <code>-1:2</code>; this may happen unconditionally in the future.
+</p>
+</li>
+<li> <p><code>weighted.residuals()</code> now returns weighted working
+residuals for <code>"glm"</code> objects. It used to return deviance
+residuals, but these do not give the one-step approximated
+<code>dfbeta</code> values, as pointed out by Ravi
+      Varadhan. <code>influence.glm()</code> has been amended so that it now
+returns an object with both a <code>"wt.res"</code> and a
+<code>"dev.res"</code> element.
+</p>
+</li>
+<li><p> Several influence measures for <code>"glm"</code> objects have
+been updated to use Pearson residuals rather than deviance
+residuals (the latter are not unbiased) and to not use
+leave-one-out estimates of dispersion in models with fixed
+dispersion. Thanks to Ravi Varadhan for discussions and
+testing of these updates.
+</p>
+</li>
+<li> <p><span class="rlang"><b>R</b></span> now supports custom binary types which are of the form
+<code>"&lt;system&gt;.binary.&lt;build&gt;"</code> where <code>&lt;system&gt;</code> is
+lower-case name (letters only) of the system and <code>&lt;build&gt;</code> is
+the name of the build (alphanumeric and dashes). The corresponding
+paths returned by <code>contrib.url</code> (which govern the repository
+layout) with the above <code>type=</code> have the form
+<code>bin/&lt;system&gt;/&lt;build&gt;/contrib/&lt;x.y&gt;</code> where <code>&lt;x.y&gt;</code>
+is the <span class="rlang"><b>R</b></span> version without patch level. This is a generalisation of
+the binary types previously supported on macOS. In addition, binary
+packages can have the extensions <code>.tar.bz2</code>, <code>.tar.xz</code>,
+<code>.tar.zst</code> and <code>.tar.zstd</code> with the corresponding
+compression support.
+</p>
+</li>
+<li><p> The value of <code>.Platform$pkgType</code> which defines the
+native binary type for the current build of <span class="rlang"><b>R</b></span> can be overridden
+with <span class="env">R_PLATFORM_PKGTYPE</span> environment variable (previously
+this was only set by the macOS builds of <span class="rlang"><b>R</b></span>). This should be
+typically only done by the author of a binary <span class="rlang"><b>R</b></span> distribution to
+define the type of binaries supported by that build of <span class="rlang"><b>R</b></span>.
+</p>
+</li>
+<li><p> If <span class="rlang"><b>R</b></span> uses custom binary type in its
+<code>.Platform$pkgType</code> then <code>R CMD INSTALL --build</code> will
+produce <code>&lt;package&gt;_&lt;ver&gt;_R_&lt;system&gt;-&lt;build&gt;.tar.xz</code> binary
+files. Please note that future versions may use <code>.zstd</code>
+compression by default so package tooling should support any of
+the above mentioned extensions.
+</p>
+</li>
+<li><p> New facilities have been introduced for package integrity
+verification and package signing. The optional file &lsquo;<span class="file">SHA256</span>&rsquo;
+in a package contains <abbr>SHA</abbr>-256 hashes, lengths and paths
+of files provided in the package allowing for more reliable integrity
+verification (relative to &lsquo;<span class="file">MD5</span>&rsquo;). This file is now generated
+by default in <code>R CMD INSTALL --build</code> and optionally via
+<code>R CMD build --sha256</code>. A package can be signed by creating a
+detached GnuPG signature file &lsquo;<span class="file">SHA256.sig</span>&rsquo; signing the
+entirety of the &lsquo;<span class="file">SHA256</span>&rsquo; file. Upon installation, the
+signature is verified using GnuPG, thus ensuring the integrity of
+the &lsquo;<span class="file">SHA256</span>&rsquo; file and by induction all files in the package.
+Both source and binary packages can be signed. Currently, this only
+applies to tar-based packages, and the command-line GnuPG
+<code>gpg</code> tool (or equivalent tool named in the <code>GPG</code>
+environment variable) has to be available for signing and
+verification to work. <code>R CMD INSTALL --sign</code> can be used to
+sign binary packages, including its use with <span class="option">--build</span>.
+System-wide GnuPG keyrings for the <span class="rlang"><b>R</b></span> installation
+can be placed in <code><var>R_HOME</var>/etc/keyrings</code> as files with
+&lsquo;<span class="file">.gpg</span>&rsquo; extensions and will be checked first before consulting
+user's GnuPG keyring (if present).
+</p>
+</li>
+<li><p> Experimentally, several math library (&lsquo;<span class="file">math.h</span>&rsquo;) functions,
+such as <code>exp(.)</code>, <code>log1p()</code>, <code>sin()</code>, <code>atanh()</code>,
+when called from <span class="rlang"><b>R</b></span>, are now ensured to give fully accurate results
+in a small neighbourhood of special values, such as <code>exp(0) == 1</code>,
+<code>log1p(0) == 0</code>, etc.
+This makes <span class="rlang"><b>R</b></span> slightly less platform dependent for these functions,
+notably on platforms with less accurate system math libraries, see also
+<a href="https://blog.r-project.org/2026/01/30/debugging-sensitivity-to-c-math-library-on-linux/">https://blog.r-project.org/2026/01/30/debugging-sensitivity-to-c-math-library-on-linux/</a>.
+</p>
+</li>
+<li><p> Function <code>free1way()</code> implementing semiparametrically
+efficient inference procedures (likelihood- and permutation-based)
+in distribution-free stratified K-sample one-way layouts was added
+to the <span class="pkg">stats</span> package.  Approximate (via
+<code>power.free1way.test()</code>) and simulation-based (utilising
+<code>rfree1way()</code> for random number generation) power-assessment
+and sample-size planning as well as model diagnostics (available
+from a <code>plot</code> method and probability-probability plots in
+<code>ppplot()</code>) complement the functionality.
+Provided by Torsten Hothorn.
+</p>
+</li>
+<li> <p><code>plot.data.frame()</code> now supports a <code>formula</code> argument.
+</p>
+</li>
+<li><p> New Rd macro <code style="white-space: pre;">&#8288;\linkS4methods{}&#8288;</code>, e.g., for easier linking to
+method docs in other packages, proposed and coded by Mikael Jagan
+in <a href="https://bugs.R-project.org/show_bug.cgi?id=18998">PR#18998</a>.
+</p>
+</li>
+<li><p> Class <code>"difftime"</code> is now also among the S4
+<code>"OldClasses"</code>.
+</p>
+</li>
+<li><p> New function <code>bitstring()</code> as a user-friendly wrapper
+around <code>intToBits()</code>, etc.
+</p>
+</li>
+<li> <p><code>plot.lm()</code> now omits the smoother in the residuals vs
+leverage plot. This never made much sense, but if you really want it,
+you can force the old behaviour by setting <code>panel.raw=panel.smooth</code>.
+</p>
+</li>
+<li> <p><code>hatvalues()</code> now has a method for <code>nls</code> (nonlinear
+model) results, prompted by the proposal of Patrice Kiener and
+Heather Turner in <a href="https://bugs.R-project.org/show_bug.cgi?id=18897">PR#18897</a>.
+</p>
+</li>
+<li><p> The Sweave driver <code>RweaveLatex</code> now allows the value of
+logical and numerical chunk options (only) to be the name of an
+object defined in earlier, evaluated code chunks. This is useful
+to pass computed values to options. For options set this way for
+weaving purposes, the <code>Rtangle</code> driver rather uses their
+default values, with a warning.
+By Vincent Goulet.
+</p>
+</li>
+<li><p> The Sweave driver <code>RweaveLatex</code> gains an option to
+include unparsable R code or arbitrary text in code chunks. Chunks
+marked as <code>ignore.on.weave = TRUE</code> are completely ignored on
+weaving, i.e., not even parsed. The chunks however remain written
+out verbatim on tangling.
+</p>
+<p>Similarly, the driver <code>Rtangle</code> gains an option to control
+the extraction of code chunks. Chunks marked as
+<code>ignore.on.tangle=TRUE</code> are processed as usual on weaving,
+but left out of the tangled scripts (or thrown away when
+<code>split=TRUE</code>).
+</p>
+<p>The drivers also support the shorter aliases <code>weave</code> for
+<code>!ignore.on.weave</code>, and <code>tangle</code> for
+<code>!ignore.on.tangle</code>. A further option <code>ignore</code>,
+available for both drivers, sets <code>ignore.on.weave</code> and
+<code>ignore.on.tangle</code> at once.
+</p>
+<p>By Vincent Goulet.
+</p>
+</li>
+<li><p> The Sweave driver <code>Rtangle</code> now provides an option
+<code>chunk.sep</code> to control the separator between code chunks in
+tangled scripts (with an unchanged default of <code>\n\n</code>).
+Using <code>check.sep=FALSE</code> omits the separator (between two
+chunks when used as a chunk option).
+By Vincent Goulet.
+</p>
+</li>
+<li><p> The Sweave driver <code>Rtangle</code> now provides an option
+<code>extension</code> to specify the extension, without the leading
+dot, for the file name of a tangled code chunk when splitting is
+selected (the option has no effect with <code>split=FALSE</code>). If
+<code>TRUE</code>, the default extension of <code>Rtangle</code> (usually
+&lsquo;<span class="file">.R</span>&rsquo;) is used; if <code>FALSE</code>, no extension is added to the
+file name.
+By Vincent Goulet.
+</p>
+</li>
+<li><p> New function <code>SweaveGetSourceName</code> in package
+<span class="pkg">utils</span> to obtain the name of the file being woven by an
+<code>Sweave</code> process launched from the command line.
+By Vincent Goulet.
+</p>
+</li></ul>
+
+
+
+
+<h4>Graphics</h4>
+
+
+<ul>
+<li><p> The graphics engine version, <code>R_GE_version</code>, has been
+bumped to <code>17</code> and so packages that provide graphics devices
+should be reinstalled.
+</p>
+<p>The <code>glyphFont()</code> function gains a <code>variations</code>
+argument, which allows variable font axes to be specified,
+e.g., <code>c(wght = 100)</code>.
+</p>
+<p>Only the <code>quartz()</code> device and Cairo-based graphics devices
+(but not <code>cairo_pdf()</code>) support variable font axes so far.
+</p>
+</li></ul>
+
+
+
+
+<h4>Installation on a Unix-Alike</h4>
+
+
+<ul>
+<li> <p><code>configure</code> appends <code>bsdtar</code> to the list of
+command names it tries when finding a default for <span class="env">TAR</span>.
+</p>
+</li>
+<li><p> Failures in building the documentation for the base packages,
+including from parsing their Rd files, are no longer ignored by
+<code>make docs</code>.
+</p>
+</li>
+<li><p> Building the <span class="rlang"><b>R</b></span> manuals now requires Texinfo 6.8 or later.
+
+</p>
+</li>
+<li><p> A new <span class="env">LIBR_LDFLAGS</span> defaulting to <span class="env">LDFLAGS</span> allows more
+flexibility, e.g., for distributions such as Gentoo, Debian or
+Ubuntu, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18992">PR#18992</a>; additionally a <code>make</code> failure to
+create &lsquo;<span class="file">libR.pc</span>&rsquo; should no longer be ignored, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18993">PR#18993</a>;
+both thanks to Benjamin Drung.
+</p>
+</li></ul>
+
+
+
+
+<h4>Checking an Installation</h4>
+
+
+<ul>
+<li><p> There is a new directory &lsquo;<span class="file">tests/C++Standards</span>&rsquo; which
+contains small packages which can be test-installed to check
+support for various C++ standards.  This is principally for use on
+Windows as on a Unix-alike this partially duplicates tests done by
+<code>configure</code> &mdash; although it can also be used to test the
+behaviour of <code>R CMD INSTALL</code> on unsupported standards.
+</p>
+</li></ul>
+
+
+
+
+<h4>Package Installation</h4>
+
+
+<ul>
+<li><p> Specifying C++11 or C++14 in &lsquo;<span class="file">src/Makevars</span>&rsquo; has long
+given a note: in 99% of CRAN packages the specification was
+unnecessary as the default C++17 sufficed (in a few cases with a
+deprecation warning from some compilers).
+</p>
+<p>Support for these standards has been removed: the default C++
+standard will be used.
+</p>
+<p><code>R CMD config</code> variables <code>CXX11</code>, <code>CXX14</code> and
+their associated <code>CXXxxFLAGS</code>, <code>CXXxxPICFLAGS</code>
+<code>CXXxxSTD</code>, <code>SHLIBCXXxxLD</code> and <code>SHLIBCXXxxLDFLAGS</code>
+variables are no longer supported and reported as
+&lsquo;defunct&rsquo;.
+</p>
+</li>
+<li><p> When installing binary packages the time stamp in the
+<code>"Built"</code> field is considered even if the package version is
+identical to allow binary package repositories to update binaries
+without the need to increase the package version.
+</p>
+</li>
+<li><p> The <code>"Built"</code> column returned by
+<code>installed.packages()</code> and <code>old.packages()</code> now contains
+the full value of the <code>"Built"</code> entry from the (installed)
+&lsquo;<span class="file">DESCRIPTION</span>&rsquo; file. Previously, only the <span class="rlang"><b>R</b></span> version from the
+<code>"Built"</code> entry was returned.
+</p>
+</li>
+<li><p> If the timestamp passed as <span class="option">--built-timestamp</span> to
+<code>R CMD INSTALL</code> is in RFC-2822 form (with time-zone offset)
+it will be converted to ISO UTC form to conform to the format
+used by <span class="rlang"><b>R</b></span> for purposes described above. (<a href="https://bugs.R-project.org/show_bug.cgi?id=19037">PR#19037</a>, thanks to
+Dirk Eddelbuettel)
+</p>
+</li></ul>
+
+
+
+
+<h4>C-Level Facilities</h4>
+
+
+<ul>
+<li><p> New functions <code>GEcreateDD()</code> and <code>GEfreeDD()</code>
+for allocating (and initialising) <code>DevDesc</code> structures.
+Can be used by external graphics devices.
+Satisfies <a href="https://bugs.R-project.org/show_bug.cgi?id=18292">PR#18292</a>.
+</p>
+</li>
+<li><p> New function <code>R_eval_with_gd()</code> designed to &ldquo;lock&rdquo; a
+graphics device during call to <code>eval()</code> within device drawing
+routines.
+External <em>on-screen</em> graphics devices should consider using
+this function to avoid crashes from the device being closed by the
+user (e.g., a mouse click) during drawing.
+</p>
+</li>
+<li><p> Declarations for non-API functions <code>LOGICAL0</code>,
+<code>INTEGER0</code>, <code>REAL0</code>, <code>COMPLEX0</code>, and <code>RAW0</code>
+have been removed from installed header files.
+</p>
+</li>
+<li><p> Non-API entry points <code>Rf_acopy_string</code> and
+<code>Rf_lazy_duplicate</code> have been added to those reported
+by <code>R CMD check</code>.
+</p>
+</li>
+<li><p> Packages using the non-API functions <code>ATTRIB</code> and
+<code>SET_ATTRIB</code> will now receive check &lsquo;<span class="samp">&#8288;NOTE&#8288;</span>&rsquo;s.
+See &lsquo;Writing R Extensions&rsquo; for alternatives to use.
+</p>
+</li>
+<li> <p><code>R CMD check</code> &lsquo;<span class="samp">&#8288;NOTE&#8288;</span>&rsquo;s on the use of these
+non-API entry points have been upgraded to &lsquo;<span class="samp">&#8288;WARNING&#8288;</span>&rsquo;s in
+preparation for removing declarations and, where possible, hiding
+these entry points:
+<code>R_nchar</code>, <code>R_tryWrap</code>,
+<code>Rf_GetOption</code>,
+<code>R_lsInternal</code>,
+<code>BODY</code>, <code>FORMALS</code>, <code>CLOENV</code>,
+<code>SET_TYPEOF</code>,
+<code>STRING_PTR</code>,
+<code>R_duplicate_attr</code>,
+<code>getConnection</code>, <code>R_data_class</code>,
+<code>STRING_PTR</code>, <code>SET_OBJECT</code>,
+<code>ATTRIB</code>, <code>SET_ATTRIB</code>, <code>Rf_findVarInFrame3</code>.
+</p>
+</li>
+<li><p> The deprecated macros <code>CHARACTER_DATA</code> and
+<code>CHARACTER_POINTER</code> now return <code>const</code> pointers since using
+writable pointers in packages is not safe.
+</p>
+</li>
+<li><p> New function <code>DATAPTR_RW()</code> for use in implementing
+ALTREP <code>Dataptr</code> methods. This function should not be
+used in any other contexts.
+</p>
+</li>
+<li><p> New function <code>R_class()</code> as the <code>C</code> equivalent of
+<code>class()</code> in <span class="rlang"><b>R</b></span>.
+</p>
+</li>
+<li><p> New function <code>Rf_isScalarString</code>.
+</p>
+</li>
+<li><p> The <code>R_ObjectTable</code> type definitions formerly in
+&lsquo;<span class="file">R_ext/Callbacks.h</span>&rsquo; are now available in the new header file
+&lsquo;<span class="file">R_ext/ObjectTable.h</span>&rsquo;. This new header file should be used in
+packages instead of &lsquo;<span class="file">R_ext/Callbacks.h</span>&rsquo;.
+</p>
+</li>
+<li><p> Task callback support declared in &lsquo;<span class="file">R_ext/Callbacks.h</span>&rsquo;
+has been enabled again. It was disabled for <span class="rlang"><b>R</b></span> 4.5.0.
+</p>
+</li>
+<li><p> The non-API header file &lsquo;<span class="file">R_ext/PrtUtil.h</span>&rsquo; is no longer
+copied to the installed &lsquo;<span class="file">include</span>&rsquo; directory.
+</p>
+</li>
+<li><p> New function <code>R_mapAttrib</code> for iterating over the
+attributes of an object.
+</p>
+</li>
+<li><p> New functions <code>R_altrep_class_name</code> and
+<code>R_altrep_class_package</code> for retrieving the class name symbol
+and package name symbol of an ALTREP object. These should be
+used instead of <code>ALTREP_CLASS</code>.
+</p>
+</li>
+<li><p> New function <code>R_getAttributes</code> returns the same result
+as the <span class="rlang"><b>R</b></span> function <code>attributes</code>. New functions
+<code>R_getAttribCount</code>, <code>R_getAttribNames</code>,
+<code>R_hasAttrib</code>, <code>R_nrow</code>, and <code>R_ncol</code>.
+</p>
+</li>
+<li><p> The function <code>Rf_isFrame</code> has been removed; use
+<code>Rf_isDataFrame</code> instead.
+</p>
+</li>
+<li><p> The function <code>VECTOR_PTR</code> has been removed.
+</p>
+<p>The non-API function <code>DATAPTR</code> is no longer declared in an
+installed header file.
+</p>
+</li>
+<li><p> These entry points are now marked as hidden and no longer
+have declarations in installed header files: <code>ENVFLAGS</code>,
+<code>EXTPTR_PROT</code>, <code>FRAME</code>, <code>ENCLOS</code>,
+<code>EXTPTR_PTR</code>, <code>EXTPTR_TAG</code>, <code>HASHTAB</code>,
+<code>IS_S4_OBJECT</code>, <code>LEVELS</code>, <code>NAMED</code>, <code>OBJECT</code>,
+<code>R_shallow_duplicate_attr</code>, <code>Rf_isValidString</code>,
+<code>Rf_lazy_duplicate</code>, <code>Rf_NonNullStringMatch</code>,
+<code>SETLENGTH</code>, <code>SETLEVELS</code>, <code>SET_BODY</code>,
+<code>SET_CLOENV</code>, <code>SET_ENCLOS</code>, <code>SET_FORMALS</code>,
+<code>SET_ENVFLAGS</code>, <code>SET_FRAME</code>, <code>SET_GROWABLE_BIT</code>,
+<code>SET_HASHTAB</code>, <code>SET_NAMED</code>, <code>SET_S4_OBJECT</code>,
+<code>SET_TRUELENGTH</code>, <code>STDVEC_DATAPTR</code>, <code>TRUELENGTH</code>,
+<code>UNSET_S4_OBJECT</code>, <code>XTRUELENGTH</code>.
+</p>
+</li>
+<li><p> New experimental API for working with variable bindings in
+environments. The function <code>R_GetBindingType</code> identifies the
+binding type without forcing a delayed or active binding.  New
+bindings care created by <code>R_MakeDelayedBinding</code>,
+<code>R_MakeForcedBinding</code> and <code>R_MakeMissingBinding</code>.
+Delayed and forced bindings can be inspected with
+<code>R_ForcedBindingExpression</code>,
+<code>R_DelayedBindingExpression</code>, and
+<code>R_DelayedBindingEnvironment</code>.  Bindings for <code>...</code> in
+function call environments can be examined with
+<code>R_findDotsEnv</code>, <code>R_DotsExist</code>, <code>R_DotsLength</code>,
+<code>R_DotsNames</code>, <code>R_DotsElt</code>, <code>R_GetDotType</code>,
+<code>R_DotDelayedExpression</code>, <code>R_DotDelayedEnvironment</code>, and
+<code>R_DotForcedExpression</code>. Contributed by Lionel Henry,
+Davis Vaughan, and Charlie Gao in <a href="https://bugs.R-project.org/show_bug.cgi?id=18928">PR#18928</a>.
+</p>
+</li>
+<li><p> New function <code>R_envSymbols</code> returns a vector of the
+symbols for which an environment contains bindings (<a href="https://bugs.R-project.org/show_bug.cgi?id=18928">PR#18928</a>).
+</p>
+</li>
+<li> <p><code>R CMD check</code> &lsquo;<span class="samp">&#8288;NOTE&#8288;</span>&rsquo;s on the use of the non-API
+entry points <code>PRCODE</code>, <code>SET_PRCODE</code>, <code>PRENV</code>,
+<code>SET_PRENV</code>, <code>PRVALUE</code>, <code>SET_PRVALUE</code>,
+<code>R_PromiseExpr</code>, and <code>Rf_allocSExp</code> have been upgraded
+to &lsquo;<span class="samp">&#8288;WARNING&#8288;</span>&rsquo;s in preparation for removing declarations and,
+where possible, hiding these entry points.
+</p>
+</li>
+<li><p> New functions <code>R_getVar</code> and <code>R_getVarEx</code>. In most
+cases these can be used instead of the non-API functions
+<code>Rf_findVar</code> and <code>Rf_findVarInFrame</code>.  Other cases can
+be handled by the new API for working with variable bindings.
+</p>
+</li>
+<li><p> Packages using any non-API variables will now receive check
+&lsquo;<span class="samp">&#8288;NOTE&#8288;</span>&rsquo;s.
+</p>
+</li>
+<li><p> New function <code>R_getRegisteredNamespace</code> finds and
+returns the namespace environment registered for a name, or
+<code>R_NilValue</code> if none is found.
+</p>
+</li></ul>
+
+
+
+
+<h4>Utilities</h4>
+
+
+<ul>
+<li> <p><code>R CMD check</code> now reports further <code>clang</code> warnings
+including <code>-Wkeyword-macro</code>.  This is most commonly seen for
+the C23 keywords <code>bool</code>, <code>true</code> and <code>false</code>, but is
+also seen for <code>nullptr</code> (C23 and C++11). Masking these by
+macros <em>may</em> generate correct code (but not always) and always
+results in confusing-to-read code.
+
+</p>
+</li>
+<li><p> The cascaded stylesheet &lsquo;<span class="file">R.css</span>&rsquo; now adds less vertical
+white space when rendering Rd files' <code style="white-space: pre;">&#8288;\itemize&#8288;</code>,
+<code style="white-space: pre;">&#8288;\enumerate&#8288;</code>, and <code style="white-space: pre;">&#8288;\describe&#8288;</code> list <code style="white-space: pre;">&#8288;\item&#8288;</code>s to HTML.
+</p>
+<p>Where <span class="rlang"><b>R</b></span> is used via extensive <abbr>IDE</abbr>s such as <code>RStudio</code>,
+their maintainers may need to adapt &lsquo;<span class="file">R.css</span>&rsquo; files accordingly.
+</p>
+</li>
+<li> <p><code>R CMD check</code> when passed a tarball looks at its contents
+and so no longer derives the package name from the tarball name
+(which can now be arbitrary).
+</p>
+</li>
+<li><p> Package &lsquo;<span class="file">README.md</span>&rsquo; files are now installed and
+featured in HTML help.
+</p>
+</li>
+<li> <p><code>package.skeleton()</code> now invisibly returns the path of the
+created directory, similar to <code>prompt()</code> <abbr>et al.</abbr>, and
+allows creating blank skeletons without any R objects.
+</p>
+</li></ul>
+
+
+
+
+<h4>Deprecated and Defunct</h4>
+
+
+<ul>
+<li> <p><code>structure(NULL, &lt;name&gt; = &lt;val&gt;)</code> is now defunct.
+</p>
+</li>
+<li><p> Three <code>tk*.slaves()</code> functions were deprecated in favor of
+<code>tk*.child()</code> which do need Tcl/Tk version <code>8.6</code> or higher.
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li> <p><code>chol(x, pivot=TRUE)</code> now zeroes the trailing submatrix when
+the algorithm stops early. Following the help page instructions on
+how to reconstruct the matrix in positive semidefinite cases gave
+incorrect results if the rank was 2 or more less than the dimension
+(<a href="https://bugs.R-project.org/show_bug.cgi?id=15853">PR#15853</a>).
+</p>
+</li>
+<li><p> Profiling <code>"mle"</code> objects (<span class="pkg">stats4</span> package) could fail
+because profile MLE used starting value from full MLE. Now starts from profile MLE
+from previous step.
+</p>
+</li>
+<li><p> Setting <code>attributes</code> on primitive functions is now an
+error; previously it modified without copying (as noticed by
+Henrik Bengtsson on the R-devel mailing list).
+</p>
+<p>Relatedly, changing the <code>environment()</code> of a primitive function
+does no longer happen and gives a warning (to become an error, later).
+</p>
+</li>
+<li><p> Dataset <code>LifeCycleSavings</code> had a misspelled row name:
+<code>"Guatamala"</code> was corrected to <code>"Guatemala"</code>.
+</p>
+</li>
+<li><p> The <code>Pair(x,y)</code> construction in the formula interface to
+paired tests did not work with the <code>subset</code> argument, due to the
+absence of a <code>[.Pair</code> method, which has now been added (<a href="https://bugs.R-project.org/show_bug.cgi?id=18898">PR#18898</a>).
+</p>
+</li>
+<li><p> Subsetting <code>"table"</code> objects keeps S3 classes more
+consistently, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18845">PR#18845</a>.
+</p>
+</li>
+<li><p> When <code>browser()</code> is active or when otherwise debugging, <span class="rlang"><b>R</b></span> code
+such as <code>if(TRUE)</code> no longer triggers a new browser level, fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18885">PR#18885</a> (differently than the fix for <a href="https://bugs.R-project.org/show_bug.cgi?id=15770">PR#15770</a>), with thanks to
+Ivan Krylov.
+</p>
+</li>
+<li> <p><code>text()</code> now truncates <code>labels</code> to maximum length
+of <code>x</code> and <code>y</code> (if it is longer), fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=7084">PR#7084</a>.
+Thanks to Heather Turner, Ella Kaye, and
+Philippe Grosjean.
+</p>
+</li>
+<li> <p><code>&lt;Date&gt; %in% set</code> is again as fast as it was
+before <span class="rlang"><b>R</b></span> 4.3.0, <em>via</em> a new S3 method <code>mtfrm.Date</code>.
+</p>
+<p><code>&lt;character&gt; %in% &lt;Date&gt;</code> and vice versa are now
+documented to work in concordance with <code>==</code> and as an exception
+to the typical <code>match()</code> behaviour which relies on
+&ldquo;univariate&rdquo; <code>mtfrm()</code> alone.
+</p>
+</li>
+<li><p> It is now possible to convert <em>to</em> <code>"snpc"</code> units
+via, e.g., <code>grid::convertWidth()</code>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18915">PR#18915</a>. Thanks to
+Trevor Davis.
+</p>
+</li>
+<li><p> The <code>precip</code> dataset had typos in the names
+<code>"Bismarck"</code> and <code>"Pittsburgh"</code> (<a href="https://bugs.R-project.org/show_bug.cgi?id=18895">PR#18895</a>).
+</p>
+</li>
+<li> <p><code>tools::checkReplaceFuns()</code> now deals better with
+replacement methods <em>not</em> available as regular functions in the
+namespace.
+</p>
+</li>
+<li> <p><code>length(xpr) &lt;- n</code> now also works for <code>expression</code>
+vectors, the same as for <code>list</code>s, i.e., padding with <code>NULL</code>
+entries if the length is increased.  Thanks to Mikael Jagan's
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18917">PR#18917</a>.
+</p>
+</li>
+<li> <p><code>&lt;complex&gt;[i] &lt;- NA</code> now only sets the <em>real</em> part to
+<code>NA</code>, consistently with the <code>as.complex(NA)</code> behaviour
+since <span class="rlang"><b>R</b></span> 4.4.0; thanks to Mikael Jagan's <a href="https://bugs.R-project.org/show_bug.cgi?id=18918">PR#18918</a>.
+</p>
+</li>
+<li> <p><code>format(&lt;list&gt;)</code> calling <code>format.default()</code> now calls
+generic <code>format()</code> on each list element (rather than
+<code>format.default()</code>).
+</p>
+</li>
+<li> <p><code>tools::Rd2HTML()</code> detects paragraphs in more cases of
+<code style="white-space: pre;">&#8288;\Sexpr&#8288;</code>-generated Rd code, fixing a regression in <span class="rlang"><b>R</b></span> 3.6.0
+originally reported by Georgi Boshnakov and later also in <a href="https://bugs.R-project.org/show_bug.cgi?id=18470">PR#18470</a>.
+An inactive <code style="white-space: pre;">&#8288;#ifdef&#8288;</code> block no longer breaks the paragraph.
+</p>
+</li>
+<li><p> Parsing a multi-line string from Rd <code style="white-space: pre;">&#8288;\Sexpr&#8288;</code> code no
+longer doubles the newlines.
+</p>
+</li>
+<li> <p><code>requireNamespace(.., versionCheck = *)</code> now shows an
+error and returns <code>FALSE</code> when the package version check is not
+fulfilled, thanks to Iris Simmons and Trevor Davis's
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18255">PR#18255</a>.
+Additionally, the <code>versionCheck</code> argument is checked and when
+invalid, an error is signalled to avoid subsequent confusing error
+messages.
+</p>
+</li>
+<li> <p><code>requireNamespace()</code> now throws an error even if the
+name space is already loaded if it is called with an unmatched
+argument such as <code>quitely = TRUE</code> or <code>quiet = TRUE</code>
+(argument <code>quietly</code> cannot be abbreviated as it follows
+<code>...</code>).
+
+</p>
+</li>
+<li> <p><code>rep()</code> signals more specific error messages, notably when
+using both <code>times</code> and <code>each</code> optional arguments.  Fixes
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18926">PR#18926</a>, thanks to Ella Kaye and collaborators at useR! 2025's
+&lsquo;R Dev Day&rsquo;.
+</p>
+</li>
+<li> <p><code>jitter(x, amount, factor)</code> becomes more robust for
+non-finite <code>x</code> or also negative <code>amount</code>, <code>factor</code>.
+<code>help(jitter)</code> is easier to read, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=17279">PR#17279</a>, thanks to
+its contributors.
+</p>
+</li>
+<li><p> Plain-text help (<code>Rd2txt</code>) lacked markup for
+&lsquo;<span class="samp">&#8288;\cite&#8288;</span>&rsquo;d titles, which are now wrapped in single quotes.
+</p>
+</li>
+<li><p> Default column labels are now correctly aligned when printing a
+matrix with right alignment (<a href="https://bugs.R-project.org/show_bug.cgi?id=18943">PR#18943</a>, thanks to Mikael Jagan).
+</p>
+</li>
+<li> <p><code>poly(fct, n)</code> signals an error again, for a
+non-<code>ordered</code> factor <code>fct</code>, thanks to Roland Fuss'
+notice on R-devel.
+</p>
+</li>
+<li> <p><code>terms(&lt;formula&gt;, simplify=TRUE)</code> now works correctly also
+in the cases where the formula has more than one term with NAs such
+as <code>f(u, b=NA)</code> or <code>g(NA)</code>, finally fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=15275">PR#15275</a>
+thanks to Mikael Jagan's patch.
+</p>
+</li>
+<li><p> The help page <code>example(matplot)</code> now correctly labels
+Sepal vs Petal dimensions in its first iris data plot, thanks to
+Jeff Dick's post on R-devel.
+</p>
+</li>
+<li> <p><code>diff(m, lag, dif)</code> for matrix <code>m</code> now still returns
+matrices, also when <code>lag * dif &gt; nrow(m)</code> (<a href="https://bugs.R-project.org/show_bug.cgi?id=18972">PR#18972</a>, thanks to
+Mikael Jagan and Suharto Anggono).
+<code>diff(&lt;ts-matrix&gt;)</code> remains matrix, even when it has length zero.
+</p>
+</li>
+<li><p> Values returned by active binding functions are now marked as
+not mutable to prevent unintended mutation in complex assignment
+operations.
+</p>
+</li>
+<li><p> The default method of <code>sequence()</code> now allows to
+fully recycle all three of <code>(nvec, from, by)</code> as always
+documented; with thanks to Mikael Jagan's report and patch in
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18304">PR#18304</a>.  Its behaviour remains back compatible for now, but can
+be switched to future behaviour via environment variable
+<span class="env">R_sequence_recycle</span>, or explicit <code>recycle = TRUE</code>.
+</p>
+</li>
+<li> <p>Subassignment, <code>x[ind] &lt;- val</code>, to 1-dimensional
+<code>array</code>s no longer &ldquo;drops&rdquo; them to simple vectors when
+<code>ind</code> is a name, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18973">PR#18973</a>, reported by Thomas Soeiro.
+</p>
+</li>
+<li><p> The <code>implicitGeneric</code> definition for <code>toeplitz()</code> produced a
+default method that failed when <code>toeplitz(x, r)</code> was called with
+more than the first argument.  Simple fix from Mikael Jagan.
+</p>
+</li>
+<li><p> The error message for <code>array(dim = c())</code> now uses
+<code>"'dim'"</code>, thanks to Hugo Gruson.
+</p>
+</li>
+<li><p> Some legal but strange nested complex assignments are
+handled a bit more robustly in interpreted code.
+</p>
+</li>
+<li> <p><code>cacheMetaData()</code> does not to mangle primitive generics.
+</p>
+</li>
+<li><p> The S4 method <code>norm(&lt;ANY&gt;, type = &lt;missing&gt;)</code> for the implicit
+generic <code>norm()</code> now uses <code>type = "O"</code> as has been the
+intention for more than ten years, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18979">PR#18979</a> thanks to
+Mikael Jagan.
+</p>
+</li>
+<li><p> On Windows terminals <kbd>Ctrl-C</kbd> now breaks out of waiting for
+keyboard input, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18982">PR#18982</a>.
+</p>
+</li>
+<li><p> The default <code>summary()</code> and its factor method now
+label missing values &lsquo;<span class="samp">&#8288;NAs&#8288;</span>&rsquo; rather than &lsquo;<span class="samp">&#8288;NA's&#8288;</span>&rsquo;,
+fixing a decades-old grammatical faux pas inherited from S
+(<a href="https://bugs.R-project.org/show_bug.cgi?id=16348">PR#16348</a> and <a href="https://bugs.R-project.org/show_bug.cgi?id=18948">PR#18948</a>).
+</p>
+</li>
+<li><p> Asymmetric <code>toeplitz(x, r)</code> is type consistent
+now, even when <code>r</code> of length 0 or 1 is not used directly.  Fixes
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18996">PR#18996</a>, thanks to Mikael Jagan's patch and test.
+</p>
+</li>
+<li> <p><code>format(r)</code> now keeps <code>names(r)</code> also for raw
+objects <code>r</code>.
+</p>
+</li>
+<li> <p><code>rep.int()</code> and <code>rep_len()</code> again drop names also
+for factors, fixing a regression in <span class="rlang"><b>R</b></span> 4.0.0.  (Thanks to a report
+by Rui Barradas and <a href="https://bugs.R-project.org/show_bug.cgi?id=18999">PR#18999</a> by Suharto Anggono.)
+</p>
+</li>
+<li> <p><code>str(x)</code> with a <code>list</code>-like <code>x</code> of a class
+having an <code>str()</code> S3 method using <code>NextMethod()</code>, now no
+longer outputs <code>"List of &lt;...&gt;"</code> in the default method, thanks
+to Ian Farm's report and fix proposal in <a href="https://bugs.R-project.org/show_bug.cgi?id=19001">PR#19001</a>.
+</p>
+</li>
+<li> <p><code>as.POSIXlt(ch)</code>, <code>as.Date(ch)</code> etc now also work
+correctly when <code>ch</code> contains <code>"Inf"</code>, via
+<code>strptime(.)</code>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19006">PR#19006</a>.
+</p>
+</li>
+<li> <p><code>c(&lt;POSIXlt&gt;, ..)</code> now fully preserves sub-second
+accuracy, fulfilling a part of Suharto Anggono's wishlist
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18989">PR#18989</a>.
+</p>
+</li>
+<li><p> When subassigning <code>"POSIXlt"</code>, e.g., <code>&lt;dat&gt;[i] &lt;- v</code>,
+<code>v</code> is now converted to the time zone of <code>dat</code>, before
+being assigned, see <a href="https://bugs.R-project.org/show_bug.cgi?id=18919">PR#18919</a>.
+</p>
+</li>
+<li><p> The <code>"tzone"</code> attribute of <code>"POSIXlt"</code> objects
+should no longer depend on earlier calls, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19005">PR#19005</a> thanks to
+Ivan Krylov, a patch by Suharto Anggono and reports of
+&ldquo;Non-deterministic POSIXlt tzone in Europe/London ..&rdquo; on
+R-devel.
+</p>
+</li>
+<li><p> In intervals with very low density <code>cdplot()</code> was
+unreliable, returning probabilities that are greater than one or
+<code>NaN</code> (<a href="https://bugs.R-project.org/show_bug.cgi?id=19011">PR#19011</a>).
+Fix from Christoph Dalitz and Achim Zeileis.
+</p>
+</li>
+<li> <p><code>R CMD build</code> now installs packages providing their
+own vignette engine (<a href="https://bugs.R-project.org/show_bug.cgi?id=18191">PR#18191</a>).
+Patch by Paul Smith.
+</p>
+</li>
+<li> <p><code>ar.burg()</code>, <code>ar.yw()</code> and <code>ar.ols()</code> deal
+better with non finite AIC values thanks to Simone Giannerini's
+remarks on R-devel.
+</p>
+</li>
+<li><p> Parsing deeply nested expressions no longer should segfault in
+certain circumstances, fixing five different checks on context stack
+size, thanks to Kevin Ushey's report and Michael Chirico's
+patch in <a href="https://bugs.R-project.org/show_bug.cgi?id=18994">PR#18994</a>.
+</p>
+</li>
+<li><p> The internal <code>cwilcox</code> function used in computations
+for the Wilcoxon distribution is now based on an implementation of
+a formula by Andreas Löffler provided by Andreas Löffler,
+Aidan Lakshman, and Ivan Krylov, substantially reducing
+the memory complexity of the original implementation (<a href="https://bugs.R-project.org/show_bug.cgi?id=18655">PR#18655</a>).
+</p>
+</li>
+<li><p> When <code>Ops</code> group methods for matrix-<code>"ts"</code> return a
+zero-extent matrix, its type is correct now.  E.g., <code>&lt;int&gt; + &lt;dbl&gt;</code>
+now returns type <code>"double"</code>, see also <a href="https://bugs.R-project.org/show_bug.cgi?id=18972">PR#18972</a>.
+</p>
+</li>
+<li> <p><code>intToUtf8(&lt;negative&gt;)</code> now returns <code>NA</code> and no
+longer accesses invalid memory, thanks to Kevin Ushey's report
+with patch in <a href="https://bugs.R-project.org/show_bug.cgi?id=19052">PR#19052</a>.
+</p>
+</li>
+<li><p> When <code>file.choose()</code> is terminated with an <code>EOF</code>,
+it now signals an error rather than returning garbage, thanks to
+Kevin Ushey's report and patch in <a href="https://bugs.R-project.org/show_bug.cgi?id=19053">PR#19053</a>,
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.5.3</h3>
+
+
+
+<h4>Utilities</h4>
+
+
+<ul>
+<li> <p><code>tools/fetch-recommended</code> can be used instead of
+<code>tools/rsync-recommended</code> to fetch recommended packages
+into <span class="rlang"><b>R</b></span> sources using <code>curl</code> on systems without
+<code>rsync</code> or behind firewalls.
+</p>
+</li></ul>
+
+
+
+
+<h4>Package Installation</h4>
+
+
+<ul>
+<li><p> C++ standard specifications (<code>CXX_STD =</code> in
+&lsquo;<span class="file">src/Makevars*</span>&rsquo; and in the <code>SystemRequirements</code> field of
+the &lsquo;<span class="file">DESCRIPTION</span>&rsquo; file) are now checked more thoroughly.
+Invalid values are still ignored but now give a warning, as do
+contradictory specifications.
+</p>
+</li>
+<li><p> (Preliminary) support for C++26 has been extended to Windows.
+</p>
+</li>
+<li><p> A non-zero exit status from &lsquo;<span class="file">cleanup</span>&rsquo;, &lsquo;<span class="file">cleanup.win</span>&rsquo;
+or &lsquo;<span class="file">cleanup.ucrt</span>&rsquo;, if requested via options <span class="option">--clean</span> or
+<span class="option">--preclean</span>, is now reported with a warning.
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li> <p><code>all.equal(obj, simple, check.class=FALSE)</code> now is true, also
+when <code>simple</code> is a bare atomic vector and <code>obj</code> has a simple
+class, fixing the first part of <a href="https://bugs.R-project.org/show_bug.cgi?id=18971">PR#18971</a> thanks to Jan Gorecki.
+</p>
+</li>
+<li> <p><code>str(x, give.attr=FALSE)</code> no longer shows attributes when
+<code>x</code> is a zero length <code>"Date"</code> or <code>"POSIXt"</code> object.
+</p>
+</li>
+<li><p> Tweaks to binning for <code>bw.SJ()</code> and <code>bw.ucv()</code> in the
+very rare case of data which have an extremely small range compared to
+their absolute values, e.g., <code>x &lt;- 6e9 + 6:9</code>.
+</p>
+</li>
+<li><p> Formatting book-type <code>bibentry</code> objects now converts
+LaTeX accents also in the publisher and series fields.
+</p>
+</li>
+<li> <p><code>model.frame(~1, list(), na.action=na.pass)</code> and similar
+&ldquo;border-line&rdquo; uses no longer produce invalid data frames,
+fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18977">PR#18977</a>, reported with patch by Mikael Jagan.
+</p>
+</li>
+<li> <p><code>length(&lt;POSIXlt&gt;) &lt;- v</code> is more careful about balancing,
+notably when <code>v</code> is not integer, thanks to Suharto Anggono's
+remarks on the mailing list R-devel.
+</p>
+</li>
+<li> <p><code>approx(&lt;x_with_ties&gt;, &lt;y_with_NA&gt;, na.rm = FALSE)</code> now
+should always call the <code>ties()</code> function, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=17604">PR#17604</a>
+reported by Bill Dunlap.
+</p>
+</li>
+<li> <p><code>besselJ(1, 1e-15)</code> and similar now give correct results,
+thanks to Leo Mada and other &ldquo;R-help&rdquo;ers.
+</p>
+</li>
+<li> <p><code>vignette(<var>pkg</var>::<var>topic</var>)</code> is now a documented
+usage variant and confines vignette retrieval to the specified package.
+</p>
+</li>
+<li> <p><code>pretty(ch)</code> again correctly works with <code>ch</code> a
+character vector of numbers.
+</p>
+</li>
+<li> <p><code>persp()</code> labels the three axes correctly also when C level
+<code>atan2pi()</code> is available, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=19007">PR#19007</a> by Klaus Schliep.
+</p>
+</li>
+<li><p> Large (tall) subscripts in plotmath expressions are now
+positioned correctly.  They were being positioned too high.
+</p>
+</li>
+<li> <p><code>Ops</code> group (<code>Arith</code>, <code>Compare</code>, ...) methods for
+matrix-<code>"ts"</code> now do return (zero length) matrices even when the
+two series do not overlap; a very partial fix of <a href="https://bugs.R-project.org/show_bug.cgi?id=18972">PR#18972</a>, which is to
+be fully addressed later.
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.5.2</h3>
+
+
+
+<h4>Utilities</h4>
+
+
+<ul>
+<li> <p><code>R CMD check</code> now handles archives with extension
+&lsquo;<span class="file">.tar</span>&rsquo; or &lsquo;<span class="file">.tar.zstd</span>&rsquo; (where <code>zstd</code> compression
+is supported by the <span class="rlang"><b>R</b></span> build).
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li> <p><code>t.test(c(1:3, Inf))</code> and similar no longer produce an error but
+return a (still not so useful) <code>"htest"</code> result, fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18901">PR#18901</a>, thanks to Jesse Alderliesten.
+</p>
+</li>
+<li> <p><code>attr(., "tsp") &lt;- val</code> now uses <code>getOption("ts.eps")</code>
+instead of hardwired <code>1e-5</code>; consequently, <code>ts(.., ts.eps=*)</code>
+now passes <code>ts.eps</code> to the <code>"tsp"</code> setting C code;
+both fixing a long-standing &lsquo;FIXME&rsquo;.
+</p>
+</li>
+<li> <p><code>insertSource()</code> now ignores the internal
+<code>.packageName</code> object, avoiding a superfluous message.
+</p>
+</li>
+<li><p> In static HTML help, links to vignette files from the default
+&lsquo;<span class="file">doc/index.html</span>&rsquo; page now also work for packages not installed
+in the default <code>.Library</code>,
+thanks to a report by Patrice Kiener.
+</p>
+</li>
+<li> 
+<p><code>fixInNamespace("<var>S3method</var>")</code> failed to update the S3
+methods table when the generic was not on the search path.
+</p>
+</li>
+<li><p> In plain-text help (<code>Rd2txt</code>), an initial newline from
+an Rd inline <code style="white-space: pre;">&#8288;\eqn&#8288;</code> no longer breaks the paragraph.
+</p>
+</li>
+<li> <p><code>hist(*, log = "x")</code> now works without a warning, thanks
+to Martin Smith's <a href="https://bugs.R-project.org/show_bug.cgi?id=18921">PR#18921</a>.
+</p>
+</li>
+<li> <p>Subassigning <code>"POSIXlt"</code>, i.e., <code>&lt;tdat&gt;[i] &lt;- val</code>
+and <code>&lt;tdat&gt;[[i]] &lt;- val</code> now rebalance as they should;
+thanks mostly to Mikael Jagan's <a href="https://bugs.R-project.org/show_bug.cgi?id=18919">PR#18919</a>.
+</p>
+</li>
+<li> <p><code>&lt;POSIXlt&gt;[*]</code> (re-)setting <code>"balanced"</code>, fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18681">PR#18681</a> comment #7, thanks to Mikael Jagan.
+</p>
+</li>
+<li><p> All four of <code>{col,row}{Sums,Means}(Z, na.rm=TRUE)</code> now correctly work
+with complex <code>Z</code> where <code>is.na(Re(Z))</code> differs from <code>is.na(Im(Z))</code>,
+fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18942">PR#18942</a>, unearthed by Dirk Eddelbuettel.
+</p>
+</li>
+<li><p> Fix for glyph rendering on the <code>quartz()</code> device when
+there is other (&ldquo;normal&rdquo;) text drawn on the device.  The
+problem was that the text transformation matrix was not reset
+so glyphs would be rendered incorrectly (often completely outside
+the device, i.e., not visible).
+</p>
+</li>
+<li><p> Functions <code>install.packages()</code> and <code>download.packages()</code> again
+consult option <code>download.file.method</code> when the download method is
+unspecified.
+</p>
+</li>
+<li> <p>Tanguy Barthelemy and colleagues at the
+&lsquo;R Dev Day&rsquo; following Rencontres R in May 2025
+extended the help page of <code>lm()</code>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18058">PR#18058</a>.
+As suggested by Thomas Soeiro, such notes were also added to the
+<code>glm()</code>, <code>poly()</code> and <code>splines::bs()</code> and <code>ns()</code>
+pages.
+</p>
+</li>
+<li> <p><code>lbeta(1i, 1)</code> now signals an error, as <code>lbeta()</code> is not implemented
+for <code>complex</code>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18946">PR#18946</a> from Ben Bolker and  Kasper Kristensen.
+</p>
+</li>
+<li><p> The Cairo-based SVG device uses <code>pt</code> as the default
+document unit also with Cairo &gt;= 1.17.8 (<a href="https://bugs.R-project.org/show_bug.cgi?id=18912">PR#18912</a>).
+</p>
+</li>
+<li> <p><code>pretty(*, eps.correct = 2)</code> has been fixed, e.g., to
+avoid over 1 million length result for <code>pretty(c(0, 1e-322), eps.correct = 2)</code>.
+</p>
+</li>
+<li><p> When <code>"POSIXlt"</code> date-time objects are <code>NA</code>-padded
+from subsetting or increasing <code>length</code> in the <code>`[`</code> or
+<code>`length&lt;-`</code> methods, the <code>"balanced"</code> attribute is set
+to <code>NA</code>, now; noted in <a href="https://bugs.R-project.org/show_bug.cgi?id=18681">PR#18681</a>, thanks to Mikael Jagan.
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.5.1</h3>
+
+
+
+<h4>New Features</h4>
+
+
+<ul>
+<li><p> The internal method of <code>unzip()</code> now follows <code>unzip 6.00</code>
+in how it handles extracted file paths which contain <code>"../"</code>.
+With thanks to Ivan Krylov.
+</p>
+</li></ul>
+
+
+
+
+<h4>Installation</h4>
+
+
+<ul>
+<li><p> Standalone <code>nmath</code> can be built with early-2025
+versions of <code>clang</code>-based compilers such as LLVM
+<code>clang</code> 20, Apple <code>clang</code> 17 and Intel
+<code>icx</code> 2025.0.
+</p>
+</li>
+<li><p> Tcl/Tk 9 can be used to build package <code>tcltk</code>:
+this has become the default in some Linux distributions.
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li><p> Java detection in <code>javareconf</code> could not detect
+&lsquo;<span class="file">libjvm.*</span>&rsquo; in the <code>zero</code> variant of the <abbr>JDK</abbr> (<a href="https://bugs.R-project.org/show_bug.cgi?id=18884">PR#18884</a>).
+All valid variants as of <abbr>JDK</abbr> 24u are now supported.
+</p>
+</li>
+<li> <p><code>factanal(.., rotation=*)</code> now correctly updates
+<code>rotmat</code>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18886">PR#18886</a>.
+</p>
+</li>
+<li> <p><code>dnbinom(&lt;large&gt;, &lt;muchlarger&gt;, ..)</code> now is <code>0</code>
+correctly, instead of <code>NaN</code> or <code>Inf</code> sometimes.
+</p>
+</li>
+<li> <p><code>dbinom(&lt;large&gt;, n=Inf, ..)</code> is <code>0</code> now correctly,
+instead of <code>NaN</code> which also fixes many <code>dnbinom()</code> cases,
+notably those mentioned in <a href="https://bugs.R-project.org/show_bug.cgi?id=16727">PR#16727</a> comment #5.
+</p>
+</li>
+<li><p> Fixing C level &ldquo;binomial deviance&rdquo; <code>bd0()</code> for
+extreme arguments (preventing under-/overflow) solves more <a href="https://bugs.R-project.org/show_bug.cgi?id=16727">PR#16727</a>
+cases and also prevents some full accuracy loss in such cases for
+<code>dbinom()</code>, <code>dnbinom()</code>, and via <code>dbinom_raw()</code>
+potentially <code>dgeom()</code>, <code>dhyper()</code>, <code>dbeta()</code>, and
+<code>df()</code>.
+</p>
+</li>
+<li> <p><code>signif(1.**e308, digits)</code> no longer truncates unnecessarily
+(but still to prevent overflow to <code>Inf</code>), fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18889">PR#18889</a>.
+</p>
+</li>
+<li> <p><code>prettyNum(*, zero.print={&gt;=1-char}, replace.zero=TRUE)</code>
+now works as documented, thanks to Marttila Mikko and
+Ivan Krylov's messages on R-devel.
+</p>
+</li>
+<li> <p><code>pbeta(x, a,b, ..)</code> for very large <code>a,b</code> no longer returns
+<code>NaN</code> but the correct values (0 or 1, or their logs for <code>log.p = TRUE</code>).
+This improves Mathlib's C level <code>bratio()</code> and hence also
+<code>pnbinom()</code>, etc..
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.5.0</h3>
+
+
+
+<h4>New Features</h4>
+
+
+<ul>
+<li> <p><code>as.integer(rl)</code> and hence <code>as.raw(rl)</code> now work for
+a <code>list</code> of <code>raw(1)</code> elements, as proposed by Michael
+	Chirico's <a href="https://bugs.R-project.org/show_bug.cgi?id=18696">PR#18696</a>.
+</p>
+</li>
+<li> <p><span class="pkg">graphics</span>' <code>grid()</code> gains optional argument
+<code>nintLog</code>.
+</p>
+</li>
+<li><p> New functions <code>check_package_urls()</code> and
+<code>check_package_dois()</code> in package <span class="pkg">tools</span> for checking
+URLs and <abbr>DOI</abbr>s in package sources.
+</p>
+</li>
+<li><p> New <code>head()</code> and <code>tail()</code> methods for class
+<code>"ts"</code> time series, proposed by Spencer Graves on R-devel.
+</p>
+</li>
+<li><p> New <code>qr.influence()</code> function, a &ldquo;bare bones&rdquo;
+interface to the <code>lm.influence()</code> leave-one-out diagnostics
+computations; wished for in <a href="https://bugs.R-project.org/show_bug.cgi?id=18739">PR#18739</a>.
+</p>
+</li>
+<li><p> Package <code>citation()</code> results auto-generated from the
+package metadata now also provide package <abbr>DOI</abbr>s for CRAN and
+Bioconductor packages.
+</p>
+</li>
+<li><p> New function <code>grepv()</code> identical to <code>grep()</code> except
+for the default <code>value = TRUE</code>.
+</p>
+</li>
+<li> <p><code>methods(&lt;pkg&gt;:::&lt;genfun&gt;)</code> now does report methods when
+neither the generic nor the methods have been exported.
+</p>
+</li>
+<li> <p><code>pdf()</code> gains an <code>author</code> argument to set the
+corresponding metadata field, and logical arguments
+<code>timestamp</code> and <code>producer</code> to optionally omit the
+respective metadata.
+(Thanks to Edzer Pebesma.)
+</p>
+</li>
+<li> <p><code>grDevices::glyphInfo()</code> gains a <code>rot</code> argument
+to allow per-glyph rotation.
+(Thanks to Daniel Sabanes Bove.)
+</p>
+</li>
+<li><p> Package <span class="pkg">tools</span> now exports functions
+<code>CRAN_current_db()</code>, <code>CRAN_aliases_db()</code>,
+<code>CRAN_rdxrefs_db()</code>, <code>CRAN_archive_db()</code>, and
+<code>CRAN_authors_db()</code>.
+</p>
+</li>
+<li><p> Package <span class="pkg">tools</span> now exports functions
+<code>R()</code> and <code>parse_URI_reference()</code>.
+</p>
+</li>
+<li><p> Package <span class="pkg">tools</span> now exports functions
+<code>base_aliases_db()</code> and <code>base_rdxrefs_db()</code>.
+</p>
+</li>
+<li><p> It is now possible to set the background color for row and
+column names in the data editor on Windows (<code>Rgui</code>).
+</p>
+</li>
+<li> <p><code>Rterm</code> on Windows now accepts input lines of unlimited
+length.
+</p>
+</li>
+<li> <p><code>file.info()</code> on Windows now provides file owner name and
+domain.
+</p>
+</li>
+<li> <p><code>Sys.info()</code> on Windows now provides current user domain.
+</p>
+</li>
+<li> <p><code>findInterval()</code> gets new arguments <code>checkSorted</code>
+and <code>checkNA</code> which allow skipping relatively costly checks;
+related to <a href="https://bugs.R-project.org/show_bug.cgi?id=16567">PR#16567</a>.
+</p>
+</li>
+<li> <p><code>pnorm(x)</code> underflows more gracefully.
+</p>
+</li>
+<li> <p><code>get(nam, env)</code> now signals a <em>classed</em> error,
+<code>"getMissingError"</code>, as &ldquo;subclass&rdquo; of
+<code>"missingArgError"</code>  where the latter is used also in similar
+situations, e.g., <code>f &lt;- function(x) exp(x); try(f())</code> .
+</p>
+</li>
+<li><p> The set operations now avoid the <code>as.vector()</code>
+transformation for same-kind apparently vector-like operands.
+</p>
+</li>
+<li> <p><code>md5sum()</code> can be used to compute an MD5 hash of a raw
+vector of bytes by using the <code>bytes=</code> argument instead
+of <code>files=</code>. The two arguments are mutually exclusive.
+</p>
+</li>
+<li><p> Added function <code>sha256sum()</code> in package <span class="pkg">tools</span>
+analogous to <code>md5sum()</code> implementing the <abbr>SHA</abbr>-256 hashing
+algorithm.
+</p>
+</li>
+<li><p> The <code>xtfrm()</code> method for class <code>"AsIs"</code> is now
+considerably faster thanks to a patch provided by Ivan Krylov.
+</p>
+</li>
+<li><p> The <code>merge()</code> method for data frames will no longer
+convert row names used for indexing using <code>I()</code>, which will
+lead to faster execution in cases where <code>sort = TRUE</code> and
+<code>all.x</code> and/or <code>all.y</code> are set to <code>TRUE</code>.
+</p>
+</li>
+<li><p> The <span class="pkg">methods</span> package internal function
+<code>.requirePackage()</code> now calls <code>requireNamespace(p)</code>
+instead of <code>require(p)</code>, hence no longer adding packages to
+the <code>search()</code> path in cases methods or class definitions are
+needed.  Consequently, previous workflows relying on the old
+behaviour will have to be amended by adding corresponding
+<code>library(p)</code> calls.
+</p>
+</li>
+<li><p> More <span class="rlang"><b>R</b></span>-level messages use a common format containing
+<code>"character string"</code> for more consistency and less
+translation work.
+</p>
+</li>
+<li> <p><code>available.packages()</code> and <code>install.packages()</code> get
+an optional switch <code>cache_user_dir</code>, somewhat experimentally.
+</p>
+</li>
+<li><p> The <code>sunspot.month</code> data have been updated to Oct 2024;
+because of recalibration also historical numbers are changed, and we
+keep the previous data as <code>sunspot.m2014</code> for
+reproducibility.
+</p>
+</li>
+<li><p> The <code>quartz()</code> device now supports alpha masks.  Thanks
+to George Stagg, Gwynn Gebeyhu, Heather Turner, and
+Tomek Gieorgijewski.
+</p>
+</li>
+<li><p> The <code>print()</code> method for date-time objects (<code>POSIX.t</code>)
+gets an optional <code>digits</code> argument for <em>fractional</em>
+seconds, passed to improved <code>format.POSIXlt()</code>; consequently,
+<code>print(&lt;date.time&gt;, digits = n)</code> allows to print fractions of
+seconds.
+</p>
+</li>
+<li> <p><code>install.packages()</code> and <code>download.packages()</code>
+download packages simultaneously using <code>libcurl</code>, significantly
+reducing download times when installing or downloading multiple
+packages.
+</p>
+</li>
+<li><p> Status reporting in <code>download.file()</code> has been extended to
+report the outcome for individual files in simultaneous downloads.
+</p>
+</li>
+<li><p> The Rd <code style="white-space: pre;">&#8288;\link&#8288;</code> macro now allows markup in the link text
+when the topic is given by the optional argument, e.g.,
+&lsquo;<span class="samp">&#8288;\link[=gamma]{\eqn{\Gamma(x)}}&#8288;</span>&rsquo;.
+</p>
+</li>
+<li><p> If <code>La_library()</code> is empty, <code>sessionInfo()</code> still
+reports <code>La_version()</code> when available.
+</p>
+</li>
+<li> <p><code>seq.int(from, to, by, ....)</code> when <code class="reqn">|by| = 1</code> now
+behaves as if <code>by</code> was omitted, and hence returns <code>from:to</code>,
+possibly integer.
+</p>
+</li>
+<li> <p><code>seq.Date(from, to, by, ....)</code> and <code>seq.POSIXt(..)</code>
+now also work when <code>from</code> is missing and sufficient further
+arguments are provided, thanks to Michael Chirico's report, patch
+proposal in <a href="https://bugs.R-project.org/show_bug.cgi?id=17672">PR#17672</a> and &lsquo;R Dev Day&rsquo; contributions.
+</p>
+<p>The <code>Date</code> method also works for <code>seq(from, to)</code>, when
+<code>by</code> is missing and now defaults to <code>"1 days"</code>.
+</p>
+<p>It is now documented (and tested) that the <code>by</code> string may be
+<em>abbreviated</em> in both <code>seq</code> methods.
+</p>
+<p>Both methods return or keep internal type <code>"integer"</code> more
+consistently now.  Also, <code>as.POSIXct({})</code> is internally integer.
+</p>
+</li>
+<li> <p><code>duplicated()</code>, <code>unique()</code>, and <code>anyDuplicated()</code>
+now also work for class <code>expression</code> vectors.
+</p>
+</li>
+<li><p> New function <code>use()</code> to use packages in R scripts with
+full control over what gets added to the search path.  (Actually
+already available since <span class="rlang"><b>R</b></span> 4.4.0.)
+</p>
+</li>
+<li><p> New connection type <code>zstdfile</code> for files compressed by
+<code>zstd</code> if <span class="rlang"><b>R</b></span> was built with such support.  <code>file()</code>
+and <code>gzfile()</code> can automagically read such files.
+</p>
+</li>
+<li> <p><code>memCompress()</code> and <code>memDecompress()</code> have options
+to use <code>zstd</code> compression if <span class="rlang"><b>R</b></span> was built with support
+for it.
+</p>
+</li>
+<li><p> There is some support for <code>zstd</code> compression of
+tarballs in <code>tar()</code> and <code>untar()</code>.  (This depends on OS
+support of <code>libzstd</code> or by <code>tar</code>.)
+</p>
+</li>
+<li> <p><code>print(summary(&lt;numbers&gt;))</code> gets new optional argument
+<code>zdigits</code> to allow more flexible and consistent (double)
+rounding.  The current default <code>zdigits = 4L</code> is somewhat
+experimental.  Specifying both <code>digits = *, zdigits = *</code> allows
+behaviour independent of the global <code>digits</code> option.
+</p>
+</li>
+<li><p> The <code>format()</code> method for <code>"difftime"</code> objects gets a
+new back compatible option <code>with.units</code>.
+</p>
+</li>
+<li><p> A <code>summary()</code> method for <code>"difftime"</code> objects which
+prints nicely, similar to those for <code>"Date"</code> and <code>"POSIXct"</code>.
+</p>
+</li>
+<li> <p><code>unique()</code>'s default method now also deals with
+<code>"difftime"</code> objects.
+</p>
+</li>
+<li> <p><code>optimize(f, *)</code> when <code>f(x)</code> is not finite says
+more about the value in its <code>warning</code> message.  It no longer
+replaces <code>-Inf</code> by the largest <em>positive</em> finite number.
+</p>
+</li>
+<li><p> The documentation of <code>gamma()</code> and <code>is.numeric()</code>
+is more specific, thanks to the contributors of <a href="https://bugs.R-project.org/show_bug.cgi?id=18677">PR#18677</a>.
+</p>
+</li>
+<li><p> New dataset <code>gait</code> thanks to Heather Turner and
+Ella Kaye, used in examples.
+</p>
+</li>
+<li><p> New datasets <code>penguins</code> and <code>penguins_raw</code> thanks to
+Ella Kaye, Heather Turner, and Kristen Gorman.
+</p>
+</li>
+<li> <p><code>isSymmetric(&lt;matrix&gt;)</code> gains a new option <code>trans = "C"</code>;
+when set to non-default, it tests for &ldquo;simple&rdquo; symmetry of
+complex matrices.
+</p>
+</li>
+<li> <p><code>model.frame()</code> produces more informative error messages
+in some cases when variables in the formula are not found, thanks to
+Ben Bolker's <a href="https://bugs.R-project.org/show_bug.cgi?id=18860">PR#18860</a>.
+</p>
+</li>
+<li> <p><code>selectMethod(f, ..)</code> now keeps the function name if the
+function belongs to a group generic and the method is for the
+generic.
+</p>
+</li></ul>
+
+
+
+
+<h4>BLAS and LAPACK</h4>
+
+
+<ul>
+<li><p> The bundled BLAS and LAPACK sources have been updated to
+those shipped as part of January 2025's LAPACK 3.12.1.
+</p>
+</li>
+<li><p> It is intended that this will be the last update to BLAS and
+LAPACK in the <span class="rlang"><b>R</b></span> sources.  Those building <span class="rlang"><b>R</b></span> from source are
+encouraged to use external BLAS and LAPACK and this will be required in
+future.
+</p>
+</li>
+<li><p> This update was mainly bug fixes but contained a barely
+documented major change.  The set of BLAS routines had been
+unchanged since 1988, so throughout <span class="rlang"><b>R</b></span>'s history.  This update
+introduced new BLAS routines <code>dgemmtr</code> and <code>zgemmtr</code>
+which are now used by LAPACK routines.  This means that BLAS
+implementations are no longer interchangeable.
+</p>
+</li>
+<li><p> To work around this, <span class="rlang"><b>R</b></span> can be configured with option
+<span class="option">--with-2025blas</span> which arranges for the 2025 BLAS
+additions to be compiled into <code>libRlapack</code> (the internal
+LAPACK, not built if an external LAPACK is used).
+</p>
+<p>This option allows the continuation of the practice of swapping
+the BLAS in use by symlinking &lsquo;<span class="file">lib/libRblas.*</span>&rsquo;.  It has
+the disadvantage of using the reference BLAS version of the 2025
+routines whereas an enhanced BLAS might have an optimized version
+(OpenBLAS does as from version 0.3.29).
+</p>
+</li>
+<li><p> Windows builds currently use the internal LAPACK and by
+default the internal BLAS: notes on how to swap the latter
+<em>via</em> &lsquo;<span class="file">Rblas.dll</span>&rsquo; are in file
+&lsquo;<span class="file">src/extra/blas/Makefile.win</span>&rsquo;.
+</p>
+</li></ul>
+
+
+
+
+<h4>Installation on a Unix-Alike</h4>
+
+
+<ul>
+<li><p> A C23 compiler (if available) is now selected by default for
+compilation of <span class="rlang"><b>R</b></span> and packages.  <span class="rlang"><b>R</b></span> builds can opt out <em>via</em> the
+<code>configure</code> flag <span class="option">--without-C23</span>, unless the
+specified or default (usually <code>gcc</code>) compiler defaults to C23:
+<code>gcc</code> 15 does.
+</p>
+
+
+
+
+<p>A C23 compiler is known to be selected with
+<code>gcc</code> 13&ndash;15,
+LLVM <code>clang</code> 18&ndash;20 (and 15 should),
+Apple <code>clang</code> 15&ndash;17 and
+Intel 2024.2&ndash;2025.0 (and 2022.2 should).
+</p>
+<p>Current binary distributions on macOS use Apple
+<code>clang</code> 14 and so do not use C23.
+</p>
+</li>
+<li><p> The minimum <code>autoconf</code> requirement for a maintainer
+build has been increased to <code>autoconf</code> 2.72.
+</p>
+</li>
+<li><p> Building the HTML and Info versions of the R manuals now
+requires <code>texi2any</code> from Texinfo 6.1 or later.
+</p>
+</li>
+<li><p> Failures in building the manuals under &lsquo;<span class="file">doc</span>&rsquo; now abort
+the installation, removing any file which caused the failure.
+</p>
+</li>
+<li><p> Control of symbol visibility is now supported on macOS (the
+previous check only worked on ELF platforms).
+</p>
+</li>
+<li><p> There is now support for installing the debug symbols for
+recommended packages on macOS: see &lsquo;<span class="samp">&#8288;REC_INSTALL_OPT&#8288;</span>&rsquo; in file
+&lsquo;<span class="file">config.site</span>&rsquo;.
+</p>
+</li>
+<li> <p><code>configure</code> is now able to find an external
+<code>libintl</code> on macOS (the code from an older GNU gettext
+distribution failed to try linking with the macOS Core Foundation
+framework).
+</p>
+</li></ul>
+
+
+
+
+<h4>Installation on Windows</h4>
+
+
+<ul>
+<li><p> Both building <span class="rlang"><b>R</b></span> and installing packages use the C compiler
+in C23 mode.
+</p>
+</li>
+<li><p> R on Windows by default uses <code>pkg-config</code> for linking against
+external libraries.  This makes it easier to test R and packages with
+alternative toolchains (such as from Msys2, e.g., testing with LLVM
+and possibly with sanitizers). It also allows more significant Rtools
+updates within a single R minor release.
+</p>
+</li>
+<li><p> The installer scripts for Windows have been tailored to
+Rtools45, an update of the Rtools44 toolchain.  It is
+based on GCC 14.  The experimental support for 64-bit ARM
+(<code>aarch64</code>) CPUs is based on LLVM 19.  R-devel and <span class="rlang"><b>R</b></span>
+4.5.x are no longer maintained to be buildable using
+Rtools44 and it is advised to switch to Rtools45.
+</p>
+</li></ul>
+
+
+
+
+<h4>Deprecated and Defunct</h4>
+
+
+<ul>
+<li> <p><code>is.R()</code> is defunct.  Environment variable
+<span class="env">_R_DEPRECATED_IS_R_</span> no longer has any effect.
+</p>
+</li>
+<li><p> Deprecated (for more than 9 years!) functions
+<code>linearizeMlist</code>, <code>listFromMlist</code>, and <code>showMlist</code> and
+the <code>"MethodsList"</code> class for S4 method handling were removed
+from package <span class="pkg">methods</span>.
+Deprecated functions <code>balanceMethodsList</code>, <code>emptyMethodsList</code>,
+<code>insertMethod</code>, <code>makeMethodsList</code>,
+<code>mergeMethods</code>, <code>MethodsList</code>, <code>MethodsListSelect</code>, and
+<code>SignatureMethod</code> were made defunct, as were the
+<code>"MethodsList"</code> branches of functions <code>assignMethodsMetaData</code>,
+<code>finalDefaultMethod</code>, and <code>MethodAddCoerce</code>.
+</p>
+</li>
+<li> <p><code>getMethods(*, table = TRUE)</code> is deprecated.
+</p>
+</li>
+<li><p> Building with the bundled (and old) version of
+<code>libintl</code> is deprecated and now gives a <code>configure</code>
+warning.  This should be selected only if neither the OS's
+<code>libc</code> (as on GNU Linux) nor an external <code>libintl</code>
+library provide suitable functions.
+</p>
+<p>Instead install <code>libintl</code> from a recent version of GNU
+gettext (available for macOS) or use <code>configure</code> option
+<span class="option">--disable-nls</span>.
+</p>
+<p>The ability to use the bundled version may be removed as soon as
+<span class="rlang"><b>R</b></span> 4.5.1.
+</p>
+</li>
+<li><p> The deprecated <code>xfig()</code> graphics device has been removed.
+</p>
+</li></ul>
+
+
+
+
+<h4>Package Installation</h4>
+
+
+<ul>
+<li><p> Packages are now installed using C23 where supported by the
+OS and <span class="rlang"><b>R</b></span> build.
+</p>
+<p>Packages using <span class="rlang"><b>R</b></span>'s compiler settings can ask <strong>not</strong> to use C23
+<em>via</em> including <code>USE_C17</code> in <code>SystemRequirements</code>
+or can be installed by <code>R CMD INSTALL --use-C17</code>.
+(Some packages ignore these settings in their <code>configure</code>
+script or when compiling in sub-directories of &lsquo;<span class="file">src</span>&rsquo;, as
+will those using a &lsquo;<span class="file">src/Makefile</span>&rsquo;.)
+</p>
+</li>
+<li><p> Source installs now report the package version in the log.
+</p>
+</li>
+<li><p> There is preliminary support for C++26 with GCC <code class="reqn">&gt;=</code> 14, Apple
+<code>clang++</code> <code class="reqn">&gt;=</code> 16 and LLVM <code>clang++</code> <code class="reqn">&gt;=</code> 17.
+</p>
+</li></ul>
+
+
+
+
+<h4>C-Level Facilities</h4>
+
+
+<ul>
+<li><p> The non-API and hidden entry points <code>Rf_setIVector</code>,
+<code>Rf_setRVector</code> and <code>Rf_setSVector</code> have been removed.
+</p>
+</li>
+<li><p> The internal code for changing the parent of an environment
+now signals an error if the new parent is not an environment or if
+the change would create a cycle in the parent chain.
+</p>
+</li>
+<li> <p><code>SET_TYPEOF</code> now signals an error unless the old and
+new types have compatible memory structure and content. Use of
+<code>SET_TYPE</code> in package C code should be avoided and may be
+deprecated in the near future. It is better to allocate an object
+of the desired type in the first place.
+</p>
+</li>
+<li><p> The set of LAPACK (double and complex) routines declared in
+the headers &lsquo;<span class="file">R_ext/Lapack.h</span>&rsquo; and &lsquo;<span class="file">R_ext/Applic.h</span>&rsquo; has
+been extended, mostly to routines actually in use by packages.
+</p>
+</li>
+<li><p> Memory allocation messages now use the (non-SI notation)
+<code>"Mb"</code>, <code>"Gb"</code> , ..., and <code>"Mbytes"</code> strings as
+<em>arguments</em> instead of as part of the (translatable format)
+string.  This is one step for <a href="https://bugs.R-project.org/show_bug.cgi?id=18297">PR#18297</a>; from Henrik Bengtsson.
+</p>
+</li>
+<li><p> Header &lsquo;<span class="file">R_ext/Constants.h</span>&rsquo; (included by &lsquo;<span class="file">R.h</span>&rsquo;) now
+always includes header &lsquo;<span class="file">float.h</span>&rsquo; or &lsquo;<span class="file">cfloat</span>&rsquo; for
+constants such as <code>DBL_MAX</code>.
+</p>
+</li>
+<li><p> Strict R headers are now the default.  This removes the
+legacy definitions of <code>PI</code>, <code>Calloc</code>, <code>Realloc</code> and
+<code>Free</code>: use <code>M_PI</code>, <code>R_Calloc</code>, <code>R_Realloc</code> or
+<code>R_Free</code> instead.
+</p>
+</li>
+<li><p> The deprecated and seemingly never-used S-compatibility
+macros <code>F77_COM</code> and <code>F77_COMDECL</code> have been removed
+from header &lsquo;<span class="file">R_ext/RS.h</span>&rsquo;.
+</p>
+</li>
+<li><p> The <code>enum</code> <code>Rboolean</code> defined in header
+&lsquo;<span class="file">R_ext/Boolean.h</span>&rsquo; now has a fixed underlying type of
+<code>int</code> on platforms whose C compiler supports this.
+</p>
+<p>This is a C23 feature (taken from C++11) and also supported in all
+C standards by some versions of <code>clang</code> (from LLVM and
+Apple) and (with a warning when using <span class="option">-pedantic</span>) by GCC
+when in C17 mode.
+</p>
+<p>A fair amount of code has assumed this: it may be changed to a
+smaller type in future.  In particular, as standard compilers do
+not check the validity of assignment to an <code>enum</code>, it has been
+possible to assign <code>NA_INTEGER</code> to an <code>Rboolean</code>
+variable, coerce it to <code>int</code> and recover the value.
+
+
+
+
+</p>
+<p>If there were a platform which used an underlying type of a
+different size this would be an <abbr>ABI</abbr>-breaking change (but we are
+unaware of any such platform).
+</p>
+</li>
+<li><p> Header &lsquo;<span class="file">R_ext/Boolean.h</span>&rsquo; now ensures that a <code>bool</code>
+type is available either as a keyword (C23 and C++) or by
+including the C99 header &lsquo;<span class="file">stdbool.h</span>&rsquo;.  This is being used
+internally in <span class="rlang"><b>R</b></span> to replace <code>Rboolean</code> by <code>bool</code>.
+</p>
+</li>
+<li><p> There are new functions <code>asRboolean</code> and
+<code>asBool</code>, variants of <code>asLogical</code> more suited to
+converting logical arguments to <code>Rboolean</code> or to
+<code>bool</code>. They require a length-one input and throw an error if
+that evaluates to <code>NA</code>.
+</p>
+</li>
+<li><p> Header &lsquo;<span class="file">R_exts/Error.h</span>&rsquo; now ensures that
+<code>Rf_error</code> and similar are given a <code>noreturn</code>
+attribute when used from C++ under all compilers.
+</p>
+</li>
+<li><p> Header &lsquo;<span class="file">R_exts/Utils.h</span>&rsquo; no longer contains a
+declaration for <code>F77_SUB(interv)</code>.  This is intended to be
+called from Fortran and was wrongly declared: <code>LOGICAL</code> in
+Fortran corresponds to <code>int *</code> not <code>Rboolean *</code>.
+</p>
+</li>
+<li><p> Defining <code>R_INCLUDE_BOOLEAN_H</code> to <code>0</code> before
+including headers &lsquo;<span class="file">R.h</span>&rsquo; or &lsquo;<span class="file">Rinternals.h</span>&rsquo; (or any other
+header which includes &lsquo;<span class="file">R_ext/Boolean.h</span>&rsquo;) stops the inclusion
+of header <code>R_ext/Boolean.h</code> which &lsquo;defines&rsquo; constants
+<code>TRUE</code>, <code>FALSE</code>, <code>true</code>, <code>false</code> and the type
+<code>bool</code> which some package maintainers wish to avoid.
+</p>
+<p>Note that the last three are keywords in C23 and C++11 so cannot be
+avoided entirely.  However, with commonly-used compilers they can be
+masked by a macro of the same name, often with a warning.
+</p>
+</li></ul>
+
+
+
+
+<h4>C-Level API</h4>
+
+
+<ul>
+<li><p> The &lsquo;Writing R Extensions&rsquo; Texinfo source now
+contains very experimental annotations for more clearly
+identifying the API status of C entry points. These annotations
+are used to produce indices for API, experimental API, and
+embedded API entry points in the rendered versions.  This is very
+preliminary and may be dropped if a better approach emerges.
+</p>
+<p>Also for Fortran-callable entry points which are part of the API.
+</p>
+</li>
+<li> <p>&lsquo;Writing R Extensions&rsquo; has a new section
+&lsquo;Moving into C API compliance&rsquo; to help package authors move
+away from using non-API endpoints. This section will continue to
+be updated as work on clarifying and tightening the C API
+continues.
+</p>
+</li>
+<li><p> New API function <code>R_mkClosure</code>. This checks that its
+arguments are valid and should be used instead of
+<code>allocSExp(CLOSXP</code> followed by <code>SET_FORMALS</code>,
+<code>SET_BODY</code>, and <code>SET_CLOENV</code>.
+</p>
+</li>
+<li><p> New API functions <code>R_ClosureFormals</code>,
+<code>R_ClosureBody</code>, and <code>R_ClosureEnv</code> for extracting
+closure components.  The existing functions <code>R_ClosureExpr</code>
+and <code>R_BytecodeExpr</code> have also been added to the API.
+</p>
+</li>
+<li><p> New API function <code>R_ParentEnv</code> corresponding to <span class="rlang"><b>R</b></span>'s
+<code>parent.env()</code>.
+</p>
+</li>
+<li><p> Further non-API entry points have been added to those reported
+by <code>R CMD check</code>: <code>COMPLEX0</code>, <code>ddfind</code>,
+<code>DDVAL</code>, <code>ENSURE_NAMEDMAX</code>, <code>ENVFLAGS</code>,
+<code>FRAME</code>, <code>HASHTAB</code>, <code>INTERNAL</code>, <code>IS_ASCII</code>,
+<code>IS_UTF8</code>, <code>LEVELS</code>, <code>NAMED</code>, <code>PRSEEN</code>,
+<code>RDEBUG</code>, <code>REAL0</code>, <code>Rf_findVarInFrame3</code>,
+<code>SET_BODY</code>, <code>SET_CLOENV</code>, <code>SET_FORMALS</code>,
+<code>SET_PRSEEN</code>, <code>SET_RDEBUG</code>, <code>STRING_PTR</code>,
+<code>SYMVALUE</code>, and <code>VECTOR_PTR</code>. Any declarations for these
+in public header files will be removed in the near future, and
+they will be hidden where possible.
+</p>
+</li>
+<li><p> Some <code>R CMD check</code> &lsquo;<span class="samp">&#8288;NOTE&#8288;</span>&rsquo;s on the use of
+non-API entry points have been upgraded to &lsquo;<span class="samp">&#8288;WARNING&#8288;</span>&rsquo;s in
+preparation for removing declarations and, where possible, hiding
+these entry points.
+</p>
+</li>
+<li><p> Additional non-API entry points have been added to those
+reported by <code>R CMD check</code>: <code>IS_LONG_VEC</code>,
+<code>PRCODE</code>, <code>PRENV</code>, <code>PRVALUE</code>, <code>R_nchar</code>,
+<code>Rf_NonNullStringMatch</code>, <code>R_shallow_duplicate_attr</code>,
+<code>Rf_StringBlank</code>, <code>SET_TYPEOF</code>, <code>TRUELENGTH</code>,
+<code>XLENGTH_EX</code>, and <code>XTRUELENGTH</code>.
+</p>
+</li>
+<li><p> Enable defining <span class="env">R_NO_REMAP_RMATH</span> and calling
+<code>Rf_*()</code> as has been documented in
+&lsquo;Writing R Extensions&rsquo; for a while, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18800">PR#18800</a>
+thanks to Mikael Jagan and Suharto Anggono.
+</p>
+</li>
+<li> <p><code>R_GetCurrentSrcref(skip)</code> now skips calls rather
+than <code>srcref</code>s, consistent with counting items in the
+<code>traceback()</code> display.  If <code>skip == NA_INTEGER</code>,
+it searches for the first <code>srcref</code>, starting at
+the current evaluation state and proceeding through the
+call stack; otherwise, it returns the <code>srcref</code>
+of the requested entry from the call stack.
+</p>
+</li></ul>
+
+
+
+
+<h4>Utilities</h4>
+
+
+<ul>
+<li> <p><code>R CMD INSTALL</code> (and hence <code>check</code>) now
+compile C++ code with <code>-DR_NO_REMAP</code>.
+</p>
+<p>&lsquo;Writing R Extensions&rsquo; has been revised to describe the remapped
+entry points, for with the <code>Rf_</code> prefix remains optional when
+used from C code (but is recommended for new C code).
+</p>
+</li>
+<li> <p><code>R CMD check --as-cran</code> notes bad parts in the
+&lsquo;<span class="file">DESCRIPTION</span>&rsquo; file's URL fields.
+</p>
+</li>
+<li> <p><code>R CMD check</code> now reports more warnings on
+long-deprecated/obsolete Fortran features reported by
+<code>gfortran -Wall</code>.  For hints on how to modernize these,
+see
+<a href="https://fortranwiki.org/fortran/show/Modernizing+Old+Fortran">https://fortranwiki.org/fortran/show/Modernizing+Old+Fortran</a>.
+</p>
+</li>
+<li><p> Since almost all supported <span class="rlang"><b>R</b></span> versions now use UTF-8,
+<code>R CMD check</code> no longer by default reports on marked
+UTF-8 or Latin-1 strings in character data.  Set environment
+variable <span class="env">_R_CHECK_PACKAGE_DATASETS_SUPPRESS_NOTES_</span> to a
+false value for the previous behaviour.
+</p>
+</li>
+<li> <p><code>tools::checkDocFiles()</code> notes more cases of
+usage documentation without corresponding <code style="white-space: pre;">&#8288;\alias&#8288;</code>.
+</p>
+</li>
+<li> <p><code>R CMD check</code> with a true value for environment variable
+<span class="env">_R_CHECK_BASHISMS_</span> checks more thoroughly, including for
+<code>bash</code> scripts and bashisms in components of
+<code>autoconf</code>-generated <code>configure</code> scripts.
+</p>
+</li>
+<li> <p><code>R CMD check</code> gains option <span class="option">--run-demo</span> to
+check demo scripts analogously to tests.  This includes a check
+for undeclared package dependencies: it can also be enabled
+separately by setting the environment variable
+<span class="env">_R_CHECK_PACKAGES_USED_IN_DEMO_</span> to a true value
+(as done by <code>R CMD check --as-cran</code>).
+</p>
+</li>
+<li> <p><code>R CMD build</code> now supports <span class="option">--compression=zstd</span>
+on platforms with sufficient support for <code>zstd</code>.
+</p>
+</li>
+<li> <p><code>tools::texi2pdf(..., texinputs=<var>paths</var>)</code> now
+<em>pre</em>pends the specified <var>paths</var> to <span class="env">TEXINPUTS</span>.
+When building <span class="rlang"><b>R</b></span> itself (&lsquo;<span class="file">doc/NEWS.pdf</span>&rsquo; and base vignettes)
+or package manuals using <code>R CMD Rd2pdf</code>, it is ensured
+that this <span class="rlang"><b>R</b></span>'s &lsquo;<span class="file">Rd.sty</span>&rsquo; takes precedence over any other
+(incompatible) versions in default &ldquo;texmf trees&rdquo;.
+</p>
+</li>
+<li> <p><code>tools::Rd2latex()</code> no longer outputs an
+&lsquo;<span class="samp">&#8288;\inputencoding{utf8}&#8288;</span>&rsquo; line by default;
+such a declaration is obsolete since LaTeX 2018-04-01.
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li> <p><code>update_pkg_po()</code> now copies &lsquo;<span class="file">.mo</span>&rsquo; files to the
+<span class="pkg">translation</span> package even if a &lsquo;<span class="file">DESCRIPTION</span>&rsquo; file
+exists, thanks to Michael Chirico fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18694">PR#18694</a>.
+</p>
+</li>
+<li><p> Auto-generated <code>citation()</code> entries no longer include
+(additional) URLs in the &lsquo;<span class="samp">&#8288;note&#8288;</span>&rsquo; field (<a href="https://bugs.R-project.org/show_bug.cgi?id=18547">PR#18547</a>).
+</p>
+</li>
+<li> <p><code>as.data.frame.list()</code> gets a new option <code>new.names</code>
+and now preserves <code>NA</code> names, thus fixing the <code>format()</code>
+method for data frames, and also bug <a href="https://bugs.R-project.org/show_bug.cgi?id=18745">PR#18745</a>.
+Relatedly, the <code>format()</code> method gets an option <code>cut.names</code>.
+</p>
+</li>
+<li> <p><code>stem()</code> formats correctly also in cases where rounding
+up, e.g., from 9.96 to 10 needs more digits; thanks to Ella
+      Kaye and Kelly Bodwin, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=8934">PR#8934</a> during &lsquo;R
+      Dev Day&rsquo; at useR!2024.
+</p>
+<p>Additionally, <code>stem(x)</code> now works normally also when
+<code>length(x) == 1</code>.
+</p>
+</li>
+<li> <p><span class="pkg">tools</span>' <code>toTitleCase()</code> now works better, fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18674">PR#18674</a>, thanks to Shannon Pileggi, Sarah Zeller,
+Reiko Okamoto, and Hugo Gruson's &lsquo;R Dev Day&rsquo;
+effort.
+</p>
+</li>
+<li><p> Printing matrices (typically with many rows and or columns)
+now also omits columns when desirable according to option
+<code>max.print</code>, or argument <code>max</code>, respectively.
+This is primarily the work of Lorena Abad,
+Ekaterina Akimova, Hanne Oberman, Abhishek Ulayil,
+and Lionel Henry at the &lsquo;R Dev Day&rsquo;, thus fixing
+<a href="https://bugs.R-project.org/show_bug.cgi?id=15027">PR#15027</a>.
+</p>
+</li>
+<li> <p><code>Sys.setLanguage()</code> now warns about <em>some</em>
+failures to change the language.
+</p>
+</li>
+<li><p> Printing <code>ls.str()</code> now shows <code>"&lt;missing&gt;"</code> even when
+<span class="rlang"><b>R</b></span>'s language setting is not English.
+</p>
+</li>
+<li> <p><code>xyTable()</code> now handles and reports <code>NA</code>s
+fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18654">PR#18654</a>.
+Thanks to Heather Turner and Zhian Kamvar for report and patch.
+</p>
+</li>
+<li> <p><code>as(*, "raw")</code> now works as documented, thanks to Mikael
+      Jagan's <a href="https://bugs.R-project.org/show_bug.cgi?id=18795">PR#18795</a>.
+</p>
+</li>
+<li><p> Informational messages of e.g., <code>print(1:1e4, max=1000)</code>,
+now correctly mention <code>max</code> in addition to
+<code>getOption("max.print")</code>.
+</p>
+</li>
+<li> <p><code>rowSums(A, dims = dd)</code>, <code>colMeans(..)</code>, etc, give a
+more helpful error message when <code>dd</code> is not of length one,
+thanks to Michael Chirico's <a href="https://bugs.R-project.org/show_bug.cgi?id=18811">PR#18811</a>.
+</p>
+</li>
+<li> <p><code>seq.Date()</code> no longer explicitly coerces results from
+integer to double, analogously with <code>seq.default()</code>,
+<code>seq.int()</code> and <code>seq.POSIXt()</code>, resolving a <em>modified</em>
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18782">PR#18782</a>.
+</p>
+</li>
+<li> <p><code>axisTicks(usr, ...)</code> documentation clarification for
+<code>log = TRUE</code>, fixing bug <a href="https://bugs.R-project.org/show_bug.cgi?id=18821">PR#18821</a> thanks to Duncan Murdoch.
+</p>
+</li>
+<li> <p><code>debug()</code> and <code>debugonce(fun)</code> now also accept a
+string <code>fun</code> when it names an S4 generic, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18822">PR#18822</a>
+thanks to Mikael Jagan.
+</p>
+</li>
+<li> <p><code>debugonce(&lt;S4-simple-body&gt;, signature=*)</code> now works
+correctly when &ldquo;called twice&rdquo;, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18824">PR#18824</a> thanks to
+Mikael Jagan.
+</p>
+</li>
+<li> <p><code>format(dtime, digits=* / format=*)</code> is more consistent
+when the <code>POSIXt</code> date-time object <code>dtime</code> has fractional
+(non integer) seconds.  Fixes <a href="https://bugs.R-project.org/show_bug.cgi?id=17350">PR#17350</a>, thanks to new contributions
+by LatinR's &lsquo;R Dev Day&rsquo; participants, Heather
+      Turner and Dirk Eddelbuettel; also fixes more cases, notably
+when <code>format</code> contains &lsquo;<span class="samp">&#8288;%OS&lt;nodigit&gt;&#8288;</span>&rsquo;.
+</p>
+</li>
+<li> <p><code>options(scipen = NULL)</code> and other invalid values now
+signal an error instead of invalidating ops relying on a finite
+integer value.  Values outside the range -9 .. 9999 are now warned
+about and set to a boundary or to the default <code>0</code>, e.g., in
+case of an <code>NA</code>.  This also fixes <a href="https://bugs.R-project.org/show_bug.cgi?id=16322">PR#16322</a>.
+</p>
+</li>
+<li> <p><code>cbind()</code> could segfault with <code>NULL</code> inputs.
+(Seen when <span class="rlang"><b>R</b></span> was built with <code>gcc-14</code>, <abbr>LTO</abbr> and C99
+inlining semantics.)
+</p>
+</li>
+<li><p> Fix segfault on <code>quartz()</code> from <code>grid.glyph()</code>
+call with <code>glyphInfo()</code> that describes non-existent font
+(<a href="https://bugs.R-project.org/show_bug.cgi?id=18784">PR#18784</a>).  Thanks to Tomek Gieorgijewski.
+</p>
+</li>
+<li> <p><code>format()</code> etc, using <code>decimal.mark = s</code>, by default
+getting <code>s &lt;- getOption("OutDec")</code>, signals a warning (to become
+an error in the future) when <code>s</code> is not a string with exactly
+one character.
+</p>
+</li>
+<li><p> When <code>s &lt;- getOption("OutDec")</code> is not a string of one
+character, a warning is signalled now whenever it is used in internal
+C code, notably when calling the default methods of <code>format()</code>.
+</p>
+</li>
+<li> <p><code>pwilcox()</code> and <code>qwilcox()</code> now check for user
+interrupt less frequently.
+</p>
+</li>
+<li> <p><code>summary(&lt;stl&gt;)</code> (which prints directly) finally gets the
+same <code>digits</code> default as the formatting printing of default
+<code>summary()</code> method results, and it is documented explicitly.
+</p>
+</li>
+<li> <p><code>options(show.error.locations = TRUE)</code> once
+again shows the most recent known location when an
+error is reported.  Setting its value to <code>"bottom"</code>
+is no longer supported.  Numerical values are converted
+to logical.
+</p>
+</li>
+<li><p> C API function <code>R_GetCurrentSrcref(skip)</code> now
+returns <code>srcref</code> entries correctly.  (Note that there
+is also a change to the interpretation of <code>skip</code>;
+see the C-Level API entry above.)
+</p>
+</li>
+<li> <p><code>tools::Rd2latex()</code> now removes leading and trailing
+spaces from <code style="white-space: pre;">&#8288;\alias&#8288;</code> entries as documented, fixing indexing
+and linking hiccups in some PDF manuals.
+</p>
+</li>
+<li> <p><code>R CMD Rd2pdf</code> can now render the package manual from
+a <span class="option">--latex</span> installation also when the help contains figures.
+</p>
+</li>
+<li><p> The argument of <code>as.environment()</code> is now named <code>x</code>,
+not <code>object</code>, as was always documented and shown when
+printing it; thanks to Gael Millot's <a href="https://bugs.R-project.org/show_bug.cgi?id=18849">PR#18849</a>.
+</p>
+</li>
+<li><p> When <code>R CMD check</code> aims at getting the time+date from a
+world clock, it is more robust against unexpected non-error results,
+thanks to Michael Chirico's <a href="https://bugs.R-project.org/show_bug.cgi?id=18852">PR#18852</a>.
+</p>
+</li>
+<li><p> The <code>tools::parseLatex()</code> parser made several parsing
+errors (<a href="https://bugs.R-project.org/show_bug.cgi?id=18855">PR#18855</a>).
+</p>
+</li>
+<li><p> Error messages produced by <code>tools::parseLatex()</code> are
+now more readable (<a href="https://bugs.R-project.org/show_bug.cgi?id=18855">PR#18855</a>).
+</p>
+</li>
+<li> <p><code>R CMD build &lt;pkg&gt;</code> excludes more file patterns
+when it tars the &lt;pkg&gt; directory, fixing both <a href="https://bugs.R-project.org/show_bug.cgi?id=18432">PR#18432</a> and
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18434">PR#18434</a>, for <code>vim</code> and <code>GNU Global</code>
+<code>emacs</code> users, thanks to Dirk Eddelbuettel's patch.
+</p>
+</li>
+<li> <p><code>quantile()</code>'s default method gets an option <code>fuzz</code>
+to protect against floating point inaccuracy before rounding, thus
+fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=15811">PR#15811</a> and, en passant, <a href="https://bugs.R-project.org/show_bug.cgi?id=17683">PR#17683</a>.
+</p>
+</li>
+<li><p> Printing arrays now also omits columns, rows and slices when
+desirable according to option <code>max.print</code>, or argument
+<code>max</code>, respectively, addressing most of the remaining part of
+<a href="https://bugs.R-project.org/show_bug.cgi?id=15027">PR#15027</a>, thanks to Sherry Zhang's patch.
+</p>
+</li>
+<li> <p><code>drop.terms(y ~ w, 1)</code> and similar now work, thanks to
+Benjamin Sommer's report in <a href="https://bugs.R-project.org/show_bug.cgi?id=18861">PR#18861</a> and collaboration with
+Heather Turner improving <code>reformulate()</code>.
+</p>
+</li>
+<li><p> Many arguments which should be length-1 logical are checked
+more thoroughly.  The most commonly seen errors are in
+<code>unlink(, recursive)</code>, <code>tempdir()</code> and the <code>na.rm</code>
+arguments of <code>max()</code>, <code>min()</code>, <code>sum()</code>, ....
+</p>
+<p><code>grep()</code>, <code>strsplit()</code> and similar took
+non-<code>TRUE</code>/<code>FALSE</code>
+values of their logical arguments as <code>FALSE</code>, but these were
+almost always mismatches to unnamed arguments and are now reported
+as <code>NA</code>.
+</p>
+</li>
+<li> <p><code>vignette("reshape")</code> is now also available on Windows.
+</p>
+</li>
+<li> <p><code>trace(coerce, ..)</code> now works correctly, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18823">PR#18823</a>
+thanks to Mikael Jagan.
+</p>
+</li>
+<li> <p><code>R CMD check</code> now also reports bad symbols in
+package shared objects linked in from local static libraries
+(<a href="https://bugs.R-project.org/show_bug.cgi?id=18789">PR#18789</a>).
+</p>
+</li>
+<li> <p><code>factanal()</code> now works correctly also, e.g., for
+<span class="pkg">GPArotation</span>, <code>oblimin()</code> rotations, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18417">PR#18417</a>,
+thanks to Coen Bernaards and others.
+</p>
+</li>
+<li><p> Setting <code>attributes</code> on primitive functions is
+deprecated now and already an error in the development version of <span class="rlang"><b>R</b></span>.
+Changing the <code>environment</code> of a primitive does no longer happen
+and signals a warning.
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.4.3</h3>
+
+
+
+<h4>Installation</h4>
+
+
+<ul>
+<li> <p><span class="rlang"><b>R</b></span> can be installed using C23 (for example with
+<span class="option">-std=gnu23</span> or <span class="option">-std=gnu2x</span>) with recent compilers
+including <code>gcc</code> 12&ndash;14, Apple <code>clang</code> 15&ndash;16, LLVM
+<code>clang</code> 17&ndash;20 and Intel <code>icx</code> 2024.2.
+</p>
+<p>It can be installed with the upcoming (at the time of writing)
+<code>gcc</code> 15, which defaults to C23.
+</p>
+</li></ul>
+
+
+
+
+<h4>C-Level Facilities</h4>
+
+
+<ul>
+<li><p> The functions <code>R_strtod</code> and <code>R_atof</code> now allow
+hexadecimal constants without an exponent, for compatibility with
+their C99 versions (<a href="https://bugs.R-project.org/show_bug.cgi?id=18805">PR#18805</a>).
+</p>
+</li></ul>
+
+
+
+
+<h4>Utilities</h4>
+
+
+<ul>
+<li> <p><code>R CMD build</code> and <code>R CMD check</code> now allow
+reference output for demo scripts (&lsquo;<span class="file">demo/<var>demo</var>.Rout.save</span>&rsquo;
+files) to be shipped with the package, as proposed by
+Torsten Hothorn in <a href="https://bugs.R-project.org/show_bug.cgi?id=18816">PR#18816</a>.
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li> <p><code>kappa(A, exact=TRUE)</code> for singular <code>A</code> returns
+<code>Inf</code> more generally, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18817">PR#18817</a> reported by
+Mikael Jagan.
+</p>
+</li>
+<li><p> Fixed URLs of the sun spots (<code>sunspot.month</code> etc) data
+sets and mention future changes due to recalibration.
+</p>
+</li>
+<li><p> The parser now accepts hexadecimal constants with a decimal
+point without an exponent (taken as <code>p0</code>) as documented in
+<code>?NumericConstants</code> (<a href="https://bugs.R-project.org/show_bug.cgi?id=18819">PR#18819</a>).
+</p>
+</li>
+<li> <p><code>rbind()</code> now works correctly when inputs include a raw
+vector and a logical, integer or double vector &ndash; previously the
+inclusion of the latter was garbled.
+</p>
+</li>
+<li> <p><code>smooth.spline()</code> checks validity of its arguments
+<code>df.offset</code> and <code>penalty</code>: it could segfault if they
+were <code>NULL</code>.
+</p>
+</li>
+<li> <p><code>isGeneric(&lt;primitive&gt;, fdef=*, getName=TRUE)</code> now also
+returns the name instead of just <code>TRUE</code>, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18829">PR#18829</a>
+reported by Mikael Jagan.
+</p>
+</li>
+<li> <p><code>isGeneric(fdef = print)</code> now works, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18369">PR#18369</a>
+thanks to Mikael Jagan.
+</p>
+</li>
+<li> <p><code>sort(x, method = "qsort")</code> made illegal accesses when
+<code>x</code> has length 0.
+</p>
+</li>
+<li> <p><code>dir.create()</code> is protected against being passed an
+empty string as its <code>path</code> argument.
+</p>
+</li>
+<li><p> Silent integer overflow could occur in the
+&lsquo;exact&rsquo; computations for <code>fisher.test()</code> for
+unrealistic inputs: this is now an error.
+</p>
+</li>
+<li><p> Some invalid C-level memory accesses are avoided for
+<code>loglin(, margin = NULL)</code>.
+</p>
+<p><code>loglin(, param = TRUE)</code> no longer gives an error in corner
+cases such as a one-dimensional input.
+</p>
+</li>
+<li> <p><code>dev.capabilities() $ events</code> now reports <code>"Idle"</code> if
+the device provides it, fixing <a href="https://bugs.R-project.org/show_bug.cgi?id=18836">PR#18836</a>, thanks to Trevor Davis.
+</p>
+</li>
+<li> <p><code>arima(.., seasonal = &lt;wrong-vector&gt;)</code> correctly errors
+now, ditto for <code>arima0()</code>, thanks to Norbert Kuder's report
+on the R-devel list.
+</p>
+</li>
+<li> <p><code>binomial(&lt;link&gt;)$linkinv(eta)</code> and <code>.. $mu.eta(eta)</code>
+now also work for <code>"logit"</code> link when <code>is.integer(eta)</code>.
+</p>
+</li>
+<li> <p><code>as.roman(x)</code> now should work platform independently,
+also for, e.g., <code>x = "IIIII"</code> (= V) and <code>x = "IIIIII"</code>
+(= VI).
+</p>
+</li>
+<li> <p><code>R CMD Rd2pdf</code> works again on an installed package
+directory containing LaTeX help (from option <span class="option">--latex</span>),
+thanks to a report by Peter Ruckdeschel.
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.4.2</h3>
+
+
+
+<h4>C-Level Facilities</h4>
+
+
+<ul>
+<li><p> The S-compatibility macros <code>F77_COM</code> and
+<code>F77_COMDECL</code> defined in header &lsquo;<span class="file">R_ext/RS.h</span>&rsquo; are
+deprecated and will be removed shortly.  We could find no record
+of their use.
+</p>
+</li></ul>
+
+
+
+
+<h4>Bug Fixes</h4>
+
+
+<ul>
+<li> <p>Mathlib function <code>lgammacor(x)</code> no longer warns about
+underflow to zero for large <code>x</code>.
+</p>
+</li>
+<li><p> Text widths and heights were incorrectly reported by the
+Quartz device if the drawing context didn't exist yet (typically
+when drawing off-screen to a window that is yet to appear, see
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18591">PR#18591</a>).
+</p>
+</li>
+<li><p> The Quartz device could segfault in cases where paths with
+spaces are used in the new glyph drawing API.
+Thanks to Tomek Gieorgijewski (<a href="https://bugs.R-project.org/show_bug.cgi?id=18758">PR#18758</a>).
+</p>
+</li>
+<li><p> On macOS in R CRAN builds, it is again possible to read
+little-endian UTF-16 text with a <abbr>BOM</abbr> from a connection using
+<code>encoding="UTF-16"</code>.  Users building R from source should avoid
+using the system <code>libiconv</code> in macOS 14.1 and later.
+</p>
+</li>
+<li> <p><span class="pkg">methods</span>' internal <code>.requirePackage()</code> now re-enables
+primitive method dispatch when needed; thanks to Ivan Krylov
+for demystifying CRAN package check failures on the R-devel mailing
+list.
+</p>
+</li></ul>
+
+
+
+
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.4.1</h3>
+
+
+
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -46,7 +2840,7 @@ provides an alternative to the idiom of calling
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -61,7 +2855,7 @@ are no longer required to support these.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -110,11 +2904,11 @@ which declares an invalid <code>VignetteBuilder</code> in
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.4.0</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.4.0</h3>
 
 
 
-<h4>SIGNIFICANT USER-VISIBLE CHANGES</h4>
+<h4>Significant User-Visible Changes</h4>
 
 
 <ul>
@@ -136,7 +2930,7 @@ but should happen only sparingly.
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -148,7 +2942,7 @@ if you invoke (say) <code>confint(glmfit)</code>.  Further, the
 <code>"glm"</code> method for <code>profile()</code> and the <code>plot()</code>
 and <code>pairs()</code> methods for class <code>"profile"</code> have been
 copied from <span class="pkg">MASS</span> to <span class="pkg">stats</span>.  (<code>profile.nls()</code> and
-<code>plot.profile.nls()</code> were already in <code>stats</code>.)
+<code>plot.profile.nls()</code> were already in <span class="pkg">stats</span>.)
 </p>
 </li>
 <li><p> The <code>confint()</code> and <code>profile</code> methods for
@@ -472,7 +3266,7 @@ non-character version specifications.
 
 
 
-<h4>INSTALLATION</h4>
+<h4>Installation</h4>
 
 
 <ul>
@@ -486,7 +3280,7 @@ have changed, which may affect code that relies on exact messages.
 
 
 
-<h4>INSTALLATION on a UNIX-ALIKE</h4>
+<h4>Installation on a Unix-Alike</h4>
 
 
 <ul>
@@ -547,7 +3341,7 @@ standard for the C++ compiler (which on macOS is still C++98).
 
 
 
-<h4>INSTALLATION on macOS</h4>
+<h4>Installation on macOS</h4>
 
 
 <ul>
@@ -568,7 +3362,7 @@ introduced in LAPACK 3.10.0 (including for BLAS calls).
 
 
 
-<h4>INSTALLATION on WINDOWS</h4>
+<h4>Installation on Windows</h4>
 
 
 <ul>
@@ -593,7 +3387,7 @@ built using Rtools43 without changes.
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -679,7 +3473,7 @@ packages are not portable and may fail to install on some platforms.
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -711,7 +3505,7 @@ character strings in <span class="rlang"><b>R</b></span> are limited to <code cl
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -774,7 +3568,7 @@ arguments <em>formally</em> in addition to just documenting it.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -784,7 +3578,7 @@ the search path.  More work needs to be done.
 </li>
 <li> <p><code>pairwise.t.test()</code> misbehaved when subgroups had 0 <abbr>DF</abbr>
 for variance, even with <code>pool.sd = TRUE</code>.  (<a href="https://bugs.R-project.org/show_bug.cgi?id=18594">PR#18594</a> by
-Jack Berry).
+Jack Berry.)
 </p>
 </li>
 <li><p> Probability distribution functions <code>[dpq]&lt;distrib&gt;(x, *)</code>,
@@ -1041,11 +3835,11 @@ no longer ignores failures from checking vignettes.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.3.3</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.3.3</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -1057,7 +3851,7 @@ no longer ignores failures from checking vignettes.
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -1070,7 +3864,7 @@ earlier versions of <span class="rlang"><b>R</b></span>.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -1181,11 +3975,11 @@ prevents R plots in the Quartz Cocoa device from updating on screen.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.3.2</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.3.2</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -1223,7 +4017,7 @@ if <code>compression</code> is specified: it continues to be ignored.
 
 
 
-<h4>INSTALLATION on a UNIX-ALIKE</h4>
+<h4>Installation on a Unix-Alike</h4>
 
 
 <ul>
@@ -1241,7 +4035,7 @@ or later).
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -1257,7 +4051,7 @@ from Fortran.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -1349,11 +4143,11 @@ about &ldquo;unnecessary braces&rdquo; from multi-line Rd results of
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.3.1</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.3.1</h3>
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -1382,7 +4176,7 @@ issues. To get the corrected prototypes, include
 
 
 
-<h4>INSTALLATION</h4>
+<h4>Installation</h4>
 
 
 <ul>
@@ -1399,7 +4193,7 @@ developers.  To run them use
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -1442,11 +4236,11 @@ Mikael Jagan's (<a href="https://bugs.R-project.org/show_bug.cgi?id=18541">PR#18
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.3.0</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.3.0</h3>
 
 
 
-<h4>SIGNIFICANT USER-VISIBLE CHANGES</h4>
+<h4>Significant User-Visible Changes</h4>
 
 
 <ul>
@@ -1463,7 +4257,7 @@ any effect.
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -1749,7 +4543,7 @@ frames, particularly useful for the list arrays created by
 
 
 
-<h4>DATES and TIMES</h4>
+<h4>Dates and Times</h4>
 
 
 <ul>
@@ -1842,7 +4636,7 @@ those currently available.
 
 
 
-<h4>GRAPHICS</h4>
+<h4>Graphics</h4>
 
 
 <ul>
@@ -1875,7 +4669,7 @@ been added to the <code>quartz()</code> device.
 
 
 
-<h4>INSTALLATION on a UNIX-ALIKE</h4>
+<h4>Installation on a Unix-Alike</h4>
 
 
 <ul>
@@ -1927,7 +4721,7 @@ nor <abbr>ABI</abbr>.
 
 
 
-<h4>INSTALLATION on WINDOWS</h4>
+<h4>Installation on Windows</h4>
 
 
 <ul>
@@ -1953,7 +4747,7 @@ consistent with Unix builds.)
 
 
 
-<h4>PACKAGE INSTALLATION</h4>
+<h4>Package Installation</h4>
 
 
 <ul>
@@ -2048,7 +4842,7 @@ on Windows.
 
 
 
-<h4>FORTRAN FLAGS</h4>
+<h4>FORTRAN Flags</h4>
 
 
 <ul>
@@ -2065,7 +4859,7 @@ arguments.)
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -2112,7 +4906,7 @@ explicitly.
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -2194,7 +4988,7 @@ for <code>.DollarNames()</code> and <code>.AtNames()</code>.
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -2212,7 +5006,7 @@ also happens in <code>R CMD check --as-cran</code>.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -2473,11 +5267,11 @@ on <a href="https://bugs.R-project.org/show_bug.cgi?id=18442">PR#18442</a> by Be
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.2.3</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.2.3</h3>
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -2497,7 +5291,7 @@ from present).
 
 
 
-<h4>PACKAGE INSTALLATION</h4>
+<h4>Package Installation</h4>
 
 
 <ul>
@@ -2509,7 +5303,7 @@ left at C++11 when it was changed to C++14 on Unix.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -2591,11 +5385,11 @@ C locale on systems where <code>iconv</code> does not support transliteration.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.2.2</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.2.2</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -2615,7 +5409,7 @@ proxies (<a href="https://bugs.R-project.org/show_bug.cgi?id=18379">PR#18379</a>
 </li>
 <li><p> (macOS) The run-time check for libraries from XQuartz for
 X11 and Tcl/Tk no longer uses <code>otool</code> from the Apple
-Developer Tools (PR#18400).
+Developer Tools (<a href="https://bugs.R-project.org/show_bug.cgi?id=18400">PR#18400</a>).
 </p>
 </li>
 <li><p> The LaTeX style for producing the PDF manuals, &lsquo;<span class="file">Rd.sty</span>&rsquo;,
@@ -2636,7 +5430,7 @@ bundle otherwise), fulfilling the wish of <a href="https://bugs.R-project.org/sh
 
 
 
-<h4>INSTALLATION on a UNIX-ALIKE</h4>
+<h4>Installation on a Unix-Alike</h4>
 
 
 <ul>
@@ -2658,7 +5452,7 @@ warnings) with LLVM <code>clang</code> 15.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -2724,7 +5518,7 @@ and <code>is.nan()</code> for <code>"POSIXlt"</code> date-time objects.
 
 
 
-<h4>BUG FIXES on Windows</h4>
+<h4>Bug Fixes (Windows)</h4>
 
 
 <ul>
@@ -2748,18 +5542,18 @@ console rows and columns given in &lsquo;<span class="file">Rconsole</span>&rsqu
 </li>
 <li> <p><code>Rterm</code> support for <code>Alt+xxx</code> sequences has been
 fixed to produce the corresponding character (only) once. This fixes
-pasting text with tilde on Italian keyboard (PR#18391).
+pasting text with tilde on Italian keyboard (<a href="https://bugs.R-project.org/show_bug.cgi?id=18391">PR#18391</a>).
 </p>
 </li></ul>
 
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.2.1</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.2.1</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -2779,7 +5573,7 @@ hardcoded failed their checks.
 
 
 
-<h4>INSTALLATION on a UNIX-ALIKE</h4>
+<h4>Installation on a Unix-Alike</h4>
 
 
 <ul>
@@ -2796,7 +5590,7 @@ patterned after the <code>AX_BLAS</code> macro from the Autoconf Archive.)
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -2816,7 +5610,7 @@ This provides a way to circumvent a problematic <code>tidy</code>.
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -2829,7 +5623,7 @@ This provides a way to circumvent a problematic <code>tidy</code>.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -2873,7 +5667,7 @@ has been improved to pass <code>tidy</code> 5.8.0.
 
 
 
-<h4>BUG FIXES on Windows</h4>
+<h4>Bug Fixes (Windows)</h4>
 
 
 <ul>
@@ -2928,11 +5722,11 @@ non-ASCII characters.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.2.0</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.2.0</h3>
 
 
 
-<h4>SIGNIFICANT USER-VISIBLE CHANGES</h4>
+<h4>Significant User-Visible Changes</h4>
 
 
 <ul>
@@ -2957,7 +5751,7 @@ Consequently, environment variable
 <span class="env">_R_CHECK_LENGTH_1_CONDITION_</span> no longer has any effect.
 </p>
 </li>
-<li><p> Windows users should consult the WINDOWS section below for
+<li><p> Windows users should consult the Windows section below for
 some profound changes including
 </p>
 
@@ -2981,7 +5775,7 @@ for this release.
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -3144,7 +5938,7 @@ patch by Thomas Soeiro in <a href="https://bugs.R-project.org/show_bug.cgi?id=18
 </p>
 </li>
 <li> <p><code>as.vector()</code> gains a <code>data.frame</code> method which
-returns a simple named list, also clearing a long standing
+returns a simple named list, also clearing a long-standing
 &lsquo;FIXME&rsquo; to enable <code>as.vector(&lt;data.frame&gt;,
       mode="list")</code>.  This breaks code relying on
 <code>as.vector(&lt;data.frame&gt;)</code> to return the unchanged data frame.
@@ -3258,7 +6052,7 @@ false value.
 
 
 
-<h4>GRAPHICS</h4>
+<h4>Graphics</h4>
 
 
 <ul>
@@ -3311,7 +6105,7 @@ to prevent misuse such as <code>{usr &lt;- par("usr"); par(usr)}</code>.
 
 
 
-<h4>WINDOWS</h4>
+<h4>Windows</h4>
 
 
 <ul>
@@ -3424,7 +6218,7 @@ callbacks, which have so far only been available only on Unix
 
 
 
-<h4>INSTALLATION</h4>
+<h4>Installation</h4>
 
 
 <ul>
@@ -3441,7 +6235,7 @@ browsers have removed support.
 
 
 
-<h4>PACKAGE INSTALLATION</h4>
+<h4>Package Installation</h4>
 
 
 <ul>
@@ -3468,7 +6262,7 @@ reported by Ofek Shilon in <a href="https://bugs.R-project.org/show_bug.cgi?id=1
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -3541,7 +6335,7 @@ this needs a fairly recent version of HTML Tidy to be available.
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -3615,7 +6409,7 @@ by &lsquo;<span class="file">R.h</span>&rsquo;).
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -3653,7 +6447,7 @@ previously.  So it now gives a warning if called.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -3705,7 +6499,7 @@ Murdoch and Sebastian Meyer's reports and patch proposals in
 </li>
 <li><p> Improved determination of the correct translation domain in
 non-base packages, addressing the combination of <a href="https://bugs.R-project.org/show_bug.cgi?id=18092">PR#18092</a> and
-<a href="https://bugs.R-project.org/show_bug.cgi?id=17998">PR#17998</a> (<code>#c6</code>) with reports and <em>augmented</em> patch
+<a href="https://bugs.R-project.org/show_bug.cgi?id=17998">PR#17998</a> (&lsquo;<span class="samp">&#8288;#c6&#8288;</span>&rsquo;) with reports and <em>augmented</em> patch
 #2904 by Suharto Anggono.
 </p>
 <p>Note that <code>"R-base"</code> is no longer the default domain e.g.,
@@ -3714,8 +6508,8 @@ explicit <code>domain = *</code> specification in such cases.
 </p>
 </li>
 <li> <p><code>identical(attrib.as.set=FALSE)</code> now works correctly with
-data frames with default row names (Thanks to Charlie Gao's
-<a href="https://bugs.R-project.org/show_bug.cgi?id=18179">PR#18179</a>).
+data frames with default row names.  (Thanks to Charlie Gao's
+<a href="https://bugs.R-project.org/show_bug.cgi?id=18179">PR#18179</a>.)
 </p>
 </li>
 <li> <p><code>txtProgressBar()</code> now enforces a non-zero width for
@@ -3865,11 +6659,11 @@ delimiting style (angle brackets and no &lsquo;<span class="samp">&#8288;URL: &#
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.1.3</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.1.3</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -3882,7 +6676,7 @@ GUIs.)
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -3895,7 +6689,7 @@ mis-identify <abbr>DBF</abbr> files last changed in 2022 as executables.
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -3908,7 +6702,7 @@ and will be removed in <span class="rlang"><b>R</b></span> 4.2.0.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -3997,11 +6791,11 @@ symlinks (previously, some of them may have been omitted, <a href="https://bugs.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.1.2</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.1.2</h3>
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -4029,7 +6823,7 @@ reliable debugging of crashes that involve the console.
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -4044,7 +6838,7 @@ reliable debugging of crashes that involve the console.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -4110,11 +6904,11 @@ thanks to Davis Vaughan's post to R-devel.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.1.1</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.1.1</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -4126,7 +6920,7 @@ particular does not warn if the package is not found.
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -4158,7 +6952,7 @@ and &lsquo;<span class="samp">&#8288;https://&#8288;</span>&rsquo; <abbr>URI</ab
 
 
 
-<h4>INSTALLATION</h4>
+<h4>Installation</h4>
 
 
 <ul>
@@ -4170,7 +6964,7 @@ installation.  (Thanks to Sebastian Meyer's <a href="https://bugs.R-project.org/
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -4249,11 +7043,11 @@ similar cases are more accurate with underflow precaution.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.1.0</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.1.0</h3>
 
 
 
-<h4>FUTURE DIRECTIONS</h4>
+<h4>Future Directions</h4>
 
 
 <ul>
@@ -4266,7 +7060,7 @@ that series continuing until early 2023.
 
 
 
-<h4>SIGNIFICANT USER-VISIBLE CHANGES</h4>
+<h4>Significant User-Visible Changes</h4>
 
 
 <ul>
@@ -4279,7 +7073,7 @@ cases added to these.  (Reported by Alexander Fowler in <a href="https://bugs.R-
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -4571,7 +7365,7 @@ via the ALTREP framework. Contributed by Gabriel Becker via <a href="https://bug
 
 
 
-<h4>GRAPHICS</h4>
+<h4>Graphics</h4>
 
 
 <ul>
@@ -4621,7 +7415,7 @@ as is most commonly done on macOS.
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -4634,7 +7428,7 @@ API now provide <code>log1pexp()</code> again as documented, and gain
 
 
 
-<h4>INSTALLATION on a UNIX-ALIKE</h4>
+<h4>Installation on a Unix-Alike</h4>
 
 
 <ul>
@@ -4688,7 +7482,7 @@ with FreeType/FontConfig will make use of the latter for font selection.
 
 
 
-<h4>LINK-TIME OPTIMIZATION on a UNIX-ALIKE</h4>
+<h4>Link-Time Optimization on a Unix-Alike</h4>
 
 
 <ul>
@@ -4711,7 +7505,7 @@ can be overridden by the command-line flags.)
 
 
 
-<h4>BUILDING R on Windows</h4>
+<h4>Building R on Windows</h4>
 
 
 <ul>
@@ -4752,7 +7546,7 @@ architecture (only 64-bit or only 32-bit).
 
 
 
-<h4>PACKAGE INSTALLATION</h4>
+<h4>Package Installation</h4>
 
 
 <ul>
@@ -4778,7 +7572,7 @@ would need to include something like
 
 
 
-<h4>PACKAGE INSTALLATION on Windows</h4>
+<h4>Package Installation on Windows</h4>
 
 
 <ul>
@@ -4797,7 +7591,7 @@ the <abbr>CRAN</abbr> checks with current GCC do.
 
 
 
-<h4>PACKAGE INSTALLATION on macOS</h4>
+<h4>Package Installation on macOS</h4>
 
 
 <ul>
@@ -4818,7 +7612,7 @@ an &lsquo;<span class="samp">&#8288;arm64&#8288;</span>&rsquo; Mac, the first is
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -4854,7 +7648,7 @@ of packages without a &lsquo;<span class="file">data</span>&rsquo; directory.
 
 
 
-<h4>ENCODING-RELATED CHANGES</h4>
+<h4>Encoding-Related Changes</h4>
 
 
 <ul>
@@ -4918,7 +7712,7 @@ longer produce incomplete multibyte characters.
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -4956,7 +7750,7 @@ disabled; it worked by accident only and was undocumented.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -5146,11 +7940,11 @@ from argument <code>open</code> (<a href="https://bugs.R-project.org/show_bug.cg
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.0.5</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.0.5</h3>
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -5169,11 +7963,11 @@ versions 4.0.0 to 4.0.4).
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.0.4</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.0.4</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -5195,7 +7989,7 @@ characters.
 
 
 
-<h4>INSTALLATION on a UNIX-ALIKE</h4>
+<h4>Installation on a Unix-Alike</h4>
 
 
 <ul>
@@ -5210,7 +8004,7 @@ clear from the documentation: it was to continue the search as if
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -5285,11 +8079,11 @@ the case since macOS Big Sur). System log may show
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.0.3</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.0.3</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -5321,7 +8115,7 @@ download jars or other forms of data.
 
 
 
-<h4>LINK-TIME OPTIMIZATION on a UNIX-ALIKE</h4>
+<h4>Link-Time Optimization on a Unix-Alike</h4>
 
 
 <ul>
@@ -5344,7 +8138,7 @@ to parallelize thin <abbr>LTO</abbr>.
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -5358,7 +8152,7 @@ become an error in <span class="rlang"><b>R</b></span> 4.1.0.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -5459,11 +8253,11 @@ patch by Sebastian Meyer, fixing the remaining part of <a href="https://bugs.R-p
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.0.2</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.0.2</h3>
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -5475,7 +8269,7 @@ warning) if the &lsquo;<span class="samp">&#8288;VignetteBuilder&#8288;</span>&r
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -5504,11 +8298,11 @@ Basic Multilingual Plane on Windows.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.0.1</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.0.1</h3>
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -5530,7 +8324,7 @@ correctly to the warning messages.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -5580,11 +8374,11 @@ by Gabor Csardi.
 
 
 
-<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]" /> CHANGES IN R 4.0.0</h3>
+<h3><img src="../help/figures/../../html/Rlogo.svg" class="toplogo" alt="[R logo]"> Changes in R 4.0.0</h3>
 
 
 
-<h4>SIGNIFICANT USER-VISIBLE CHANGES</h4>
+<h4>Significant User-Visible Changes</h4>
 
 
 <ul>
@@ -5635,7 +8429,7 @@ the base namespace has precedence over the search path).
 
 
 
-<h4>REFERENCE COUNTING</h4>
+<h4>Reference Counting</h4>
 
 
 <ul>
@@ -5653,7 +8447,7 @@ using supported coding practices in their C/C++ code.
 
 
 
-<h4>MIGRATION TO PCRE2</h4>
+<h4>Migration to PCRE2</h4>
 
 
 <ul>
@@ -5688,7 +8482,7 @@ reported as <code>FALSE</code> when that is in use.
 
 
 
-<h4>NEW FEATURES</h4>
+<h4>New Features</h4>
 
 
 <ul>
@@ -5906,7 +8700,7 @@ wildcard and tilde expansion.  Elements of <code>x</code> of value
 <code>"~"</code> are now ignored.
 </p>
 </li>
-<li> <p><code>mle()</code> in the <code>stats4</code> package has had its
+<li> <p><code>mle()</code> in the <span class="pkg">stats4</span> package has had its
 interface extended so that arguments to the negative
 log-likelihood function can be one or more vectors, with similar
 conventions applying to bounds, start values, and parameter values
@@ -6098,7 +8892,7 @@ package checking (patch from Duncan Murdoch).
 
 
 
-<h4>DEPRECATED AND DEFUNCT</h4>
+<h4>Deprecated and Defunct</h4>
 
 
 <ul>
@@ -6143,7 +8937,7 @@ removed.
 
 
 
-<h4>C-LEVEL FACILITIES</h4>
+<h4>C-Level Facilities</h4>
 
 
 <ul>
@@ -6173,7 +8967,7 @@ from class <code>error</code>.
 
 
 
-<h4>INSTALLATION on a UNIX-ALIKE</h4>
+<h4>Installation on a Unix-Alike</h4>
 
 
 <ul>
@@ -6221,7 +9015,7 @@ is unavailable, configure with option <span class="option">--with-pcre1</span>.
 
 
 
-<h4>UTILITIES</h4>
+<h4>Utilities</h4>
 
 
 <ul>
@@ -6246,7 +9040,7 @@ circumvented during development by setting environment variable
 
 
 
-<h4>PACKAGE INSTALLATION</h4>
+<h4>Package Installation</h4>
 
 
 <ul>
@@ -6262,7 +9056,7 @@ flags and compiling C++17 code.
 
 
 
-<h4>BUG FIXES</h4>
+<h4>Bug Fixes</h4>
 
 
 <ul>
@@ -6390,7 +9184,7 @@ proposals and analysis by Johannes Ranke and Kirill Müller.
 <em>&ldquo;to nearest&rdquo;</em> by <em>measuring</em> and
 <em>&ldquo;to even&rdquo;</em>; thanks to a careful algorithm originally
 prompted by the report from Adam Wheeler and then others, in
-<a href="https://bugs.R-project.org/show_bug.cgi?id=17668">PR#17668</a>.  <br /> <code>round(x, dig)</code> for <em>negative</em> digits
+<a href="https://bugs.R-project.org/show_bug.cgi?id=17668">PR#17668</a>.  <br> <code>round(x, dig)</code> for <em>negative</em> digits
 is much more rational now, notably for large <code class="reqn">|dig|</code>.
 </p>
 </li>
@@ -6413,7 +9207,7 @@ recognizing the problem.
 (report from Erik Scott Wright).
 </p>
 </li>
-<li> <p><code>mle()</code> in the <code>stats4</code> package had problems
+<li> <p><code>mle()</code> in the <span class="pkg">stats4</span> package had problems
 combining use of box constraints and fixed starting values (in
 particular, confidence intervals were affected).
 </p>
@@ -6516,7 +9310,7 @@ link name <a href="https://bugs.R-project.org/show_bug.cgi?id=15891">PR#15891</a
 
 
 
-<h4>BUG FIXES (Windows)</h4>
+<h4>Bug Fixes (Windows)</h4>
 
 
 <ul>
@@ -6557,7 +9351,7 @@ several functions, including <code>tolower()</code> and
 
 
 
-<h3>CHANGES in previous versions</h3>
+<h3>Changes in previous versions</h3>
 
 
 <ul>

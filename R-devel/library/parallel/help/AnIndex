@@ -1,5 +1,5 @@
 parallel-package	parallel-package
-closeNode	makeCluster
+closeNode	sendData
 clusterApply	clusterApply
 clusterApplyLB	clusterApply
 clusterCall	clusterApply
@@ -28,10 +28,11 @@ parRapply	clusterApply
 parSapply	clusterApply
 parSapplyLB	clusterApply
 pvec	mcdummies
-recvData	makeCluster
-recvOneData	makeCluster
+recvData	sendData
+recvOneData	sendData
+registerClusterType	makeCluster
 R_PARALLEL_PORT	makeCluster
-sendData	makeCluster
+sendData	sendData
 setDefaultCluster	makeCluster
 splitIndices	splitIndices
 stopCluster	makeCluster

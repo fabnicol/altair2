@@ -4,15 +4,20 @@ adaptive.smooth	smooth.construct.ad.smooth.spec
 AIC.gam	logLik.gam
 anova.gam	anova.gam
 b.spline	smooth.construct.bs.smooth.spec
+b.spline tensor	smooth.construct.bt.smooth.spec
 bam	bam
 bam.update	bam.update
 bandchol	bandchol
+bandmult	bandchol
+bandsolve	bandchol
+bcg	bcg
 betar	Beta
 blas.thread.test	blas.thread.test
 bug.reports.mgcv	bug.reports.mgcv
 choldrop	chol.down
 cholup	chol.down
 choose.k	choose.k
+clog	clog
 cnorm	cnorm
 coef.pdIdnot	pdIdnot
 coef.pdTens	pdTens
@@ -22,6 +27,7 @@ concurvity	concurvity
 corMatrix.pdIdnot	pdIdnot
 cox.ph	coxph
 cox.pht	coxpht
+cpois	cpois
 cSplineDes	cSplineDes
 cubic.regression.spline	smooth.construct.cr.smooth.spec
 cyclic.cubic.spline	smooth.construct.cr.smooth.spec
@@ -33,6 +39,7 @@ diagXVXd	XWXd
 Dim.pdIdnot	pdIdnot
 dmvn	rmvn
 dpnorm	dpnorm
+dppois	dppois
 Duchon.spline	smooth.construct.ds.smooth.spec
 exclude.too.far	exclude.too.far
 extract.lme.cov	extract.lme.cov
@@ -40,6 +47,7 @@ extract.lme.cov2	extract.lme.cov
 factor.smooth	factor.smooth
 factor.smooth.interaction	factor.smooth
 family.mgcv	family.mgcv
+feasible	lp
 FFdes	FFdes
 fix.family.link	fix.family.link
 fix.family.ls	fix.family.link
@@ -51,7 +59,6 @@ formula.gam	formula.gam
 formXtViX	formXtViX
 fs.boundary	fs.test
 fs.test	fs.test
-full.score	full.score
 function.predictors	linear.functional.terms
 gam	gam
 gam.check	gam.check
@@ -86,6 +93,7 @@ gp.smooth	smooth.construct.gp.smooth.spec
 grouped families	gfam
 gumbls	gumbls
 identifiability	identifiability
+ijXVXd	XWXd
 in.out	in.out
 influence.gam	influence.gam
 initial.sp	initial.sp
@@ -98,11 +106,14 @@ ldTweedie	ldTweedie
 linear.functional.terms	linear.functional.terms
 logDet.pdIdnot	pdIdnot
 logLik.gam	logLik.gam
+lp	lp
 ls.size	ls.size
 magic	magic
 magic.post.proc	magic.post.proc
+mchol	mchol
 mgcv	mgcv-package
 mgcv.FAQ	mgcv-FAQ
+mgcv.options	set.mgcv.options
 mgcv.package	mgcv-package
 mgcv.parallel	mgcv-parallel
 mini.roots	mini.roots
@@ -124,6 +135,7 @@ notLog2	notExp2
 null.space.dimension	null.space.dimension
 ocat	ocat
 one.se.rule	one.se.rule
+options.mgcv	options.mgcv
 ordered.categorical	ocat
 p.spline	smooth.construct.ps.smooth.spec
 pcls	pcls
@@ -144,6 +156,7 @@ posterior.simulation	gam.mh
 predict.bam	predict.bam
 predict.gam	predict.gam
 Predict.matrix	Predict.matrix
+Predict.matrix.b.tensor	smooth.construct.bt.smooth.spec
 Predict.matrix.Bspline.smooth	smooth.construct.bs.smooth.spec
 Predict.matrix.cr.smooth	Predict.matrix.cr.smooth
 Predict.matrix.cs.smooth	Predict.matrix.cr.smooth
@@ -154,10 +167,10 @@ Predict.matrix.gp.smooth	smooth.construct.gp.smooth.spec
 Predict.matrix.mrf.smooth	smooth.construct.mrf.smooth.spec
 Predict.matrix.pspline.smooth	Predict.matrix.cr.smooth
 Predict.matrix.random.effect	smooth.construct.re.smooth.spec
-Predict.matrix.sf	Predict.matrix.soap.film
+Predict.matrix.sf.film	Predict.matrix.soap.film
+Predict.matrix.sf.wiggly	Predict.matrix.soap.film
 Predict.matrix.soap.film	Predict.matrix.soap.film
 Predict.matrix.sos.smooth	smooth.construct.sos.smooth.spec
-Predict.matrix.sw	Predict.matrix.soap.film
 Predict.matrix.sz.interaction	smooth.construct.sz.smooth.spec
 Predict.matrix.t2.smooth	Predict.matrix.cr.smooth
 Predict.matrix.tensor.smooth	Predict.matrix.cr.smooth
@@ -167,6 +180,7 @@ Predict.matrix2	Predict.matrix
 PredictMat	smoothCon
 print.anova.gam	anova.gam
 print.gam	print.gam
+print.gam.vcomp	gam.vcomp
 print.summary.gam	summary.gam
 psum.chisq	psum.chisq
 qq.gam	qq.gam
@@ -178,9 +192,11 @@ rmvn	rmvn
 Rrank	Rrank
 rTweedie	rTweedie
 s	s
+scasm	scasm
 scat	scat
 sdiag	sdiag
 sdiag<-	sdiag
+set.mgcv.options	set.mgcv.options
 shash	shash
 signal.regression	linear.functional.terms
 sim2jam	jagam
@@ -193,6 +209,7 @@ slanczos	slanczos
 smooth.construct	smooth.construct
 smooth.construct.ad.smooth.spec	smooth.construct.ad.smooth.spec
 smooth.construct.bs.smooth.spec	smooth.construct.bs.smooth.spec
+smooth.construct.bt.smooth.spec	smooth.construct.bt.smooth.spec
 smooth.construct.cc.smooth.spec	smooth.construct.cr.smooth.spec
 smooth.construct.cp.smooth.spec	smooth.construct.ps.smooth.spec
 smooth.construct.cr.smooth.spec	smooth.construct.cr.smooth.spec
@@ -203,6 +220,8 @@ smooth.construct.gp.smooth.spec	smooth.construct.gp.smooth.spec
 smooth.construct.mrf.smooth.spec	smooth.construct.mrf.smooth.spec
 smooth.construct.ps.smooth.spec	smooth.construct.ps.smooth.spec
 smooth.construct.re.smooth.spec	smooth.construct.re.smooth.spec
+smooth.construct.sc.smooth.spec	smooth.construct.bs.smooth.spec
+smooth.construct.scad.smooth.spec	smooth.construct.ad.smooth.spec
 smooth.construct.sf.smooth.spec	smooth.construct.so.smooth.spec
 smooth.construct.so.smooth.spec	smooth.construct.so.smooth.spec
 smooth.construct.sos.smooth.spec	smooth.construct.sos.smooth.spec

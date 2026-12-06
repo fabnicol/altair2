@@ -48,8 +48,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -345,6 +346,9 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <p>To enable parallel testing, you must first be using the 3rd edition<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>. Then add
 the following line to the <code>DESCRIPTION</code>:</p>
 <pre><code>Config/testthat/parallel: true</code></pre>
+<p>If needed (for example, for debugging) you can temporarily suppress
+parallel testing with
+<code>Sys.setenv(TESTTHAT_PARALLEL = &quot;false&quot;)</code>.</p>
 <p>By default, testthat will use <code>getOption(&quot;Ncpus&quot;, 2)</code>
 cores. To increase that value for your development machine we recommend
 setting <code>TESTTHAT_CPUS</code> in your <code>.Renviron</code>. The
@@ -458,9 +462,7 @@ etc. output from the test files are lost currently. If you want to use
 <code>cat()</code> or <code>message()</code> for print-debugging test
 cases, then the best is to temporarily run tests sequentially, by
 changing the <code>Config</code> entry in <code>DESCRIPTION</code> or
-selecting a non-parallel reporter, e.g. the
-<code>CheckReporter</code>:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">test</span>(<span class="at">filter =</span> <span class="st">&quot;badtest&quot;</span>, <span class="at">reporter =</span> <span class="st">&quot;check&quot;</span>)</span></code></pre></div></li>
+setting <code>Sys.setenv(TESTTHAT_PARALLEL = &quot;false&quot;)</code>.</p></li>
 </ul>
 </div>
 <div id="writing-parallel-reporters" class="section level3">
@@ -474,13 +476,13 @@ running in parallel, testthat does not provide location information
 <p>To support parallel tests, a reporter must set
 <code>self$capabilities$parallel_support</code> to <code>TRUE</code> in
 its <code>initialize()</code> method:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>...</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>initialize <span class="ot">=</span> <span class="cf">function</span>(...) {</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  super<span class="sc">$</span><span class="fu">initialize</span>(...)</span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  self<span class="sc">$</span>capabilities<span class="sc">$</span>parallel_support <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  ...</span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>}</span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>...</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>...</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>initialize <span class="ot">=</span> <span class="cf">function</span>(...) {</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  super<span class="sc">$</span><span class="fu">initialize</span>(...)</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  self<span class="sc">$</span>capabilities<span class="sc">$</span>parallel_support <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  ...</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>}</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>...</span></code></pre></div>
 <p>When running in parallel, testthat runs the reporter in the main
 process, and relays information between the reporter and the test code
 transparently. (Currently the reporter does not even know that the tests
@@ -504,14 +506,14 @@ handle multiple test files concurrently.</p>
 <p>A reporter declares parallel update support by setting
 <code>self$capabilities$parallel_updates</code> to
 <code>TRUE</code>:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>...</span>
-<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>initialize <span class="ot">=</span> <span class="cf">function</span>(...) {</span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  super<span class="sc">$</span><span class="fu">initialize</span>(...)</span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  self<span class="sc">$</span>capabilities<span class="sc">$</span>parallel_support <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  self<span class="sc">$</span>capabilities<span class="sc">$</span>parallel_updates <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
-<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  ...</span>
-<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>}</span>
-<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>...</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>...</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>initialize <span class="ot">=</span> <span class="cf">function</span>(...) {</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  super<span class="sc">$</span><span class="fu">initialize</span>(...)</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  self<span class="sc">$</span>capabilities<span class="sc">$</span>parallel_support <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  self<span class="sc">$</span>capabilities<span class="sc">$</span>parallel_updates <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  ...</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>}</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>...</span></code></pre></div>
 <p>For these reporters, testthat does not cache the messages from the
 subprocesses. Instead, when a message comes in:</p>
 <ul>

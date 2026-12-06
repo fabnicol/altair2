@@ -1,5 +1,6 @@
 CMD
 Codecov
+ETag
 Github
 GraphQL
 JSON
@@ -7,6 +8,8 @@ LastPass
 Minimalistic
 PATs
 PBC
+PSA
+ROR
 URI
 api
 auth
@@ -20,4 +23,6 @@ macOS
 pre
 programmatically
 repo
+revalidates
 usethis
+webfakes

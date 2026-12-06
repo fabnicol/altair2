@@ -1,18 +1,17 @@
 Type: Package
 Package: rex
 Title: Friendly Regular Expressions
-Version: 1.2.1
+Version: 1.2.2
 Authors@R: c(
-    person("Kevin", "Ushey", , "kevinushey@gmail.com", role = c("aut", "cre")),
+    person("Kevin", "Ushey", , "kevin@rstudio.com", role = c("aut", "cre")),
     person("Jim", "Hester", , "james.f.hester@gmail.com", role = "aut"),
     person("Robert", "Krzyzanowski", , "rkrzyzanowski@gmail.com", role = "aut")
   )
 Description: A friendly interface for the construction of regular
     expressions.
 License: MIT + file LICENSE
-URL: https://github.com/kevinushey/rex
-BugReports: https://github.com/kevinushey/rex/issues
-Imports: lazyeval
+URL: https://rex.r-lib.org, https://github.com/r-lib/rex
+BugReports: https://github.com/r-lib/rex/issues
 Suggests: covr, dplyr, ggplot2, Hmisc, knitr, magrittr, rmarkdown,
         roxygen2, rvest, stringr, testthat
 VignetteBuilder: knitr
@@ -21,12 +20,19 @@ RoxygenNote: 7.1.2
 Collate: 'aaa.R' 'utils.R' 'escape.R' 'capture.R' 'character_class.R'
         'counts.R' 'lookarounds.R' 'match.R' 'or.R' 'rex-mode.R'
         'rex.R' 'shortcuts.R' 'wildcards.R' 'zzz.R'
+Config/Needs/website: r-lib/pkgdown, tidyverse/tidytemplate
+Imports: withr
 NeedsCompilation: no
-Packaged: 2021-11-24 20:51:05 UTC; jhester
+Packaged: 2026-03-27 21:22:29 UTC; kevin
 Author: Kevin Ushey [aut, cre],
   Jim Hester [aut],
   Robert Krzyzanowski [aut]
-Maintainer: Kevin Ushey <kevinushey@gmail.com>
+Maintainer: Kevin Ushey <kevin@rstudio.com>
 Repository: CRAN
-Date/Publication: 2021-11-26 16:11:02 UTC
-Built: R 4.4.1; ; 2024-07-29 00:44:32 UTC; windows
+Date/Publication: 2026-03-28 16:10:02 UTC
+Built: R 4.6.2; ; 2026-11-23 11:47:22 UTC; windows
+RemoteType: standard
+RemotePkgRef: rex
+RemoteRef: rex
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.2.2

@@ -126,5 +126,3 @@ drawDetails.mylegend <- function(x, recording) {
     legend(.4,1, "sin(c x)", pch = 21, pt.bg = "white", lty = 1, col = "blue")
 }
 grid.draw(grob(cl = "mylegend"))
-
-

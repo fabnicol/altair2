@@ -1,0 +1,57 @@
+body {
+  max-width: none;
+}
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(30em, 100%), 1fr));
+}
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  padding-left: .5em;
+}
+h1 {
+  text-align: left;
+  font-size: 1em;
+}
+.box {
+  margin: .5em;
+  & > .name {
+    padding: 1px .5em;
+    p {
+      margin: .5em 0;
+    }
+  }
+  em {
+    font-size: .9em;
+  }
+  em:not(:hover), pre code:not(:hover) {
+    opacity: .7;
+  }
+  .run {
+    float: right;
+  }
+}
+pre > code:not([class]) {
+  border: none;
+  padding: 0 1em 1em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+pre, pre:hover {
+  white-space: pre;
+}
+li {
+  display: inline-block;
+  margin-right: 2em;
+}
+.muted {
+  opacity: .6;
+}
+[hidden] {
+  display: none !important;
+}
+.box > .name time, li time {
+  cursor: help;
+}

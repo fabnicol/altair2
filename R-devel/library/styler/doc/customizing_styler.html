@@ -49,7 +49,7 @@ overflow: visible;
 </style>
 <style type="text/css" data-origin="pandoc">
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -60,7 +60,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -401,15 +401,15 @@ transformer functions. Let’s quickly look at what those are.</p>
 <span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; List of 12</span></span>
 <span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt;  $ initialize            :List of 1</span></span>
 <span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt;   ..$ initialize:function (pd_flat)  </span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;  $ line_break            :List of 12</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;   ..$ set_line_break_around_comma_and_or                :function (pd, strict)  </span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;   ..$ set_line_break_after_assignment                   :function (pd)  </span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt;   ..$ set_line_break_before_curly_opening               :function (pd)  </span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt;  $ line_break            :List of 14</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt;   ..$ remove_empty_lines_after_opening_and_before_closing_braces:function (pd)  </span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a><span class="co">#&gt;   ..$ set_line_break_around_comma_and_or                        :function (pd, strict)  </span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a><span class="co">#&gt;   ..$ set_line_break_after_assignment                           :function (pd)  </span></span>
 <span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a><span class="co">#&gt;   .. [list output truncated]</span></span>
 <span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a><span class="co">#&gt;  $ space                 :List of 19</span></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;   ..$ remove_space_before_closing_paren :function (pd_flat)  </span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;   ..$ remove_space_before_opening_paren :function (pd_flat)  </span></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt;   ..$ add_space_after_for_if_while      :function (pd_flat)  </span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="co">#&gt;   ..$ remove_space_before_closing_paren         :function (pd_flat)  </span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="co">#&gt;   ..$ remove_space_before_opening_paren         :function (pd_flat)  </span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">#&gt;   ..$ add_space_after_for_if_while              :function (pd_flat)  </span></span>
 <span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">#&gt;   .. [list output truncated]</span></span>
 <span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="co">#&gt;   [list output truncated]</span></span></code></pre></div>
 <p>We note that there are different types of transformer functions.
@@ -422,23 +422,22 @@ one:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">tidyverse_style</span>()<span class="sc">$</span>space<span class="sc">$</span>remove_space_after_opening_paren</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="co">#&gt; function (pd_flat) </span></span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; {</span></span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;     paren_after &lt;- pd_flat$token %in% c(&quot;&#39;(&#39;&quot;, &quot;&#39;[&#39;&quot;, &quot;LBB&quot;)</span></span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;     if (!any(paren_after)) {</span></span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;         return(pd_flat)</span></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;     }</span></span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;     pd_flat$spaces[paren_after &amp; (pd_flat$newlines == 0L)] &lt;- 0L</span></span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;     pd_flat</span></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt; }</span></span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x14be48878&gt;</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; &lt;environment: namespace:styler&gt;</span></span></code></pre></div>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt;     opening_braces &lt;- c(&quot;&#39;(&#39;&quot;, &quot;&#39;[&#39;&quot;, &quot;LBB&quot;)</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt;     paren_after &lt;- pd_flat$token %in% opening_braces</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt;     if (!any(paren_after)) {</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt;         return(pd_flat)</span></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="co">#&gt;     }</span></span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="co">#&gt;     pd_flat$spaces[paren_after &amp; (pd_flat$newlines == 0L)] &lt;- 0L</span></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a><span class="co">#&gt;     pd_flat</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt; }</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x11ab21a28&gt;</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; &lt;environment: namespace:styler&gt;</span></span></code></pre></div>
 <p>As the name says, this function removes spaces after the opening
 parenthesis. But how? Its input is a <em>nest</em>. Since the visitor
 will go through all levels of nesting, we just need a function that can
 be applied to a <em>nest</em>, that is, to a parse table at one level of
 nesting. We can compute the nested parse table and look at one of the
-levels of nesting that is interesting for us (more on the data structure
-in the vignettes “Data structures” and “Manipulating the parse
-table”):</p>
+levels of nesting that is interesting for us:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>string_to_format <span class="ot">&lt;-</span> <span class="st">&quot;call( 3)&quot;</span></span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>pd <span class="ot">&lt;-</span> styler<span class="sc">:::</span><span class="fu">compute_parse_data_nested</span>(string_to_format) <span class="sc">%&gt;%</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  styler<span class="sc">:::</span><span class="fu">pre_visit_one</span>(default_style_guide_attributes)</span>
@@ -570,7 +569,7 @@ transformers: <code>apply_transformers()</code>:</p>
 <span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt;         outer_indention_refs = NA)</span></span>
 <span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt;     transformed_absolute_indent</span></span>
 <span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; }</span></span>
-<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x14a31e150&gt;</span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x10a6b0260&gt;</span></span>
 <span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt; &lt;environment: namespace:styler&gt;</span></span></code></pre></div>
 <p>This means that the order of the styling is clearly defined and it is
 for example not possible to modify line breaks based on spacing, because
@@ -656,7 +655,7 @@ need to change <code>lag_newlines</code> at the token “‘{’”.</p>
 as input, updates it and returns it. So here it’s actually simple:</p>
 <div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>set_line_break_before_curly_opening <span class="ot">&lt;-</span> <span class="cf">function</span>(pd_flat) {</span>
 <span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a>  op <span class="ot">&lt;-</span> pd_flat<span class="sc">$</span>token <span class="sc">%in%</span> <span class="st">&quot;&#39;{&#39;&quot;</span></span>
-<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  pd_flat<span class="sc">$</span>lag_newlines[op] <span class="ot">&lt;-</span> 1L</span>
+<span id="cb18-3"><a href="#cb18-3" tabindex="-1"></a>  pd_flat<span class="sc">$</span>lag_newlines[op] <span class="ot">&lt;-</span> <span class="dv">1</span><span class="dt">L</span></span>
 <span id="cb18-4"><a href="#cb18-4" tabindex="-1"></a>  pd_flat</span>
 <span id="cb18-5"><a href="#cb18-5" tabindex="-1"></a>}</span></code></pre></div>
 <p>Almost done. Now, the last thing we need to do is to use
@@ -696,7 +695,7 @@ bracket that comes after a curly brace looks as follows:</p>
 <span id="cb23-6"><a href="#cb23-6" tabindex="-1"></a><span class="co">#&gt;     pd$lag_newlines[round_after_curly] &lt;- 0L</span></span>
 <span id="cb23-7"><a href="#cb23-7" tabindex="-1"></a><span class="co">#&gt;     pd</span></span>
 <span id="cb23-8"><a href="#cb23-8" tabindex="-1"></a><span class="co">#&gt; }</span></span>
-<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x14bd325d8&gt;</span></span>
+<span id="cb23-9"><a href="#cb23-9" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x11aa1a788&gt;</span></span>
 <span id="cb23-10"><a href="#cb23-10" tabindex="-1"></a><span class="co">#&gt; &lt;environment: namespace:styler&gt;</span></span></code></pre></div>
 <p>With our example function
 <code>set_line_break_before_curly_opening()</code> we don’t need to

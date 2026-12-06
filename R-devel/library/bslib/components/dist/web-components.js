@@ -1,4 +1,4 @@
-/*! bslib 0.8.0 | (c) 2012-2024 RStudio, PBC. | License: MIT + file LICENSE */
+/*! bslib 0.12.0 | (c) 2012-2026 RStudio, PBC. | License: MIT + file LICENSE */
 "use strict";
 (() => {
   var __defProp = Object.defineProperty;
@@ -990,30 +990,33 @@
     receiveMessage(el, data) {
       const method = data.method;
       if (method === "toggle") {
-        this._toggle(data.value);
+        this.toggle(data.value);
       } else if (method === "update") {
         this._updateTitle(data.title);
       } else {
         throw new Error(`Unknown method ${method}`);
       }
     }
-    _toggle(x2) {
+    toggle(x2) {
       if (x2 === "toggle" || x2 === void 0) {
         x2 = this.visible ? "hide" : "show";
       }
       if (x2 === "hide") {
-        this.bsTooltip.hide();
+        this.hide();
       }
       if (x2 === "show") {
-        this._show();
+        this.show();
       }
     }
     // No-op if the tooltip is already visible or if the trigger element is not visible
     // (in either case the tooltip likely won't be positioned correctly)
-    _show() {
+    show() {
       if (!this.visible && this.visibleTrigger) {
         this.bsTooltip.show();
       }
+    }
+    hide() {
+      this.bsTooltip.hide();
     }
     _updateTitle(title) {
       if (!title)
@@ -1037,7 +1040,7 @@
           return;
         entries.forEach((entry) => {
           if (!entry.isIntersecting)
-            this.bsTooltip.hide();
+            this.hide();
         });
       };
       return new IntersectionObserver(handler);
@@ -1395,7 +1398,14 @@
       super.connectedCallback();
       this.attribute = this.getAttribute("attribute") || this.attribute;
       if (typeof this.mode === "undefined") {
-        this.mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        const fromDom = document.documentElement.getAttribute(this.attribute);
+        if (fromDom === "dark") {
+          this.mode = "dark";
+        } else if (fromDom === "light") {
+          this.mode == "light";
+        } else {
+          this.mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
       }
       this.reflectPreference();
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches: isDark }) => {
@@ -2053,6 +2063,78 @@
     }
   `;
 
+  // srcts/src/components/webcomponents/offcanvas.ts
+  var bsOffcanvas = window.bootstrap ? window.bootstrap.Offcanvas : class {
+  };
+  var BslibOffcanvas = class extends BslibElement {
+    constructor() {
+      super();
+      this.visible = false;
+      // eslint-disable-next-line @typescript-eslint/no-empty-function, @typescript-eslint/no-unused-vars
+      this.onChangeCallback = (x2) => {
+      };
+      this._onShown = this._onShown.bind(this);
+      this._onHidden = this._onHidden.bind(this);
+    }
+    connectedCallback() {
+      super.connectedCallback();
+      bsOffcanvas.getOrCreateInstance(this);
+      this.addEventListener("shown.bs.offcanvas", this._onShown);
+      this.addEventListener("hidden.bs.offcanvas", this._onHidden);
+      this.visible = this.classList.contains("show");
+    }
+    disconnectedCallback() {
+      var _a;
+      this.removeEventListener("shown.bs.offcanvas", this._onShown);
+      this.removeEventListener("hidden.bs.offcanvas", this._onHidden);
+      (_a = bsOffcanvas.getInstance(this)) == null ? void 0 : _a.dispose();
+      super.disconnectedCallback();
+    }
+    render() {
+      return x`<slot></slot>`;
+    }
+    _onShown() {
+      this.visible = true;
+      this.onChangeCallback(true);
+    }
+    _onHidden() {
+      this.visible = false;
+      this.onChangeCallback(true);
+    }
+    getValue() {
+      return this.visible;
+    }
+    receiveMessage(el, data) {
+      if (data.method === "hide") {
+        bsOffcanvas.getOrCreateInstance(this).hide();
+      } else if (data.method === "toggle") {
+        this._toggle(data.value);
+      } else {
+        throw new Error(`Unknown method ${data.method}`);
+      }
+    }
+    _toggle(x2) {
+      if (x2 === "toggle" || x2 === void 0) {
+        x2 = this.visible ? "hide" : "show";
+      }
+      if (x2 === "hide") {
+        bsOffcanvas.getOrCreateInstance(this).hide();
+      }
+      if (x2 === "show") {
+        bsOffcanvas.getOrCreateInstance(this).show();
+      }
+    }
+  };
+  BslibOffcanvas.tagName = "bslib-offcanvas";
+  BslibOffcanvas.isShinyInput = true;
+  BslibOffcanvas.styles = i2`
+    :host {
+      /* Bootstrap's .offcanvas class (display: flex) takes over once its CSS is
+         loaded; this is just a sensible fallback for the host element. */
+      display: block;
+    }
+  `;
+
   // srcts/src/components/webcomponents/index.ts
   [
     BslibTooltip,
@@ -2060,7 +2142,8 @@
     BslibInputDarkMode,
     BslibLayoutColumns,
     BslibSwitch,
-    BslibSwitchInline
+    BslibSwitchInline,
+    BslibOffcanvas
   ].forEach((cls) => {
     if (!customElements.get(cls.tagName)) {
       customElements.define(cls.tagName, cls);

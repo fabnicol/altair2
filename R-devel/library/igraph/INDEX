@@ -11,13 +11,19 @@ add_layout_             Add layout to graph
 add_vertices            Add vertices to a graph
 adjacent_vertices       Adjacent vertices of multiple vertices in a
                         graph
+align_layout            Align a vertex layout This function centers a
+                        vertex layout on the coordinate system origin
+                        and rotates the layout to achieve a visually
+                        pleasing alignment with the coordinate axes.
+                        Doing this is particularly useful with
+                        force-directed layouts such as
+                        'layout_with_fr()'.
 all_simple_paths        List all simple paths from one source
 alpha_centrality        Find Bonacich alpha centrality scores of
                         network positions
 are_adjacent            Are two vertices adjacent?
 arpack_defaults         ARPACK eigenvector calculation
 articulation_points     Articulation points and bridges of a graph
-as.directed             Convert between directed and undirected graphs
 as.igraph               Conversion to igraph
 as.matrix.igraph        Convert igraph objects to adjacency or edge
                         list matrices
@@ -26,6 +32,7 @@ as_adjacency_matrix     Convert a graph to an adjacency matrix
 as_biadjacency_matrix   Bipartite adjacency matrix of a bipartite graph
 as_data_frame           Creating igraph graphs from data frames or
                         vice-versa
+as_directed             Convert between directed and undirected graphs
 as_edgelist             Convert a graph to an edge list
 as_graphnel             Convert igraph graphs to graphNEL objects from
                         the graph package
@@ -34,12 +41,14 @@ as_ids                  Convert a vertex or edge sequence to an
 as_long_data_frame      Convert a graph to a long data frame
 as_membership           Declare a numeric vector as a membership vector
 assortativity           Assortativity coefficient
+authority_score         Kleinberg's authority centrality scores.
 automorphism_group      Generating set of the automorphism group of a
                         graph
 betweenness             Vertex and edge betweenness centrality
 bfs                     Breadth-first search
 biconnected_components
                         Biconnected components
+bipartite_gnm           Bipartite random graphs
 bipartite_mapping       Decide whether a graph is bipartite
 bipartite_projection    Project a bipartite graph
 c.igraph.es             Concatenate edge sequences
@@ -59,7 +68,7 @@ centr_degree            Centralize a graph according to the degrees of
 centr_degree_tmax       Theoretical maximum for degree centralization
 centr_eigen             Centralize a graph according to the eigenvector
                         centrality of vertices
-centr_eigen_tmax        Theoretical maximum for betweenness
+centr_eigen_tmax        Theoretical maximum for eigenvector
                         centralization
 centralize              Centralization of a graph
 cliques                 Functions to find cliques, i.e. complete
@@ -107,6 +116,7 @@ count_automorphisms     Number of automorphisms
 count_isomorphisms      Count the number of isomorphic mappings between
                         two graphs
 count_motifs            Graph motifs
+count_reachable         Count reachable vertices
 count_subgraph_isomorphisms
                         Count the isomorphic mappings between a graph
                         and the subgraphs of another graph
@@ -143,18 +153,19 @@ edge_attr<-             Set one or more edge attributes
 edge_attr_names         List names of edge attributes
 edge_connectivity       Edge connectivity
 edge_density            Graph density
-eigen_centrality        Find Eigenvector Centrality Scores of Network
-                        Positions
+eigen_centrality        Eigenvector centrality of vertices
 embed_adjacency_matrix
                         Spectral Embedding of Adjacency Matrices
 embed_laplacian_matrix
                         Spectral Embedding of the Laplacian of a Graph
 ends                    Incident vertices of some graph edges
 feedback_arc_set        Finding a feedback arc set in a graph
+feedback_vertex_set     Finding a feedback vertex set in a graph
+find_cycle              Finds a cycle in a graph, if there is one
 fit_hrg                 Fit a hierarchical random graph model
 fit_power_law           Fitting a power-law distribution function to
                         discrete data
-get.edge.ids            Find the edge ids based on the incident
+get_edge_ids            Find the edge ids based on the incident
                         vertices of the edges
 girth                   Girth of a graph
 global_efficiency       Efficiency of a graph
@@ -163,6 +174,7 @@ graph_                  Convert object to a graph
 graph_attr              Graph attributes of a graph
 graph_attr<-            Set all or some graph attributes
 graph_attr_names        List names of graph attributes
+graph_center            Central vertices of a graph
 graph_from_adj_list     Create graphs from adjacency lists
 graph_from_adjacency_matrix
                         Create graphs from adjacency matrices
@@ -189,13 +201,13 @@ harmonic_centrality     Harmonic centrality of vertices
 has_eulerian_path       Find Eulerian paths or cycles in a graph
 head_of                 Head of the edge(s) in a graph
 head_print              Print the only the head of an R object
+hits_scores             Kleinberg's hub and authority centrality
+                        scores.
 hrg                     Create a hierarchical random graph from an
                         igraph graph
 hrg-methods             Hierarchical random graphs
 hrg_tree                Create an igraph graph from a hierarchical
                         random graph model
-hub_score               Kleinberg's hub and authority centrality
-                        scores.
 identical_graphs        Decide if two graphs are identical
 igraph-attribute-combination
                         How igraph functions handle attributes when the
@@ -210,11 +222,7 @@ igraph-vs-attributes    Query or set attributes of the vertices in a
                         vertex sequence
 igraph-vs-indexing      Indexing vertex sequences
 igraph-vs-indexing2     Select vertices and show their metadata
-igraph.plotting         Drawing graphs
-igraph_demo             Run igraph demos, step by step
 igraph_options          Parameters for the igraph package
-igraph_test             Run package tests
-igraph_version          Query igraph's version string
 incident                Incident edges of a vertex in a graph
 incident_edges          Incident edges of multiple vertices in a graph
 indent_print            Indent a printout
@@ -224,11 +232,13 @@ intersection.igraph.es
                         Intersection of edge sequences
 intersection.igraph.vs
                         Intersection of vertex sequences
+invalidate_cache        Invalidate the cache of a graph
 is_acyclic              Acyclic graphs
 is_biconnected          Check biconnectedness
 is_bipartite            Checks whether the graph has a vertex attribute
                         called 'type'.
 is_chordal              Chordality of a graph
+is_complete             Is this a complete graph?
 is_dag                  Directed acyclic graphs
 is_degseq               Check if a degree sequence is valid for a
                         multi-graph
@@ -240,7 +250,8 @@ is_matching             Matching
 is_min_separator        Minimal vertex separators
 is_named                Named graphs
 is_printer_callback     Is this a printer callback?
-is_separator            Vertex separators
+is_separator            Check whether removing this set of vertices
+                        would disconnect the graph.
 is_tree                 Decide whether a graph is a tree.
 is_weighted             Weighted graphs
 isomorphic              Decide if two graphs are isomorphic
@@ -253,21 +264,16 @@ keeping_degseq          Graph rewiring while preserving the degree
                         distribution
 knn                     Average nearest neighbor degree
 laplacian_matrix        Graph Laplacian
-layout.fruchterman.reingold.grid
-                        Grid Fruchterman-Reingold layout, this was
-                        removed from igraph
-layout.reingold.tilford
-                        Deprecated layout functions
-layout.spring           Spring layout, this was removed from igraph
-layout.svd              SVD layout, this was removed from igraph
 layout_                 Graph layouts
 layout_as_bipartite     Simple two-row layout for bipartite graphs
 layout_as_star          Generate coordinates to place the vertices of a
                         graph in a star-shape
 layout_as_tree          The Reingold-Tilford graph layout algorithm
 layout_in_circle        Graph layout with vertices on a circle.
+layout_modifier         Create a layout modifier
 layout_nicely           Choose an appropriate graph layout algorithm
                         automatically
+layout_on_grid          Simple grid layout
 layout_on_sphere        Graph layout with vertices on the surface of a
                         sphere
 layout_randomly         Randomly place vertices on a plane or in 3d
@@ -285,6 +291,7 @@ local_scan              Compute local scan statistics on graphs
 make_                   Make a new graph
 make_bipartite_graph    Create a bipartite graph
 make_chordal_ring       Create an extended chordal ring graph
+make_circulant          Create a circulant graph
 make_clusters           Creates a communities object.
 make_de_bruijn_graph    De Bruijn graphs
 make_empty_graph        A graph with no edges
@@ -295,6 +302,8 @@ make_full_bipartite_graph
 make_full_citation_graph
                         Create a complete (full) citation graph
 make_full_graph         Create a full graph
+make_full_multipartite
+                        Create a full multipartite graph
 make_graph              Create an igraph graph from a list of edges, or
                         a notable graph
 make_kautz_graph        Kautz graphs
@@ -304,6 +313,8 @@ make_ring               Create a ring graph
 make_star               Create a star graph, a tree with n vertices and
                         n - 1 leaves
 make_tree               Create tree graphs
+make_turan              Create a Turán graph
+make_wheel              Create a wheel graph
 match_vertices          Match Graphs given a seeding of vertex
                         correspondences
 max_cardinality         Maximum cardinality search
@@ -324,6 +335,7 @@ page_rank               The Page Rank algorithm
 path                    Helper function to add or delete edges along a
                         path
 permute                 Permute the vertices of a graph
+plot.common             Drawing graphs
 plot.igraph             Plotting of graphs
 plot.sir                Plotting the results on multiple SIR model runs
 plot_dendrogram         Community structure dendrogram plots
@@ -361,6 +373,7 @@ rglplot                 3D plotting of graphs with OpenGL
 running_mean            Running mean of a time series
 sample_                 Sample from a random graph model
 sample_bipartite        Bipartite random graphs
+sample_chung_lu         Random graph with given expected degrees
 sample_correlated_gnp   Generate a new random graph from a given graph
                         by randomly adding/removing edges
 sample_correlated_gnp_pair
@@ -412,9 +425,11 @@ sequential_pal          Sequential palette
 set_edge_attr           Set edge attributes
 set_graph_attr          Set a graph attribute
 set_vertex_attr         Set vertex attributes
+set_vertex_attrs        Set multiple vertex attributes
 shapes                  Various vertex shapes when plotting igraph
                         graphs
 similarity              Similarity measures of two vertices
+simple_cycles           Finds all simple cycles in a graph.
 simplified              Constructor modifier to drop multiple and loop
                         edges
 simplify                Simple graphs
@@ -435,10 +450,10 @@ subgraph_isomorphisms   All isomorphic mappings between a graph and
                         subgraphs of another graph
 tail_of                 Tails of the edge(s) in a graph
 time_bins               SIR model on graphs
-tkigraph                Experimental basic igraph GUI
 tkplot                  Interactive plotting of graphs
 to_prufer               Convert a tree graph to its Prüfer sequence
 topo_sort               Topological sorting of vertices in a graph
+transitive_closure      Transitive closure of a graph
 transitivity            Transitivity of a graph
 triad_census            Triad census, subgraphs with three vertices
 triangles               Find triangles in graphs

@@ -1,6 +1,6 @@
 R for Windows FAQ
 Frequently Asked Questions on R for Windows
-Version for R-4.4.1
+Version for R-4.6.2
 B. D. Ripley and D. J. Murdoch, updates by T. Kalibera
 
 
@@ -19,7 +19,7 @@ R for Windows FAQ
   2.9 How can I keep workspaces for different projects in different directories?
   2.10 How do I print from R?
   2.11 Can I use ‘R CMD BATCH’?
-  2.12 Can I use R-4.4.1 with ESS and Emacs?
+  2.12 Can I use R-4.6.2 with ESS and Emacs?
   2.13 What are HOME and working directories?
   2.14 How do I set environment variables?
   2.15 R can't find my file, but I know it is there!
@@ -47,7 +47,7 @@ R for Windows FAQ
   3.7 The dialog buttons are not translated.
 4 Packages
   4.1 Can I install packages into libraries in this version?
-  4.2 I don't have permission to write to the ‘R-4.4.1\library’ directory.
+  4.2 I don't have permission to write to the R ‘library’ directory.
   4.3 The packages I installed do not appear in the HTML help system.
   4.4 My functions are not found by the HTML help search system.
   4.5 Loading a package fails.
@@ -84,6 +84,7 @@ R for Windows FAQ
   8.7 The output from my Fortran code disappears. Why?
   8.8 The console freezes when my compiled code is running.
 
+
 R for Windows FAQ
 *****************
 
@@ -98,8 +99,8 @@ that version.  The main R FAQ can be found at
 
 The information here applies only to recent versions of R for Windows.
 It is biased towards users of 64-bit Windows and since R 4.2.0, only
-64-bit builds of R are provided.  R 4.4.0 has experimental native
-support for Windows on 64-bit ARM.
+64-bit builds of R are provided.  R since version 4.4.0 has experimental
+native support for Windows on 64-bit ARM.
 
 
 2 Installation and Usage
@@ -111,7 +112,7 @@ support for Windows on 64-bit ARM.
 Go to any CRAN site (see <https://CRAN.R-project.org/mirrors.html> for a
 list), navigate to the ‘bin/windows/base’ directory and collect the
 file(s) you need.  The current release is distributed as an installer
-‘R-4.4.1-win.exe’ of about 80MB.
+‘R-4.6.2-win.exe’ of about 80MB.
 
 There are also links on that page to the ‘r-patched’ and ‘r-devel’
 snapshots.  These are frequently updated builds of development versions
@@ -123,9 +124,9 @@ stable and likely to contain bugs, be careful if you use it.
 2.2 How do I install R for Windows?
 ===================================
 
-Current binary versions of R are known to run on Windows 7 or later.  R
-4.1 is the last version that supported 32-bit versions: *Note Can I use
-R on 64-bit Windows?::.  Windows Vista is no longer supported.
+Current binary versions of R are known to run on Windows 10 or later.  R
+4.1 is the last version that supported 32-bit versions: See Can I use R
+on 64-bit Windows?.  Windows Vista, 7 and 8 are no longer supported.
 
 R 4.2.0 and later require the Universal C Runtime (UCRT), which is
 included in Windows 10 and Windows Server 2016 or newer.  On earlier
@@ -133,29 +134,35 @@ versions of Windows, UCRT has to be installed before installing R. UCRT
 is available for Windows since Windows Vista SP2 and Windows Server 2008
 SP2.
 
+Rtools45 requires at least Windows 8.1.  This requirement comes from
+Msys2, so it might still be possible to use build tools from an older
+version of Rtools or Msys2 with the current toolchain and libraries from
+Rtools, but R 4.5.0 is no longer supported there, anyway.
+
 We primarily test on versions of Windows currently supported by
 Microsoft, recently mainly Windows 10, Windows Server 2022 and sometimes
 on Windows 11.  The most thorough testing is done via CRAN packages
-checks: for R 4.3-4.4 this has been on Windows Server 2022.  R 4.3-4.4.0
+checks: for R 4.3-4.5 this has been on Windows Server 2022.  R 4.3-4.4.0
 has been tested to install, start and pass its own checks also on
 Windows 7 and Windows 8.1, but it has not been tested with contributed
-packages.
+packages.  Since version 4.5.0, R is no longer tested on these systems
+(note MiKTeX no longer supports them).
 
 For UTF-8 to be the native encoding, you need R at least 4.2 and at
 least Windows 10 (version 1903) on desktop systems, Windows Server 2022
 on long-term support server systems or Windows Server 1903 from the
 semi-annual channel.
 
-R 4.4 has experimental native support for Windows on ARM, which requires
-at least Windows 11.  The testing of native builds of R on Windows on
-ARM has been limited.  R was tested to install, start and pass its own
-checks, but there were no regular CRAN package checks and the number of
-installable CRAN packages was lower than on Intel.  One can also install
-R 4.4 for Intel on Windows on ARM and use it via emulation, but
-numerical differences have been observed.  The native build on R for
-Windows on ARM installs into a different directory by default and uses a
-different library, so it can coexist with an installation of the Intel
-build.
+Since version 4.4.0, R has experimental native support for Windows on
+ARM, which requires at least Windows 11.  The testing of native builds
+of R on Windows on ARM has been limited.  R was tested to install, start
+and pass its own checks, but there were no regular CRAN package checks
+and the number of installable CRAN packages was lower than on Intel.
+One can also install R for Intel on Windows on ARM and use it via
+emulation, but numerical differences have been observed.  The native
+build on R for Windows on ARM installs into a different directory by
+default and uses a different library, so it can coexist with an
+installation of the Intel build.
 
 Your file system must allow case-honouring long file names (as is likely
 except perhaps for some network-mounted systems).  An installation takes
@@ -180,7 +187,7 @@ even on the system drive.
 Installing to a network share (a filepath starting with ‘\\machine\...’)
 is not supported: such paths will need to be mapped to a network drive.
 
-To install use ‘R-4.4.1-win.exe’.  Just double-click on the icon and
+To install use ‘R-4.6.2-win.exe’.  Just double-click on the icon and
 follow the instructions.  If you have an account with Administrator
 privileges you will be able to install R in the ‘Program Files’ area and
 to set all the optional registry entries; otherwise you will only be
@@ -210,7 +217,7 @@ for installation, you may need to copy the shortcut before editing it.)
 
 On some systems with R prior to 4.2 you will have two shortcuts, one for
 32-bit with a label starting ‘R i386’ and one for 64-bit starting ‘R
-x64’ (*note Should I run 32-bit or 64-bit R?::)
+x64’ (see Should I run 32-bit or 64-bit R?)
 
 You may also want to add command-line arguments at the end of the Target
 field (_after_ any final double quote, and separated by a space), for
@@ -375,7 +382,7 @@ Exclude ‘\x64’ from the above with native builds of R on ARM.
 The purpose of ‘2>&1’ is to redirect warnings and errors to the same
 file as normal output.
 
-2.12 Can I use R-4.4.1 with ESS and Emacs?
+2.12 Can I use R-4.6.2 with ESS and Emacs?
 ==========================================
 
 Yes.  ESS has for a long time supported R under Windows: it does so by
@@ -461,7 +468,7 @@ which these options are listed, that is the command line then
 
 How did you specify it?  Backslashes have to be doubled in R character
 strings, so for example one needs
-‘"d:\\R-4.4.1\\library\\xgobi\\scripts\\xgobi.bat"’.  You can make life
+‘"d:\\R-4.6.2\\library\\xgobi\\scripts\\xgobi.bat"’.  You can make life
 easier for yourself by using forward slashes as path separators: they do
 work under Windows.  You should include the file extension (e.g.
 ‘"xgobi.bat"’ rather than just ‘"xgobi"’); sometimes this isn't shown in
@@ -504,9 +511,9 @@ Administrator installs) ‘Associate R with .RData files’.
 If you tick the first option, the following string entries are added to
 the Windows registry:
    • ‘HKEY_LOCAL_MACHINE\Software\R-core\R\Current Version’ contains the
-     version number, currently 4.4.1.
+     version number, currently 4.6.2.
    • ‘HKEY_LOCAL_MACHINE\Software\R-core\R\[version]\InstallPath’ (where
-     ‘[version]’ is currently 4.4.1) contains the path to the R home
+     ‘[version]’ is currently 4.6.2) contains the path to the R home
      directory.
 If you do not have administrative privileges on the machine while
 running the installer, then the entries are created under
@@ -626,9 +633,9 @@ packages use multiple CPUs or multiple threads.
 2.23 Does R run under Windows 7/8/10/11/Server 2012/2016/2022?
 ==============================================================
 
-R 4.4 code base still conservatively uses features of Windows 7 and
+R 4.5 code base still conservatively uses features of Windows 7 and
 later only when available, and otherwise falls back to older features,
-so it might still run on 7, but this is minimally tested (see Q2.2), and
+so it might still run on 7, but this is no longer tested (see Q2.2), and
 the code is tuned for newer systems.  Some performance work-arounds for
 old Windows systems past their end of support may be removed, such as a
 custom memory allocator removed in R 4.2.
@@ -696,15 +703,15 @@ without credentials.)  There are several ways around.
      used to install R.
 
      For an installation to be used by a single user, the simplest way
-     is to make use of a 'personal library': *Note I don't have
-     permission to write to the R-4.4.1\library directory::.
+     is to make use of a 'personal library': See I don't have permission
+     to write to the R library directory.
 
      For a site installation, you can create a site-wide library
      directory anywhere convenient, and add it to the default package
      search path for all users via ‘R_LIBS_SITE’ in ‘etc\Renviron.site’.
-     *Note What are HOME and working directories?::.  There is a
-     standard location for a site library, the ‘site-library’ directory
-     in the top-level R folder (which you would need to create with full
+     See What are HOME and working directories?.  There is a standard
+     location for a site library, the ‘site-library’ directory in the
+     top-level R folder (which you would need to create with full
      control for the R installation account).  This will be used for
      installation in preference to the main library folder if it exists.
 
@@ -878,7 +885,7 @@ that (or install R for the first time), you need to edit the ‘PATH’.
 
 The element you want to add to the path is something like
 
-     c:\Program Files\R\R-4.4.0\bin\x64
+     c:\Program Files\R\R-4.5.0\bin\x64
 
 for 64-bit ‘Rcmd.exe’, replacing ‘x64’ by ‘i386’ for 32-bit, removing
 ‘x64’ for native build on ARM.
@@ -989,10 +996,10 @@ completely standard Windows practice (and necessary as different users
 of the computer may use different languages).
 
 The language R uses for menus and messages is determined by the
-_locale_: please read the appropriate manual ('R Installation and
-Administration') for the details.  You can ensure that R uses English
-messages by appending ‘LANGUAGE=en’ to the shortcut you use to start R,
-or setting it in the ‘Rconsole’ file.
+_locale_: please read the appropriate manual ((R-admin)) for the
+details.  You can ensure that R uses English messages by appending
+‘LANGUAGE=en’ to the shortcut you use to start R, or setting it in the
+‘Rconsole’ file.
 
 3.5 I would like to be able to use Japanese fonts.
 ==================================================
@@ -1060,22 +1067,22 @@ You can install binary packages either from a repository such as CRAN or
 from a local ‘.zip’ file by using ‘install.packages’: see its help page.
 There are menu items on the ‘Packages’ menu to provide a point-and-click
 interface to package installation.  The packages for each minor (4.x.?)
-version will be stored in a separate area, so for R 4.4.?  the files are
-in ‘bin/windows/contrib/4.4’.
+version will be stored in a separate area, so for R 4.5.?  the files are
+in ‘bin/windows/contrib/4.5’.
 
 If there is no binary package or that is not up-to-date or you prefer
-compiling from source, read the 'R Installation and Administration'
-manual section on 'Add-on Packages'.  Source packages which contain no
-C/C++/Fortran code which needs compilation can simply be installed by
-‘install.packages(type = "source")’ or ‘R CMD INSTALL pkgname’ at a
-Windows command prompt.  For packages with code that needs compilation
-you will need to collect and install several tools: you can download
-them via the portal at <https://CRAN.R-project.org/bin/windows/Rtools/>
-and check for more detailed instructions there.  Once you have done so,
-just run ‘R CMD INSTALL pkgname’ at a Windows command prompt.  To check
-the package (including running all the examples on its help pages and in
-its test suite, if any) use ‘R CMD check pkgname’: see the _'Writing R
-Extensions'_ manual.
+compiling from source, see (R-admin)Add-on packages.  Source packages
+which contain no C/C++/Fortran code which needs compilation can simply
+be installed by ‘install.packages(type = "source")’ or ‘R CMD INSTALL
+PKGNAME’ at a Windows command prompt.  For packages with code that needs
+compilation you will need to collect and install several tools: you can
+download them via the portal at
+<https://CRAN.R-project.org/bin/windows/Rtools/> and check for more
+detailed instructions there.  Once you have done so, just run ‘R CMD
+INSTALL PKGNAME’ at a Windows command prompt.  To check the package
+(including running all the examples on its help pages and in its test
+suite, if any) use ‘R CMD check PKGNAME’: see (R-exts)Checking and
+building packages.
 
 Note that setting up Windows to install a source package that needs
 compilation is rather tricky; please do ensure that you have followed
@@ -1086,14 +1093,14 @@ If you have a source package that is known to work on a Unix-alike
 system, you can try the automated Windows binary package builder
 documented at <https://win-builder.R-project.org>.
 
-The native (default) builds of R 4.4.0 for Windows on ARM only install
+The native (default) builds of R 4.5.0 for Windows on ARM only install
 packages from source.  This may be changed in the future.
 
-4.2 I don't have permission to write to the ‘R-4.4.1\library’ directory.
-========================================================================
+4.2 I don't have permission to write to the R ‘library’ directory.
+==================================================================
 
 You can install packages anywhere and use the environment variable
-‘R_LIBS’ (*note How do I set environment variables?::) to point to the
+‘R_LIBS’ (see How do I set environment variables?) to point to the
 library location(s).
 
 Suppose your packages are installed in ‘p:\myRlib’.  Then you can EITHER
@@ -1123,7 +1130,7 @@ if ‘update.packages’ offers to update packages for you in a library
 where you do not have write permission.
 
 There can be additional security issues under Windows Vista and later:
-*Note Does R run under Windows 7?::.
+See Does R run under Windows 7?.
 
 4.3 The packages I installed do not appear in the HTML help system.
 ===================================================================
@@ -1149,7 +1156,7 @@ You can tell the version the package was compiled for by looking at the
 For a small number of binary packages you need to install additional
 software and have its DLLs in your ‘PATH’.  Windows will normally give
 an informative message about a certain DLL not being found.  See
-<https://CRAN.R-project.org/bin/windows/contrib/4.4/ReadMe> for a
+<https://CRAN.R-project.org/bin/windows/contrib/4.5/ReadMe> for a
 listing of some of these packages (notably ‘RGtk2’, ‘cairoDevice’,
 ‘rggobi’, ‘rJava’, ‘rjags’ and some of the packages connecting to
 databases).
@@ -1220,7 +1227,7 @@ as shown in the ‘Select repositories...’ item on the ‘Packages’ menu?
 
 This reads from the tab-delimited file ‘R_HOME\etc\repositories’, which
 you can edit, or put a modified copy at ‘.R\repositories’ in your HOME
-directory (*note What are HOME and working directories?::).
+directory (see What are HOME and working directories?).
 
 4.10 Help is not shown for some of the packages
 ===============================================
@@ -1349,7 +1356,7 @@ only the 32-bit installation can be tested.
 ==========================================================================
 
    • R commands can be interrupted by <Esc> in ‘Rgui.exe’ and
-     <Ctrl-break> or <Ctrl-C> in ‘Rterm.exe’: <Ctrl-C> is used for
+     ‘Ctrl-break’ or ‘Ctrl-C’ in ‘Rterm.exe’: ‘Ctrl-C’ is used for
      copying in ‘Rgui.exe’.
 
    • Command-line editing is always available, but is somewhat simpler
@@ -1366,7 +1373,7 @@ only the 32-bit installation can be tested.
 5.2 I hear about some nifty features: please tell me about them!
 ================================================================
 
-You have read the file ‘README.R-4.4.1’?  There are file menus on the R
+You have read the file ‘README.R-4.6.2’?  There are file menus on the R
 console, pager and graphics windows.  You can source and save from those
 menus, and copy the graphics to ‘png’, ‘jpeg’, ‘bmp’, ‘postscript’,
 ‘PDF’ or ‘metafile’.  There are right-click menus giving shortcuts to
@@ -1376,7 +1383,7 @@ frequent operations.
 If you resize the R console the ‘options(width=)’ is automatically set
 to the console width (unless disabled in the configuration file).
 
-The graphics has a history mechanism.  As ‘README.R-4.4.1’ says:
+The graphics has a history mechanism.  As ‘README.R-4.6.2’ says:
 
      'The History menu allows the recording of plots.  When plots have
      been recorded they can be reviewed by <PgUp> and <PgDn>, saved and
@@ -1432,16 +1439,16 @@ on it).
 5.5 What does TAB completion do?
 ================================
 
-Both ‘Rgui’ and ‘Rterm’ support ‘TAB’ completion.  Hitting ‘TAB’ whilst
+Both ‘Rgui’ and ‘Rterm’ support <TAB> completion.  Hitting <TAB> whilst
 entering a command line completes the current 'word' as far as is
-unambiguously possible.  Hitting ‘TAB’ a second time then shows a list
+unambiguously possible.  Hitting <TAB> a second time then shows a list
 of possible completions (or the first few if there are many): the user
-can then enter one or more characters and hit ‘TAB’ again.
+can then enter one or more characters and hit <TAB> again.
 
 What is it 'completing'?  There are two modes: within an unterminated
 (single- or double-) quoted expression it completes file paths.(1)
 Otherwise, it is completing R expressions: most obviously it will match
-visible R object names and keywords, so ‘apr’ followed by ‘TAB’ will (in
+visible R object names and keywords, so ‘apr’ followed by <TAB> will (in
 a vanilla session) complete to ‘apropos’.  After a function name and
 parenthesis (e.g. ‘apropos(’) it will complete argument names (and ‘=’),
 and after ‘$’ or ‘@’ it will complete list components or slot names
@@ -1528,7 +1535,7 @@ UTF-8 and so these problems should disappear.
 
 This is deliberate: the console output is buffered and re-written in
 chunks to be faster and less distracting.  You can turn buffering off or
-on from the 'Misc' menu or the right-click menu: <Ctrl-W> toggles the
+on from the 'Misc' menu or the right-click menu: ‘Ctrl-W’ toggles the
 setting.
 
 If you are sourcing R code or writing from a function, there is another
@@ -1540,8 +1547,8 @@ buffer and so update the console.
 
 They only *seem* to be truncated: that $ at the end indicates you can
 scroll the window to see the rest of the line.  Use the horizontal
-scrollbar or the <CTRL + left/right arrow> keys to scroll horizontally.
-(The <left/right arrow> keys work in the pager too.)
+scrollbar or the ‘<CTRL> + left/right arrow’ keys to scroll
+horizontally.  (The <left/right arrow> keys work in the pager too.)
 
 
 8 Building from Source
@@ -1550,8 +1557,7 @@ scrollbar or the <CTRL + left/right arrow> keys to scroll horizontally.
 8.1 How can I compile R from source?
 ====================================
 
-See the 'R Installation and Administration' manual (for the version of R
-you want to install).
+See (R-admin) (for the version of R you want to install).
 
 8.2 Can I use a fast BLAS?
 ==========================
@@ -1566,12 +1572,10 @@ matrices is not often an important part of R computations, and more
 typical calculations on small matrices may run slower.
 
 BLAS support is supplied by the single DLL ‘R_HOME\bin\x64\Rblas.dll’,
-and you can add a fast BLAS just by replacing that.  Replacements for
-32-bit R and some of the older common chips are available on CRAN in
-directory ‘bin/windows/contrib/ATLAS’.  See the R Installation and
-Administration' manual for how to build an ATLAS ‘Rblas.dll’ tuned to
-your system using the R sources.  Unfortunately the process has been
-less successful when tried for the common current CPUs.
+and you can add a fast BLAS just by replacing that.  See (R-admin) for
+how to build an ATLAS ‘Rblas.dll’ tuned to your system using the R
+sources.  Unfortunately the process has been less successful when tried
+for the common current CPUs.
 
 With a native build of R on ARM, exclude ‘\x64’ from the above.
 
@@ -1582,9 +1586,8 @@ slightly less accurate) results than the reference BLAS included in R.
 =====================================
 
 We strongly encourage you to do this _via_ building an R package: see
-the _'Writing R Extensions'_ manual.  In any event you should get and
-install the tools and toolchain mentioned in the 'R Installation and
-Administration' manual.  Then you can use
+(R-exts).  In any event you should get and install the tools and
+toolchain mentioned in (R-admin).  Then you can use
      ...\bin\x64\R CMD SHLIB foo.c bar.f
 to make ‘foo.dll’.  Use ‘...\bin\x64\R CMD SHLIB --help’ for further
 options, or see ‘?SHLIB’.  With a native build of R on ARM, exclude
@@ -1602,8 +1605,7 @@ and make a debug version of your package by
 
      Rcmd INSTALL --debug mypkg
 
-See the 'R Installation and Administration' manual (for the version of R
-you want to install) and
+See (R-admin) (for the version of R you want to install) and
 <https://CRAN.R-project.org/bin/windows/Rtools/> for links to detailed
 information on how to build R and R packages from source using
 corresponding versions of Rtools and for additional hints for debugging
@@ -1613,13 +1615,13 @@ description here only covers Intel builds of R.
 You will need a suitable version of ‘gdb’ which matches your compiler.
 Then you can debug by
 
-     gdb /path/to/R-4.4.1/bin/x64/Rgui.exe
+     gdb /path/to/R-4.6.2/bin/x64/Rgui.exe
 
 (or use ‘Rterm.exe’.)  However, note
 
    • ‘gdb’ may only be able to find the source code if we run in the
-     location where the source was compiled (‘R-4.4.1/src/gnuwin32’ for
-     the main system, ‘R-4.4.1/src/library/mypkg/src’ for a package),
+     location where the source was compiled (‘R-4.6.2/src/gnuwin32’ for
+     the main system, ‘R-4.6.2/src/library/mypkg/src’ for a package),
      unless told otherwise by the ‘directory’ command.  It is most
      convenient to set a list of code locations via ‘directory’ commands
      in the file ‘.gdbinit’ in the directory from which ‘gdb’ is run.
@@ -1686,21 +1688,21 @@ console: see the next section.
 The ‘Rgui.exe’ console is a Windows application: writing to ‘stdout’ or
 ‘stderr’ will not produce output in the console.  (This will work with
 ‘Rterm.exe’.)  Use ‘Rprintf’ or ‘REprintf’ instead.  These are declared
-in header file ‘R_ext/PrtUtil.h’.
+in header file ‘R_ext/Print.h’.
 
-Note that output from the console is delayed (*note The output to the
-console seems to be delayed::), so that you will not normally see any
+Note that output from the console is delayed (see The output to the
+console seems to be delayed), so that you will not normally see any
 output before returning to the R prompt.
 
 8.7 The output from my Fortran code disappears. Why?
 ====================================================
 
 Writing to Fortran output writes to a file, not the ‘Rgui’ console.  Use
-one of the subroutines ‘dblepr’, ‘intpr’ or ‘realpr’ documented in the
-_'Writing R Extensions'_ manual.
+one of the subroutines ‘dblepr’, ‘intpr’ or ‘realpr’, see
+(R-exts)Printing from Fortran.
 
-Note that output from the console is delayed (*note The output to the
-console seems to be delayed::), so that you will not normally see any
+Note that output from the console is delayed (see The output to the
+console seems to be delayed), so that you will not normally see any
 output before returning to the R prompt even when using the ‘xxxpr’
 subroutines.
 
@@ -1715,5 +1717,5 @@ then ‘R_ProcessEvents()’.
 
 
 
-Last edited 2022-04-12: comments to <R-windows@R-project.org>
+Last edited 2024-04-05: comments to <R-windows@R-project.org>
 

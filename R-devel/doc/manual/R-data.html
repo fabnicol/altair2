@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html>
-<!-- Created by GNU Texinfo 7.1, https://www.gnu.org/software/texinfo/ -->
+<!-- Created by GNU Texinfo 7.2, https://www.gnu.org/software/texinfo/ -->
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<!-- This manual is for R, version 4.4.1 (2024-06-14).
+<!-- This manual is for R, version 4.6.2 (2026-10-29).
 
-Copyright © 2000-2024 R Core Team
+Copyright © 2000-2026 R Core Team
 
 Permission is granted to make and distribute verbatim copies of this
 manual provided the copyright notice and this permission notice are
@@ -22,7 +22,6 @@ except that this permission notice may be stated in a translation
 approved by the R Core Team. -->
 <title>R Data Import/Export</title>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="R Data Import/Export">
 <meta name="keywords" content="R Data Import/Export">
 <meta name="resource-type" content="document">
@@ -33,9 +32,19 @@ approved by the R Core Team. -->
 <link href="#Top" rel="start" title="Top">
 <link href="#Function-and-variable-index" rel="index" title="Function and variable index">
 <link href="#SEC_Contents" rel="contents" title="Table of Contents">
+<link href="../html/index.html" rel="up" title="(dir)">
 <link href="#Acknowledgements" rel="next" title="Acknowledgements">
 <style type="text/css">
 <!--
+/* Rman.css ... Style for on-screen presentation of the R manuals */
+/* Part of the R package, https://www.R-project.org */
+/* Copyright (C) 2025 The R Foundation */
+/* Distributed under GPL 2 or later */
+
+
+/* Body ---------------------------------------------------- */
+
+
 a.copiable-link {visibility: hidden; text-decoration: none; line-height: 0em}
 a.summary-letter-printindex {text-decoration: none}
 div.example {margin-left: 3.2em}
@@ -46,78 +55,152 @@ th.entries-header-printindex {text-align:left}
 th.sections-header-printindex {text-align:left; padding-left: 1em}
 ul.toc-numbered-mark {list-style: none}
 body {
-    margin-left: 5%;
-    margin-right: 5%;
+  background-color: #e7e7e7; /* from GNU's style.css */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; /* match www.R-project.org */
+  line-height: 1.4; /* to improve readability */
+  max-width: 100ch; /* long lines are hard to read */
+  margin-left: auto;
+  margin-right: auto;
 }
 
-h1 {             
-    background: white;
-    color: rgb(25%, 25%, 25%);
-    font-family: monospace;
-    font-size: xx-large;
-    text-align: center;
-}
-
-h2 {
-    background: white;
-    color: rgb(40%, 40%, 40%);
-    font-family: monospace;
-    font-size: x-large;
-    text-align: center;
-}
-
-h3 {
-    background: white;
-    color: rgb(40%, 40%, 40%);
-    font-family: monospace;
-    font-size: large;
-}
-
-h4 {
-    background: white;
-    color: rgb(40%, 40%, 40%);
-    font-family: monospace;
-}
-
-span.samp {
-    font-family: monospace;
-}
-
-span.command {
-    font-family: monospace;
-}
-
-span.option {
-    font-family: monospace;
-}
-
-span.file {
-    font-family: monospace;
-}
-
-span.env {
-    font-family: monospace;
-}
-
-ul {
-    margin-top: 0.25ex;
-    margin-bottom: 0.25ex;
-}
-
-li {
-    margin-top: 0.25ex;
-    margin-bottom: 0.25ex;
-}
-
-p {
-    margin-top: 0.6ex;
-    margin-bottom: 1.2ex;
+/* add borders and padding for both top-level divs, following GNU style */
+/* (class names changed in Texinfo 7, so use a universal selector) */
+body > * {
+  background-color: white;
+  padding: 1em 2em; /* reduced below for narrow screens */
+  border: 1px solid #c0c0c0;
 }
 
 /* hide top navigation bar in Texinfo >= 6.8 output */
+/* (class name changed in Texinfo 7) */
 #Top > .header, #Top > .nav-panel {
-    display: none
+  display: none
 }
+
+/* for narrow screens */
+@media screen and (width < 938px) { /* empirically determined for smooth transition */
+  body {
+    max-width: 95%;
+  }
+  body > * {
+    padding: .5em 1em;
+  }
+}
+
+
+/* Nav bar ------------------------------------------------- */
+
+/* to see the separating line when jumping between sections */
+/* (class name changed in Texinfo 7) */
+.section hr, .section-level-extent hr {
+  margin: 2em 0 -0.5em 0;
+}
+
+/* (class name changed in Texinfo 7) */
+.header, .nav-panel {
+  font-size: smaller;
+  padding: .5em 2em 0 2em;
+  text-align: center;
+}
+
+
+/* Header styling ----------------------------------------- */ 
+
+/* black is too strong for large bold text (from GNU style) */
+h1, h2, h3, h4 { color: #333; }
+
+h1 {
+  font-size: 2.5em;
+  font-family: monospace;
+  text-align: center;
+}
+h2 { font-size: 1.8em;  }
+h3 { font-size: 1.35em; }
+h4 { font-size: 1.2em;  }
+
+
+/* Links --------------------------------------------------- */
+
+/* match R-project.org colour & only show underline on hover */
+a:any-link {color: #3864BA; text-decoration: none;}
+a:any-link:hover {text-decoration: underline;}
+
+/* TOC/menus: bold chapters, hide subsections */
+.contents ul { font-weight: bold; }
+.contents ul ul { font-weight: normal; }
+.contents ul ul ul { display: none; }
+
+/* increase list spacing and sync with embedded paras */
+ol li { margin: 1em 0; }
+ul li { margin: 0.5em 0; }
+ul ul li, ul.mini-toc li, ul li p, ol li p { margin: 0.3em 0; }
+
+
+/* Code ---------------------------------------------------- */
+
+/* code blocks: remove indentation, highlight instead */
+div.example {
+  margin-left: revert; /* revert Texinfo styling */
+  background-color: #f5f5f5;
+}
+pre {
+  padding: 0.5em;
+  overflow: auto;
+  line-height: 1.6; /* more spaced */
+}
+
+/* inline code: Padding is bad with outer quotes from @samp, but we */
+/* need Texinfo >= 7 for targeted styling, so keep minimal for now. */
+/* We also might not want highlighting for, e.g., env and file. */
+code, kbd, samp, tt.key {
+  font-size: 1.15em; /* match body text */
+  /* background-color: #f5f5f5; padding: 2px 4px; */
+}
+tt.key {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* sometimes used for code comments */
+/* (class name changed in Texinfo 7) */
+span.roman, span.r {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+
+/* Tables -------------------------------------------------- */
+
+table {
+  background: white; /* in case it overflows the body */
+}
+td, th {
+  text-align: left;
+  line-height: 1.2;
+  padding: .2em .3em; /* rows need to be distinguishable from linebreaks */
+}
+
+/* for @cartouche (often embedding a code example) */
+table.cartouche {
+  width: 100%;
+  padding: 0 .5em;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+table.cartouche * {
+  border: 0;
+  padding: 0;
+  background-color: white; /* remove extra code highlighting */
+}
+
+
+/* Minor tweaks -------------------------------------------- */
+
+/* Texinfo's image scaling only deals with printed output */
+img { max-width: 100%; }
+
+/* hide redundant line; top-level divs have a border */
+/* (class name changed in Texinfo 7) */
+.footnote hr, .footnotes-segment hr { display: none; }
 
 -->
 </style>
@@ -148,20 +231,18 @@ p {
 
 
 
-
-
 <div class="top-level-extent" id="Top">
 <div class="nav-panel">
 <p>
-Next: <a href="#Acknowledgements" accesskey="n" rel="next">Acknowledgements</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Acknowledgements" accesskey="n" rel="next">Acknowledgements</a>, Up: <a href="../html/index.html" accesskey="u" rel="up">(dir)</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h1 class="top" id="R-Data-Import_002fExport"><span>R Data Import/Export<a class="copiable-link" href="#R-Data-Import_002fExport"> &para;</a></span></h1>
 
 <p>This is a guide to importing and exporting data to and from R.
 </p>
-<p>This manual is for R, version 4.4.1 (2024-06-14).
+<p>This manual is for R, version 4.6.2 (2026-10-29).
 </p>
-<p>Copyright &copy; 2000&ndash;2024 R Core Team
+<p>Copyright &copy; 2000&ndash;2026 R Core Team
 </p>
 <blockquote class="quotation">
 <p>Permission is granted to make and distribute verbatim copies of this
@@ -181,79 +262,80 @@ approved by the R Core Team.
 
 
 
-<div class="element-contents" id="SEC_Contents">
+
+<div class="region-contents" id="SEC_Contents">
 <h2 class="contents-heading">Table of Contents</h2>
 
 <div class="contents">
 
 <ul class="toc-numbered-mark">
-  <li><a id="toc-Acknowledgements-1" href="#Acknowledgements">Acknowledgements</a></li>
-  <li><a id="toc-Introduction-1" href="#Introduction">1 Introduction</a>
+  <li><a id="toc-Acknowledgements" href="#Acknowledgements">Acknowledgements</a></li>
+  <li><a id="toc-Introduction" href="#Introduction">1 Introduction</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Imports-1" href="#Imports">1.1 Imports</a>
+    <li><a id="toc-Imports" href="#Imports">1.1 Imports</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Encodings-1" href="#Encodings">1.1.1 Encodings</a></li>
+      <li><a id="toc-Encodings" href="#Encodings">1.1.1 Encodings</a></li>
     </ul></li>
-    <li><a id="toc-Export-to-text-files-1" href="#Export-to-text-files">1.2 Export to text files</a></li>
-    <li><a id="toc-XML-1" href="#XML">1.3 XML</a></li>
+    <li><a id="toc-Export-to-text-files" href="#Export-to-text-files">1.2 Export to text files</a></li>
+    <li><a id="toc-XML" href="#XML">1.3 XML</a></li>
   </ul></li>
-  <li><a id="toc-Spreadsheet_002dlike-data-1" href="#Spreadsheet_002dlike-data">2 Spreadsheet-like data</a>
+  <li><a id="toc-Spreadsheet_002dlike-data" href="#Spreadsheet_002dlike-data">2 Spreadsheet-like data</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Variations-on-read_002etable-1" href="#Variations-on-read_002etable">2.1 Variations on <code class="code">read.table</code></a></li>
-    <li><a id="toc-Fixed_002dwidth_002dformat-files-1" href="#Fixed_002dwidth_002dformat-files">2.2 Fixed-width-format files</a></li>
-    <li><a id="toc-Data-Interchange-Format-_0028DIF_0029-1" href="#Data-Interchange-Format-_0028DIF_0029">2.3 Data Interchange Format (DIF)</a></li>
-    <li><a id="toc-Using-scan-directly-1" href="#Using-scan-directly">2.4 Using <code class="code">scan</code> directly</a></li>
-    <li><a id="toc-Re_002dshaping-data-1" href="#Re_002dshaping-data">2.5 Re-shaping data</a></li>
-    <li><a id="toc-Flat-contingency-tables-1" href="#Flat-contingency-tables">2.6 Flat contingency tables</a></li>
+    <li><a id="toc-Variations-on-read_002etable" href="#Variations-on-read_002etable">2.1 Variations on <code class="code">read.table</code></a></li>
+    <li><a id="toc-Fixed_002dwidth_002dformat-files" href="#Fixed_002dwidth_002dformat-files">2.2 Fixed-width-format files</a></li>
+    <li><a id="toc-Data-Interchange-Format-_0028DIF_0029" href="#Data-Interchange-Format-_0028DIF_0029">2.3 Data Interchange Format (DIF)</a></li>
+    <li><a id="toc-Using-scan-directly" href="#Using-scan-directly">2.4 Using <code class="code">scan</code> directly</a></li>
+    <li><a id="toc-Re_002dshaping-data" href="#Re_002dshaping-data">2.5 Re-shaping data</a></li>
+    <li><a id="toc-Flat-contingency-tables" href="#Flat-contingency-tables">2.6 Flat contingency tables</a></li>
   </ul></li>
-  <li><a id="toc-Importing-from-other-statistical-systems-1" href="#Importing-from-other-statistical-systems">3 Importing from other statistical systems</a>
+  <li><a id="toc-Importing-from-other-statistical-systems" href="#Importing-from-other-statistical-systems">3 Importing from other statistical systems</a>
   <ul class="toc-numbered-mark">
     <li><a id="toc-EpiInfo_002c-Minitab_002c-S_002dPLUS_002c-SAS_002c-SPSS_002c-Stata_002c-Systat" href="#EpiInfo-Minitab-SAS-S_002dPLUS-SPSS-Stata-Systat">3.1 EpiInfo, Minitab, S-PLUS, SAS, SPSS, Stata, Systat</a></li>
-    <li><a id="toc-Octave-1" href="#Octave">3.2 Octave</a></li>
+    <li><a id="toc-Octave" href="#Octave">3.2 Octave</a></li>
   </ul></li>
-  <li><a id="toc-Relational-databases-1" href="#Relational-databases">4 Relational databases</a>
+  <li><a id="toc-Relational-databases" href="#Relational-databases">4 Relational databases</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Why-use-a-database_003f-1" href="#Why-use-a-database_003f">4.1 Why use a database?</a></li>
-    <li><a id="toc-Overview-of-RDBMSs-1" href="#Overview-of-RDBMSs">4.2 Overview of RDBMSs</a>
+    <li><a id="toc-Why-use-a-database_003f" href="#Why-use-a-database_003f">4.1 Why use a database?</a></li>
+    <li><a id="toc-Overview-of-RDBMSs" href="#Overview-of-RDBMSs">4.2 Overview of RDBMSs</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-SQL-queries-1" href="#SQL-queries">4.2.1 <abbr class="acronym">SQL</abbr> queries</a></li>
-      <li><a id="toc-Data-types-1" href="#Data-types">4.2.2 Data types</a></li>
+      <li><a id="toc-SQL-queries" href="#SQL-queries">4.2.1 <abbr class="acronym">SQL</abbr> queries</a></li>
+      <li><a id="toc-Data-types" href="#Data-types">4.2.2 Data types</a></li>
     </ul></li>
-    <li><a id="toc-R-interface-packages-1" href="#R-interface-packages">4.3 R interface packages</a>
+    <li><a id="toc-R-interface-packages" href="#R-interface-packages">4.3 R interface packages</a>
     <ul class="toc-numbered-mark">
       <li><a id="toc-Packages-using-DBI" href="#DBI">4.3.1 Packages using DBI</a></li>
       <li><a id="toc-Package-RODBC" href="#RODBC">4.3.2 Package <strong class="strong">RODBC</strong></a></li>
     </ul></li>
   </ul></li>
-  <li><a id="toc-Binary-files-1" href="#Binary-files">5 Binary files</a>
+  <li><a id="toc-Binary-files" href="#Binary-files">5 Binary files</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Binary-data-formats-1" href="#Binary-data-formats">5.1 Binary data formats</a></li>
-    <li><a id="toc-dBase-files-_0028DBF_0029-1" href="#dBase-files-_0028DBF_0029">5.2 dBase files (DBF)</a></li>
+    <li><a id="toc-Binary-data-formats" href="#Binary-data-formats">5.1 Binary data formats</a></li>
+    <li><a id="toc-dBase-files-_0028DBF_0029" href="#dBase-files-_0028DBF_0029">5.2 dBase files (DBF)</a></li>
   </ul></li>
-  <li><a id="toc-Image-files-1" href="#Image-files">6 Image files</a></li>
-  <li><a id="toc-Connections-1" href="#Connections">7 Connections</a>
+  <li><a id="toc-Image-files" href="#Image-files">6 Image files</a></li>
+  <li><a id="toc-Connections" href="#Connections">7 Connections</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Types-of-connections-1" href="#Types-of-connections">7.1 Types of connections</a></li>
-    <li><a id="toc-Output-to-connections-1" href="#Output-to-connections">7.2 Output to connections</a></li>
-    <li><a id="toc-Input-from-connections-1" href="#Input-from-connections">7.3 Input from connections</a>
+    <li><a id="toc-Types-of-connections" href="#Types-of-connections">7.1 Types of connections</a></li>
+    <li><a id="toc-Output-to-connections" href="#Output-to-connections">7.2 Output to connections</a></li>
+    <li><a id="toc-Input-from-connections" href="#Input-from-connections">7.3 Input from connections</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Pushback-1" href="#Pushback">7.3.1 Pushback</a></li>
+      <li><a id="toc-Pushback" href="#Pushback">7.3.1 Pushback</a></li>
     </ul></li>
-    <li><a id="toc-Listing-and-manipulating-connections-1" href="#Listing-and-manipulating-connections">7.4 Listing and manipulating connections</a></li>
-    <li><a id="toc-Binary-connections-1" href="#Binary-connections">7.5 Binary connections</a>
+    <li><a id="toc-Listing-and-manipulating-connections" href="#Listing-and-manipulating-connections">7.4 Listing and manipulating connections</a></li>
+    <li><a id="toc-Binary-connections" href="#Binary-connections">7.5 Binary connections</a>
     <ul class="toc-numbered-mark">
-      <li><a id="toc-Special-values-1" href="#Special-values">7.5.1 Special values</a></li>
+      <li><a id="toc-Special-values" href="#Special-values">7.5.1 Special values</a></li>
     </ul></li>
   </ul></li>
-  <li><a id="toc-Network-interfaces-1" href="#Network-interfaces">8 Network interfaces</a>
+  <li><a id="toc-Network-interfaces" href="#Network-interfaces">8 Network interfaces</a>
   <ul class="toc-numbered-mark">
-    <li><a id="toc-Reading-from-sockets-1" href="#Reading-from-sockets">8.1 Reading from sockets</a></li>
-    <li><a id="toc-Using-download_002efile-1" href="#Using-download_002efile">8.2 Using <code class="code">download.file</code></a></li>
+    <li><a id="toc-Reading-from-sockets" href="#Reading-from-sockets">8.1 Reading from sockets</a></li>
+    <li><a id="toc-Using-download_002efile" href="#Using-download_002efile">8.2 Using <code class="code">download.file</code></a></li>
   </ul></li>
-  <li><a id="toc-Reading-Excel-spreadsheets-1" href="#Reading-Excel-spreadsheets">9 Reading Excel spreadsheets</a></li>
-  <li><a id="toc-References-1" href="#References">Appendix A References</a></li>
-  <li><a id="toc-Function-and-variable-index-1" href="#Function-and-variable-index" rel="index">Function and variable index</a></li>
-  <li><a id="toc-Concept-index-1" href="#Concept-index" rel="index">Concept index</a></li>
+  <li><a id="toc-Reading-Excel-spreadsheets" href="#Reading-Excel-spreadsheets">9 Reading Excel spreadsheets</a></li>
+  <li><a id="toc-References" href="#References">References</a></li>
+  <li><a id="toc-Function-and-variable-index" href="#Function-and-variable-index" rel="index">Function and variable index</a></li>
+  <li><a id="toc-Concept-index" href="#Concept-index" rel="index">Concept index</a></li>
 </ul>
 </div>
 </div>
@@ -363,6 +445,7 @@ Duncan Temple Lang
 <p>Brian Ripley is the author of the support for connections.
 </p>
 
+
 <hr>
 </div>
 <div class="chapter-level-extent" id="Introduction">
@@ -426,7 +509,7 @@ it is worth searching to see if a suitable package already exists.
 <div class="section-level-extent" id="Imports">
 <div class="nav-panel">
 <p>
-Next: <a href="#Export-to-text-files" accesskey="n" rel="next">Export to text files</a>, Previous: <a href="#Introduction" accesskey="p" rel="prev">Introduction</a>, Up: <a href="#Introduction" accesskey="u" rel="up">Introduction</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Export-to-text-files" accesskey="n" rel="next">Export to text files</a>, Up: <a href="#Introduction" accesskey="u" rel="up">Introduction</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Imports-1"><span>1.1 Imports<a class="copiable-link" href="#Imports-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-scan"></a>
@@ -463,6 +546,7 @@ See <a class="xref" href="#Relational-databases">Relational databases</a>.  Impo
 discussed in <a class="ref" href="#Network-interfaces">Network interfaces</a>.
 </p>
 
+
 <ul class="mini-toc">
 <li><a href="#Encodings" accesskey="1">Encodings</a></li>
 </ul>
@@ -470,7 +554,7 @@ discussed in <a class="ref" href="#Network-interfaces">Network interfaces</a>.
 <div class="subsection-level-extent" id="Encodings">
 <div class="nav-panel">
 <p>
-Previous: <a href="#Imports" accesskey="p" rel="prev">Imports</a>, Up: <a href="#Imports" accesskey="u" rel="up">Imports</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Up: <a href="#Imports" accesskey="u" rel="up">Imports</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Encodings-1"><span>1.1.1 Encodings<a class="copiable-link" href="#Encodings-1"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-Encodings"></a>
@@ -515,6 +599,7 @@ editor to work out its encoding.
 and <code class="code">macintosh</code> is the most portable name for what is sometimes
 called &lsquo;Mac Roman&rsquo; encoding. 
 </p>
+
 <hr>
 </div>
 </div>
@@ -671,6 +756,7 @@ and the <code class="code">options(width)</code> setting may need to be increase
 that will read this text file into another statistical package. There is
 currently support for export to <code class="code">SAS</code>, <code class="code">SPSS</code> and <code class="code">Stata</code>.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="XML">
@@ -717,6 +803,8 @@ provided by package <a class="url" href="https://CRAN.R-project.org/package=xml2
 emphasis on human-readability: it is supported by package
 <a class="url" href="https://CRAN.R-project.org/package=yaml"><strong class="strong">yaml</strong></a>.
 </p>
+
+
 <hr>
 </div>
 </div>
@@ -734,6 +822,7 @@ format of a spreadsheet-like text file, in which the data are presented
 in a rectangular grid, possibly with row and column labels.  In this
 section we consider importing such files into R.
 </p>
+
 <ul class="mini-toc">
 <li><a href="#Variations-on-read_002etable" accesskey="1">Variations on <code class="code">read.table</code></a></li>
 <li><a href="#Fixed_002dwidth_002dformat-files" accesskey="2">Fixed-width-format files</a></li>
@@ -746,7 +835,7 @@ section we consider importing such files into R.
 <div class="section-level-extent" id="Variations-on-read_002etable">
 <div class="nav-panel">
 <p>
-Next: <a href="#Fixed_002dwidth_002dformat-files" accesskey="n" rel="next">Fixed-width-format files</a>, Previous: <a href="#Spreadsheet_002dlike-data" accesskey="p" rel="prev">Spreadsheet-like data</a>, Up: <a href="#Spreadsheet_002dlike-data" accesskey="u" rel="up">Spreadsheet-like data</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Fixed_002dwidth_002dformat-files" accesskey="n" rel="next">Fixed-width-format files</a>, Up: <a href="#Spreadsheet_002dlike-data" accesskey="u" rel="up">Spreadsheet-like data</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Variations-on-read_002etable-1"><span>2.1 Variations on <code class="code">read.table</code><a class="copiable-link" href="#Variations-on-read_002etable-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-read_002etable"></a>
@@ -762,21 +851,7 @@ very large numerical matrices: see <code class="code">scan</code> below.
 <p>Some of the issues to consider are:
 </p>
 <ol class="enumerate">
-<li> <strong class="strong">Encoding</strong>
-
-<p>If the file contains non-<abbr class="acronym">ASCII</abbr> character fields, ensure that
-it is read in the correct encoding.  This is mainly an issue for reading
-Latin-1 files in a UTF-8 locale, which can be done by something like
-</p>
-<div class="example">
-<pre class="example-preformatted">read.table(&quot;file.dat&quot;, fileEncoding=&quot;latin1&quot;)
-</pre></div>
-
-<p>Note that this will work in any locale which can represent Latin-1
-strings, but not many Greek/Russian/Chinese/Japanese &hellip; locales.
-</p>
-
-</li><li> <strong class="strong">Header line</strong>
+<li> <strong class="strong">Header line</strong>
 
 <p>We recommend that you specify the <code class="code">header</code> argument explicitly,
 Conventionally the header line has entries only for the columns and not
@@ -911,10 +986,21 @@ that Unicode escapes such as <code class="code">\u<var class="var">xxxx</var></c
 </p>
 </li><li> <strong class="strong">Encoding</strong>
 
-<p>This can be specified by the <code class="code">fileEncoding</code> argument, for example
+<p>If the file contains non-<abbr class="acronym">ASCII</abbr> character fields, ensure that
+it is read in the correct encoding.  This is mainly an issue for reading
+legacy Latin-1 files in a UTF-8 locale, which can be done by something like
 </p>
 <div class="example">
-<pre class="example-preformatted">fileEncoding = &quot;UCS-2LE&quot;    # Windows ‘Unicode’ files
+<pre class="example-preformatted">read.table(&quot;file.dat&quot;, fileEncoding = &quot;latin1&quot;)
+</pre></div>
+
+<p>Note that this will work in any locale which can represent Latin-1
+strings, but not many Greek/Russian/Chinese/Japanese &hellip; locales.
+</p>
+<p>Other examples for the <code class="code">fileEncoding</code> argument include:
+</p>
+<div class="example">
+<pre class="example-preformatted">fileEncoding = &quot;UCS-2LE&quot;    # Windows 'Unicode' files
 fileEncoding = &quot;UTF-8&quot;
 </pre></div>
 
@@ -1011,11 +1097,11 @@ recommend using the facilities of a language like <code class="code">perl</code>
 pre-process the file.
 <a class="index-entry-id" id="index-perl-1"></a>
 </p>
-
 <a class="index-entry-id" id="index-read_002efortran"></a>
 <p>Function <code class="code">read.fortran</code> is a similar function for fixed-format files,
 using Fortran-style column specifications.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Data-Interchange-Format-_0028DIF_0029">
@@ -1039,6 +1125,7 @@ from there directly.  It is slightly more robust than
 <code class="code">read.table(&quot;clipboard&quot;)</code> in handling spreadsheets with empty
 cells.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Using-scan-directly">
@@ -1181,7 +1268,7 @@ X11        P 23646  50333  V2
 ...
 </pre></div>
 
-<a class="index-entry-id" id="index-unstack_002e"></a>
+<a class="index-entry-id" id="index-unstack"></a>
 <p>Function <code class="code">unstack</code> goes in the opposite direction, and may be
 useful for exporting data.
 </p>
@@ -1213,6 +1300,7 @@ than the one column in this example. With <code class="code">direction=&quot;wid
 <p>Some people prefer the tools in packages <a class="url" href="https://CRAN.R-project.org/package=reshape"><strong class="strong">reshape</strong></a>,
 <a class="url" href="https://CRAN.R-project.org/package=reshape2"><strong class="strong">reshape2</strong></a> and <a class="url" href="https://CRAN.R-project.org/package=plyr"><strong class="strong">plyr</strong></a>.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Flat-contingency-tables">
@@ -1271,6 +1359,7 @@ in the data, and create the contingency table from this using
 <code class="code">xtabs</code>.
 </p>
 
+
 <hr>
 </div>
 </div>
@@ -1300,7 +1389,7 @@ other system.
 <div class="section-level-extent" id="EpiInfo-Minitab-SAS-S_002dPLUS-SPSS-Stata-Systat">
 <div class="nav-panel">
 <p>
-Next: <a href="#Octave" accesskey="n" rel="next">Octave</a>, Previous: <a href="#Importing-from-other-statistical-systems" accesskey="p" rel="prev">Importing from other statistical systems</a>, Up: <a href="#Importing-from-other-statistical-systems" accesskey="u" rel="up">Importing from other statistical systems</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Octave" accesskey="n" rel="next">Octave</a>, Up: <a href="#Importing-from-other-statistical-systems" accesskey="u" rel="up">Importing from other statistical systems</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="EpiInfo_002c-Minitab_002c-S_002dPLUS_002c-SAS_002c-SPSS_002c-Stata_002c-Systat"><span>3.1 EpiInfo, Minitab, S-PLUS, SAS, SPSS, Stata, Systat<a class="copiable-link" href="#EpiInfo_002c-Minitab_002c-S_002dPLUS_002c-SAS_002c-SPSS_002c-Stata_002c-Systat"> &para;</a></span></h3>
 
@@ -1410,6 +1499,8 @@ most of the common types of variables, including the standard atomic
 ranges, and boolean scalars and matrices) and recursive (structs, cells,
 and lists) ones.
 </p>
+
+
 <hr>
 </div>
 </div>
@@ -1433,7 +1524,7 @@ Next: <a href="#Binary-files" accesskey="n" rel="next">Binary files</a>, Previou
 <div class="section-level-extent" id="Why-use-a-database_003f">
 <div class="nav-panel">
 <p>
-Next: <a href="#Overview-of-RDBMSs" accesskey="n" rel="next">Overview of RDBMSs</a>, Previous: <a href="#Relational-databases" accesskey="p" rel="prev">Relational databases</a>, Up: <a href="#Relational-databases" accesskey="u" rel="up">Relational databases</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Overview-of-RDBMSs" accesskey="n" rel="next">Overview of RDBMSs</a>, Up: <a href="#Relational-databases" accesskey="u" rel="up">Relational databases</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Why-use-a-database_003f-1"><span>4.1 Why use a database?<a class="copiable-link" href="#Why-use-a-database_003f-1"> &para;</a></span></h3>
 
@@ -1482,6 +1573,7 @@ so it is nowadays likely that one will be already installed on your
 is used by KDE4 to store personal information.  Several macOS
 applications, including Mail and Address Book, use SQLite.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="Overview-of-RDBMSs">
@@ -1510,7 +1602,7 @@ being made available for the commercial <abbr class="abbr">DBMS</abbr>s.
 non-relational databases and even text files (possibly compressed).
 Open Database Connectivity (<abbr class="abbr">ODBC</abbr>) is a standard to use all of
 these data sources.  It originated on Windows (see
-<a class="uref" href="https://docs.microsoft.com/en-us/sql/odbc/microsoft-open-database-connectivity-odbc">https://docs.microsoft.com/en-us/sql/odbc/microsoft-open-database-connectivity-odbc</a>)
+<a class="uref" href="https://learn.microsoft.com/en-us/sql/odbc/microsoft-open-database-connectivity-odbc">https://learn.microsoft.com/en-us/sql/odbc/microsoft-open-database-connectivity-odbc</a>)
 but is also implemented on Linux/Unix/macOS.
 </p>
 <p>All of the packages described later in this chapter provide clients to
@@ -1523,7 +1615,6 @@ sometimes pronounced &lsquo;sequel&rsquo;: see Bowman <em class="emph">et al.</e
 and Kline 2001) which these <abbr class="abbr">DBMS</abbr>s support to varying degrees.
 </p>
 
-
 <ul class="mini-toc">
 <li><a href="#SQL-queries" accesskey="1"><abbr class="acronym">SQL</abbr> queries</a></li>
 <li><a href="#Data-types" accesskey="2">Data types</a></li>
@@ -1532,7 +1623,7 @@ and Kline 2001) which these <abbr class="abbr">DBMS</abbr>s support to varying d
 <div class="subsection-level-extent" id="SQL-queries">
 <div class="nav-panel">
 <p>
-Next: <a href="#Data-types" accesskey="n" rel="next">Data types</a>, Previous: <a href="#Overview-of-RDBMSs" accesskey="p" rel="prev">Overview of RDBMSs</a>, Up: <a href="#Overview-of-RDBMSs" accesskey="u" rel="up">Overview of RDBMSs</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Data-types" accesskey="n" rel="next">Data types</a>, Up: <a href="#Overview-of-RDBMSs" accesskey="u" rel="up">Overview of RDBMSs</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="SQL-queries-1"><span>4.2.1 <abbr class="acronym">SQL</abbr> queries<a class="copiable-link" href="#SQL-queries-1"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-SQL-queries"></a>
@@ -1656,6 +1747,7 @@ timezone</code>.  Other types widely implemented are <code class="code">text</co
 <p>The more comprehensive of the R interface packages hide the type
 conversion issues from the user.
 </p>
+
 <hr>
 </div>
 </div>
@@ -1693,8 +1785,6 @@ which are queried using JavaScript rather than SQL.  Package
 <a class="url" href="https://CRAN.R-project.org/package=mongolite"><strong class="strong">mongolite</strong></a> is another client using <strong class="strong">mongodb</strong>&rsquo;s C driver.
 </p>
 
-
-
 <ul class="mini-toc">
 <li><a href="#DBI" accesskey="1">Packages using DBI</a></li>
 <li><a href="#RODBC" accesskey="2">Package <strong class="strong">RODBC</strong></a></li>
@@ -1703,7 +1793,7 @@ which are queried using JavaScript rather than SQL.  Package
 <div class="subsection-level-extent" id="DBI">
 <div class="nav-panel">
 <p>
-Next: <a href="#RODBC" accesskey="n" rel="next">Package <strong class="strong">RODBC</strong></a>, Previous: <a href="#R-interface-packages" accesskey="p" rel="prev">R interface packages</a>, Up: <a href="#R-interface-packages" accesskey="u" rel="up">R interface packages</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#RODBC" accesskey="n" rel="next">Package <strong class="strong">RODBC</strong></a>, Up: <a href="#R-interface-packages" accesskey="u" rel="up">R interface packages</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Packages-using-DBI"><span>4.3.1 Packages using DBI<a class="copiable-link" href="#Packages-using-DBI"> &para;</a></span></h4>
 <a class="index-entry-id" id="index-MySQL-database-system"></a>
@@ -1969,6 +2059,7 @@ differences.
 
 
 
+
 <hr>
 </div>
 </div>
@@ -1981,11 +2072,9 @@ Next: <a href="#Image-files" accesskey="n" rel="next">Image files</a>, Previous:
 <h2 class="chapter" id="Binary-files-1"><span>5 Binary files<a class="copiable-link" href="#Binary-files-1"> &para;</a></span></h2>
 <a class="index-entry-id" id="index-Binary-files"></a>
 
-
 <p>Binary connections (<a class="ref" href="#Connections">Connections</a>) are now the preferred way to
 handle binary files.
 </p>
-
 
 <ul class="mini-toc">
 <li><a href="#Binary-data-formats" accesskey="1">Binary data formats</a></li>
@@ -1995,7 +2084,7 @@ handle binary files.
 <div class="section-level-extent" id="Binary-data-formats">
 <div class="nav-panel">
 <p>
-Next: <a href="#dBase-files-_0028DBF_0029" accesskey="n" rel="next">dBase files (DBF)</a>, Previous: <a href="#Binary-files" accesskey="p" rel="prev">Binary files</a>, Up: <a href="#Binary-files" accesskey="u" rel="up">Binary files</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#dBase-files-_0028DBF_0029" accesskey="n" rel="next">dBase files (DBF)</a>, Up: <a href="#Binary-files" accesskey="u" rel="up">Binary files</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Binary-data-formats-1"><span>5.1 Binary data formats<a class="copiable-link" href="#Binary-data-formats-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-hdf5"></a>
@@ -2007,9 +2096,9 @@ Next: <a href="#dBase-files-_0028DBF_0029" accesskey="n" rel="next">dBase files 
 <p>Packages <a class="url" href="https://CRAN.R-project.org/package=h5"><strong class="strong">h5</strong></a>, Bioconductor&rsquo;s <strong class="strong">rhdf5</strong>, <a class="url" href="https://CRAN.R-project.org/package=RNetCDF"><strong class="strong">RNetCDF</strong></a> and
 <a class="url" href="https://CRAN.R-project.org/package=ncdf4"><strong class="strong">ncdf4</strong></a> on <abbr class="acronym">CRAN</abbr> provide interfaces to <abbr class="acronym">NASA</abbr>&rsquo;s
 <abbr class="abbr">HDF5</abbr> (Hierarchical Data Format, see
-<a class="uref" href="https://www.hdfgroup.org/HDF5/">https://www.hdfgroup.org/HDF5/</a>) and to UCAR&rsquo;s netCDF data files
+<a class="uref" href="https://www.hdfgroup.org/wp-content/uploads/2017/07/HDF5.pdf">https://www.hdfgroup.org/wp-content/uploads/2017/07/HDF5.pdf</a>) and to UCAR&rsquo;s netCDF data files
 (network Common Data Form, see
-<a class="uref" href="https://www.unidata.ucar.edu/software/netcdf/">https://www.unidata.ucar.edu/software/netcdf/</a>).
+<a class="uref" href="https://www.unidata.ucar.edu/software/netcdf">https://www.unidata.ucar.edu/software/netcdf</a>).
 </p>
 <p>Both of these are systems to store scientific data in array-oriented
 ways, including descriptions, labels, formats, units, &hellip;.  <abbr class="abbr">HDF5</abbr> also
@@ -2025,6 +2114,7 @@ version 3 files.
 <p>The availability of software to support these formats is somewhat
 limited by platform, especially on Windows.
 </p>
+
 <hr>
 </div>
 <div class="section-level-extent" id="dBase-files-_0028DBF_0029">
@@ -2061,6 +2151,8 @@ comprehensive facilities to read <abbr class="abbr">DBF</abbr> files <em class="
 <code class="code">odbcDriverConnect</code>).
 <a class="index-entry-id" id="index-odbcConnectDbase"></a>
 </p>
+
+
 <hr>
 </div>
 </div>
@@ -2109,6 +2201,7 @@ different format from JPEG, and not currently supported in the macOS
 nor Windows binary versions of <a class="url" href="https://CRAN.R-project.org/package=rgdal"><strong class="strong">rgdal</strong></a>).
 </p>
 
+
 <hr>
 </div>
 <div class="chapter-level-extent" id="Connections">
@@ -2124,8 +2217,6 @@ Ripley (2001), a set of functions to replace the use of file names by a
 flexible interface to file-like objects.
 </p>
 
-
-
 <ul class="mini-toc">
 <li><a href="#Types-of-connections" accesskey="1">Types of connections</a></li>
 <li><a href="#Output-to-connections" accesskey="2">Output to connections</a></li>
@@ -2137,7 +2228,7 @@ flexible interface to file-like objects.
 <div class="section-level-extent" id="Types-of-connections">
 <div class="nav-panel">
 <p>
-Next: <a href="#Output-to-connections" accesskey="n" rel="next">Output to connections</a>, Previous: <a href="#Connections" accesskey="p" rel="prev">Connections</a>, Up: <a href="#Connections" accesskey="u" rel="up">Connections</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Output-to-connections" accesskey="n" rel="next">Output to connections</a>, Up: <a href="#Connections" accesskey="u" rel="up">Connections</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Types-of-connections-1"><span>7.1 Types of connections<a class="copiable-link" href="#Types-of-connections-1"> &para;</a></span></h3>
 <a class="index-entry-id" id="index-Connections-1"></a>
@@ -2284,10 +2375,11 @@ sink(zz)
 example(lm, prompt.echo = &quot;&gt; &quot;)
 sink()
 close(zz)
-## now ‘ex.lm.out’ contains the output for futher processing.
+## now `ex.lm.out' contains the output for further processing.
 ## Look at it by, e.g.,
 cat(ex.lm.out, sep = &quot;\n&quot;)
 </pre></div>
+
 
 <hr>
 </div>
@@ -2321,7 +2413,7 @@ unlink(&quot;ex.data&quot;)
 readLines(pipe(&quot;ls -1&quot;))
 
 # remove trailing commas from an input file.
-# Suppose we are given a file ‘data’ containing
+# Suppose we are given a file `data' containing
 450, 390, 467, 654,  30, 542, 334, 432, 421,
 357, 497, 493, 550, 549, 467, 575, 578, 342,
 446, 547, 534, 495, 979, 479
@@ -2335,6 +2427,7 @@ scan(pipe(&quot;sed -e s/,$// data&quot;), sep=&quot;,&quot;)
 <code class="code">url</code>.  Specifying files via &lsquo;<samp class="samp">file://foo.bar</samp>&rsquo; is also allowed.
 </p>
 
+
 <ul class="mini-toc">
 <li><a href="#Pushback" accesskey="1">Pushback</a></li>
 </ul>
@@ -2342,7 +2435,7 @@ scan(pipe(&quot;sed -e s/,$// data&quot;), sep=&quot;,&quot;)
 <div class="subsection-level-extent" id="Pushback">
 <div class="nav-panel">
 <p>
-Previous: <a href="#Input-from-connections" accesskey="p" rel="prev">Input from connections</a>, Up: <a href="#Input-from-connections" accesskey="u" rel="up">Input from connections</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Up: <a href="#Input-from-connections" accesskey="u" rel="up">Input from connections</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Pushback-1"><span>7.3.1 Pushback<a class="copiable-link" href="#Pushback-1"> &para;</a></span></h4>
 
@@ -2380,6 +2473,7 @@ Read 4 items
 
 <p>Pushback is only available for connections opened for input in text mode.
 </p>
+
 <hr>
 </div>
 </div>
@@ -2472,7 +2566,7 @@ numbers.  This can be done using the <code class="code">size</code> argument, wh
 (usually) allows sizes 1, 2, 4, 8 for integers and logicals, and sizes
 4, 8 and perhaps 12 or 16 for reals.  Transferring at different sizes
 can lose precision, and should not be attempted for vectors containing
-<code class="code">NA</code>&rsquo;s.
+<code class="code">NA</code>s.
 </p>
 <a class="index-entry-id" id="index-readChar"></a>
 <a class="index-entry-id" id="index-writeChar"></a>
@@ -2489,7 +2583,7 @@ of bytes terminated by a zero byte.  Functions <code class="code">readChar</code
 <div class="subsection-level-extent" id="Special-values">
 <div class="nav-panel">
 <p>
-Previous: <a href="#Binary-connections" accesskey="p" rel="prev">Binary connections</a>, Up: <a href="#Binary-connections" accesskey="u" rel="up">Binary connections</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Up: <a href="#Binary-connections" accesskey="u" rel="up">Binary connections</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h4 class="subsection" id="Special-values-1"><span>7.5.1 Special values<a class="copiable-link" href="#Special-values-1"> &para;</a></span></h4>
 
@@ -2522,6 +2616,7 @@ provision to recognize character values as missing (as this can be done
 by re-assigning them once read).
 </p>
 
+
 <hr>
 </div>
 </div>
@@ -2533,10 +2628,10 @@ Next: <a href="#Reading-Excel-spreadsheets" accesskey="n" rel="next">Reading Exc
 </div>
 <h2 class="chapter" id="Network-interfaces-1"><span>8 Network interfaces<a class="copiable-link" href="#Network-interfaces-1"> &para;</a></span></h2>
 
-
 <p>Some limited facilities are available to exchange data at a lower level
 across network connections.
 </p>
+
 <ul class="mini-toc">
 <li><a href="#Reading-from-sockets" accesskey="1">Reading from sockets</a></li>
 <li><a href="#Using-download_002efile" accesskey="2">Using <code class="code">download.file</code></a></li>
@@ -2545,7 +2640,7 @@ across network connections.
 <div class="section-level-extent" id="Reading-from-sockets">
 <div class="nav-panel">
 <p>
-Next: <a href="#Using-download_002efile" accesskey="n" rel="next">Using <code class="code">download.file</code></a>, Previous: <a href="#Network-interfaces" accesskey="p" rel="prev">Network interfaces</a>, Up: <a href="#Network-interfaces" accesskey="u" rel="up">Network interfaces</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
+Next: <a href="#Using-download_002efile" accesskey="n" rel="next">Using <code class="code">download.file</code></a>, Up: <a href="#Network-interfaces" accesskey="u" rel="up">Network interfaces</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
 <h3 class="section" id="Reading-from-sockets-1"><span>8.1 Reading from sockets<a class="copiable-link" href="#Reading-from-sockets-1"> &para;</a></span></h3>
 
@@ -2583,6 +2678,7 @@ Often this can be avoided, as functions such as <code class="code">read.table</c
 as the <code class="code">file</code> argument.
 </p>
 
+
 <hr>
 </div>
 </div>
@@ -2616,7 +2712,7 @@ possibility.
 </p>
 <p>If you do not have Excel, many other programs are able to read such
 spreadsheets and export in a text format on both Windows and Unix, for
-example Gnumeric (<a class="uref" href="http://www.gnumeric.org">http://www.gnumeric.org</a>) and
+example Gnumeric (<a class="uref" href="https://gnome.pages.gitlab.gnome.org/gnumeric-web/">https://gnome.pages.gitlab.gnome.org/gnumeric-web/</a>) and
 OpenOffice (<a class="uref" href="https://www.openoffice.org">https://www.openoffice.org</a>).  You can also
 cut-and-paste between the display of a spreadsheet in such a program and
 R: <code class="code">read.table</code> will read from the R console or, under Windows,
@@ -2667,14 +2763,16 @@ spreadsheets: it requires Java.
 <p>Package <a class="url" href="https://CRAN.R-project.org/package=readxl"><strong class="strong">readxl</strong></a> can read both Excel 97&ndash;2003 and Excel 2007/10
 spreadsheets, using an included C library.
 </p>
+
+
 <hr>
 </div>
-<div class="appendix-level-extent" id="References">
+<div class="unnumbered-level-extent" id="References">
 <div class="nav-panel">
 <p>
 Next: <a href="#Function-and-variable-index" accesskey="n" rel="next">Function and variable index</a>, Previous: <a href="#Reading-Excel-spreadsheets" accesskey="p" rel="prev">Reading Excel spreadsheets</a>, Up: <a href="#Top" accesskey="u" rel="up">R Data Import/Export</a> &nbsp; [<a href="#SEC_Contents" title="Table of contents" rel="contents">Contents</a>][<a href="#Function-and-variable-index" title="Index" rel="index">Index</a>]</p>
 </div>
-<h2 class="appendix" id="References-1"><span>Appendix A References<a class="copiable-link" href="#References-1"> &para;</a></span></h2>
+<h2 class="unnumbered" id="References-1"><span>References<a class="copiable-link" href="#References-1"> &para;</a></span></h2>
 
 <p>R. A. Becker, J. M. Chambers and A. R. Wilks (1988),
 <em class="emph">The New S Language.  A Programming Environment for Data Analysis
@@ -2719,6 +2817,7 @@ Springer-Verlag.
 <em class="emph">MySQL &amp; mSQL</em>.
 O&rsquo;Reilly.
 </p>
+
 <hr>
 </div>
 <div class="unnumbered-level-extent" id="Function-and-variable-index">
@@ -2767,7 +2866,7 @@ Next: <a href="#Concept-index" accesskey="n" rel="next">Concept index</a>, Previ
 <a class="summary-letter-printindex" href="#Function-and-variable-index_vr_letter-X"><b>X</b></a>
  &nbsp; 
 </td></tr></table>
-<table summary="" class="vr-entries-printindex" border="0">
+<table summary="" class="vr-entries-printindex">
 <tr><td></td><th class="entries-header-printindex">Index Entry</th><th class="sections-header-printindex">Section</th></tr>
 <tr><td colspan="3"><hr></td></tr>
 <tr><th id="Function-and-variable-index_vr_symbol-1">.</th></tr>
@@ -2900,7 +2999,7 @@ Next: <a href="#Concept-index" accesskey="n" rel="next">Concept index</a>, Previ
 <tr><td></td><td class="printindex-index-entry"><a href="#index-truncate"><code>truncate</code></a></td><td class="printindex-index-section"><a href="#Listing-and-manipulating-connections">Listing and manipulating connections</a></td></tr>
 <tr><td colspan="3"><hr></td></tr>
 <tr><th id="Function-and-variable-index_vr_letter-U">U</th></tr>
-<tr><td></td><td class="printindex-index-entry"><a href="#index-unstack_002e"><code>unstack.</code></a></td><td class="printindex-index-section"><a href="#Re_002dshaping-data">Re-shaping data</a></td></tr>
+<tr><td></td><td class="printindex-index-entry"><a href="#index-unstack"><code>unstack</code></a></td><td class="printindex-index-section"><a href="#Re_002dshaping-data">Re-shaping data</a></td></tr>
 <tr><td></td><td class="printindex-index-entry"><a href="#index-url"><code>url</code></a></td><td class="printindex-index-section"><a href="#Types-of-connections">Types of connections</a></td></tr>
 <tr><td colspan="3"><hr></td></tr>
 <tr><th id="Function-and-variable-index_vr_letter-W">W</th></tr>
@@ -2965,6 +3064,7 @@ Next: <a href="#Concept-index" accesskey="n" rel="next">Concept index</a>, Previ
 </td></tr></table>
 </div>
 
+
 <hr>
 </div>
 <div class="unnumbered-level-extent" id="Concept-index">
@@ -3016,7 +3116,7 @@ Previous: <a href="#Function-and-variable-index" accesskey="p" rel="prev">Functi
 <a class="summary-letter-printindex" href="#Concept-index_cp_letter-Y"><b>Y</b></a>
  &nbsp; 
 </td></tr></table>
-<table summary="" class="cp-entries-printindex" border="0">
+<table summary="" class="cp-entries-printindex">
 <tr><td></td><th class="entries-header-printindex">Index Entry</th><th class="sections-header-printindex">Section</th></tr>
 <tr><td colspan="3"><hr></td></tr>
 <tr><th id="Concept-index_cp_letter-A">A</th></tr>

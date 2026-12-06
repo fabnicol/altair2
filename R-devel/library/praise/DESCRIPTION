@@ -17,4 +17,9 @@ NeedsCompilation: no
 Packaged: 2015-08-11 02:01:43 UTC; gaborcsardi
 Repository: CRAN
 Date/Publication: 2015-08-11 08:22:28
-Built: R 4.4.0; ; 2024-06-05 00:34:19 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 11:40:48 UTC; windows
+RemoteType: standard
+RemotePkgRef: praise
+RemoteRef: praise
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.0.0

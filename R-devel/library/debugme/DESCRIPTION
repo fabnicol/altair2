@@ -25,4 +25,9 @@ Author: Gábor Csárdi [aut, cre],
 Maintainer: Gábor Csárdi <csardi.gabor@gmail.com>
 Repository: CRAN
 Date/Publication: 2024-04-25 07:50:02 UTC
-Built: R 4.4.1; ; 2024-07-29 00:51:46 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 11:59:24 UTC; windows
+RemoteType: standard
+RemotePkgRef: debugme
+RemoteRef: debugme
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.2.0

@@ -1,3 +1,113 @@
+# usethis 3.2.2
+
+## AI coding agents
+
+* `use_tidy_agents()` is an experimental helper to set up an R package to work with AI coding agents in the same way as the tidyverse team (#2195, #2239).
+* `learn_tidy_skill()` is an experimental new function that prints instructions for performing a specialized R package development task (like deprecating a function) the way the tidyverse team does. It's primarily designed to be called by AI coding agents, as directed by the `AGENTS.md` created by `use_tidy_agents()`.
+
+## Git and GitHub
+
+* `create_from_github()` now installs package dependencies by default, so you're set up to immediately start working on the package. Use `install_dependencies = FALSE` to suppress (#2186).
+* `pr_init()` and other functions that check for uncommitted changes now offer to stash and re-apply the changes or to retry, in addition to the existing options to proceed or cancel (#1300).
+* `pr_merge_main()` and other functions that report merge conflicts no longer offer to open the conflicted files in Positron (#2157).
+* `pr_pull()`, `pr_push()`, and friends now give more informative errors if usethis can't retrieve details about a remote (#1929, #2229).
+* `pr_resume()` (without a specific `branch`) and `pr_fetch()` (without a specific `number`) no longer error when a branch name contains curly braces (#2107, @jonthegeek).
+* `use_git()` now works in a directory that is not yet recognized as a usethis project: it assumes you want to initialise a Git repository in the current working directory (#2242).
+
+## Documentation
+
+* `use_readme_qmd()` creates a starter `README.qmd` with Quarto-flavored YAML frontmatter, analogous to `use_readme_rmd()` (#1671). Thanks @VisruthSK for getting the ball rolling.
+* `use_description()` and `use_roxygen_md()` now record the roxygen2 version in the `Config/roxygen2/version` field (instead of `RoxygenNote`) when roxygen2 >= 8.0.0 is installed (#2226).
+* `use_import_from()` works in packages that use roxygen2 >= 8.0.0 (@JesseAlderliesten, #2234).
+
+## Other
+
+* More messages and documentation refer to "RStudio or Positron" instead of just "RStudio", when the functionality applies to both IDEs (#2182).
+* `use_env_var()` is a new function that sets an environment variable in `.Renviron`, prompts for the value securely via `askpass::askpass()`, and activates it in the current session via `Sys.setenv()` (#2201, @gadenbuie).
+* `use_course()`, `use_zip()`, and `use_github_action()` no longer emit download or pagination progress when the `usethis.quiet` option is `TRUE`.
+* `use_pipe()` is deprecated (@math-mcshane, #2124).
+* `use_release_issue()` points first-time submitters to `devtools::check_doc_fields()` to verify that exported functions document their return values (#2241).
+* `use_tidy_upkeep_issue()` no longer includes the deprecated `use_tidy_style()` in the upkeep checklist (#2197, @edgararuiz).
+
+# usethis 3.2.1
+
+* `create_quarto_project()` exits early if the Quarto CLI does not appear to be
+  installed and related tests are skipped (#2162).
+
+# usethis 3.2.0
+
+## Formatting
+
+* `use_air()` is a new function to configure a project to use
+  [Air](https://posit-dev.github.io/air/), an extremely fast R code formatter.
+
+* `use_tidy_style()` is deprecated, in favor of using Air for any new, explicit
+  formatting efforts (#2110).
+
+## Project-hood
+
+* usethis's criteria for recognizing a project (listed in `?proj_utils`) have
+  expanded to include (#2133):
+  - a `.vscode/settings.json` file, which Positron or VS Code might create
+  - a `_quarto.yml` file, typical of a Quarto project
+  - an `renv.lock` file, which renv creates
+
+* `use_course()` and `use_zip()` open the new folder in a new session of the
+  current IDE (RStudio or Positron) in more situations and add a `.here` file if
+  the folder doesn't already fulfill any of usethis's criteria for a project
+  root folder (#2127).
+
+* `create_quarto_project()` is a new experimental function that combines basic
+  usage of `quarto::quarto_create_project()` with some of the niceties of
+  usethis's `create_*()` functions, such as opening the newly created project in
+  your IDE (#1891, @focardozom).
+
+## Other
+
+* `use_package(min_version = FALSE)` is treated the same as when `min_version`
+  is not specified (#2117, @salim-b).
+
+* `use_r_universe_badge()` is a new function that creates a README badge
+  indicating your package is available on [R-universe](https://r-universe.dev)
+  and reporting the latest version (@olivroy, #1883).
+
+* Some GitHub functionality should now work for GitHub Enterprise Cloud (as
+  opposed to GitHub Enterprise Server). Specifically an HTTPS URL such as
+  `"https://my-cool-org.ghe.com"` should now be recognized as "looks like
+  GitHub" (#2098, @jameslairdsmith).
+
+* Several deprecated functions have been removed:
+  - `use_rscloud_badge()`, deprecated in v2.2.0; use `use_posit_cloud_badge()`
+    instead
+  - `git_branch_default()`, deprecated in v2.1.0; use `git_default_branch()`
+    instead
+  - `use_tidy_eval()`, deprecated in v2.2.0; no longer necessary
+  - `use_github_actions()` and `use_github_action_check_release()`, deprecated
+    in v.2.2.0; use `use_github_action('check-release')` instead
+  - `use_github_action_check_standard()`, deprecated in v2.2.0; use
+    `use_github_action('check-standard')` instead
+  - `use_github_action_pr_commands()`, deprecated in v2.2.0
+  - `use_github_action_check_full()`, deprecated in v2.1.0
+
+# usethis 3.1.0
+
+* `use_vignette()` and `use_article()` support Quarto. The `name` of the new
+  vignette or article can optionally include a file extension to signal whether
+  `.Rmd` or `.qmd` is desired, with `.Rmd` remaining the default for now. Thanks
+  to @olivroy for getting the ball rolling (#1997).
+
+* `use_data()` defaults to serialization version 3 (@laurabrianna, #2044).
+
+* `use_package()` can lower a minimum version requirement
+  (@jplecavalier, #1957).
+
+* `use_release_issue()` only suggests doing reverse dependency checks if there
+  are, in fact, reverse dependencies (#1817, @seankross).
+
+* `use_tidy_upkeep_issue()` records the year it is being run in the
+  `Config/usethis/upkeep` field in DESCRIPTION. If this value exists, it is
+  used to filter the checklist when making the issue.
+
 # usethis 3.0.0
 
 ## Transition to cli package for UI
@@ -69,9 +179,9 @@ Function arguments that are removed:
 * `use_standalone()` inserts an improved header that includes the code needed to
   update the standalone file (@krlmlr, #1903).
 
-* `use_release_issue()` and `use_upkeep()` behave better when the user has a
-  fork. The user is asked just once to choose between `origin` and `upstream` as
-  the target repo (#2023).
+* `use_release_issue()` and `use_upkeep_issue()` behave better when the user has
+  a fork. The user is asked just once to choose between `origin` and `upstream`
+  as the target repo (#2023).
 
 * The README templates now recommend [pak](https://pak.r-lib.org) instead of
   devtools for package installation (@olivroy, #1723).
@@ -599,7 +709,7 @@ The `name` argument to `use_mit_license()` has been changed to `copyright_holder
 
 ## RStudio preferences
 
-usethis is now fully cognizant of the [changes to RStudio preferences](https://posit.co/blog/rstudio-1-3-preview-configuration/) in RStudio 1.3:
+usethis is now fully cognizant of the [changes to RStudio preferences](https://posit.co/blog/rstudio-1-3-preview-configuration) in RStudio 1.3:
 
 `edit_rstudio_snippets()` looks in the new location, and if you have snippets in the old location, will automatically copy them to the new location (#1204)
 
@@ -1134,7 +1244,7 @@ welcome to use them if you find them helpful.
 
 * `use_logo()` can override existing logo if user gives permission (#454).
   It also produces retina appropriate logos by default, and matches the
-  aspect ratio to the <http://hexb.in/sticker.html> specification (#499).
+  aspect ratio to the `http://hexb.in/sticker.html` specification (#499).
 
 * `use_news_md()` will optionally commit.
 

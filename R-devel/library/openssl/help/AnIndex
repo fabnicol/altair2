@@ -7,6 +7,8 @@ aes_ctr_encrypt	aes_cbc
 aes_gcm_decrypt	aes_cbc
 aes_gcm_encrypt	aes_cbc
 aes_keygen	aes_cbc
+aes_keyunwrap	aes_keywrap
+aes_keywrap	aes_keywrap
 askpass	reexports
 base64_decode	base64_encode
 base64_encode	base64_encode
@@ -71,6 +73,7 @@ rsa	rsa_encrypt
 rsa_decrypt	rsa_encrypt
 rsa_encrypt	rsa_encrypt
 rsa_keygen	keygen
+rsa_sign	rsa_encrypt
 sha1	hash
 sha2	hash
 sha224	hash

@@ -1,9 +1,9 @@
 Package: reticulate
 Type: Package
 Title: Interface to 'Python'
-Version: 1.39.0
+Version: 1.47.0
 Authors@R: c(
-  person("Tomasz", "Kalinowski", role = c("ctb", "cre"),
+  person("Tomasz", "Kalinowski", role = c("aut", "cre"),
          email = "tomasz@posit.co"),
   person("Kevin", "Ushey", role = c("aut"),
          email = "kevin@posit.co"),
@@ -38,16 +38,16 @@ Imports: Matrix, Rcpp (>= 1.0.7), RcppTOML, graphics, here, jsonlite,
         methods, png, rappdirs, utils, rlang, withr
 Suggests: callr, knitr, glue, cli, rmarkdown, pillar, testthat
 LinkingTo: Rcpp
-RoxygenNote: 7.3.2
 VignetteBuilder: knitr
 Config/build/compilation-database: true
+Config/roxygen2/version: 8.0.0
 NeedsCompilation: yes
-Packaged: 2024-09-05 02:25:04 UTC; tomasz
-Author: Tomasz Kalinowski [ctb, cre],
+Packaged: 2026-09-02 16:31:29 UTC; tomasz
+Author: Tomasz Kalinowski [aut, cre],
   Kevin Ushey [aut],
   JJ Allaire [aut],
   RStudio [cph, fnd],
-  Yuan Tang [aut, cph] (<https://orcid.org/0000-0001-5243-233X>),
+  Yuan Tang [aut, cph] (ORCID: <https://orcid.org/0000-0001-5243-233X>),
   Dirk Eddelbuettel [ctb, cph],
   Bryan Lewis [ctb, cph],
   Sigrid Keydana [ctb],
@@ -56,6 +56,11 @@ Author: Tomasz Kalinowski [ctb, cre],
     http://tinythreadpp.bitsnbites.eu/)
 Maintainer: Tomasz Kalinowski <tomasz@posit.co>
 Repository: CRAN
-Date/Publication: 2024-09-05 07:10:02 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-10-17 02:21:44 UTC; windows
+Date/Publication: 2026-09-03 05:20:02 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 13:02:41 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: reticulate
+RemoteRef: reticulate
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.47.0

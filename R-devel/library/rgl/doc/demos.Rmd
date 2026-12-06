@@ -2,19 +2,22 @@
 title: "rgl Demos"
 date: "`r Sys.Date()`"
 output: 
-  markdown::html_format:
-    options:
-      toc: true
+  rmarkdown::html_vignette:
+    toc: true
+    fig_height: 5
+    fig_width: 5
 vignette: >
   %\VignetteIndexEntry{rgl Demos}
-  %\VignetteEngine{knitr::knitr}
+  %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(
   collapse = FALSE,  # Bug in knitr 1.42 requires FALSE here
-  comment = "#>")
+  comment = "#>",
+  snapshot = FALSE,
+  screenshot.force = FALSE)
 library(rgl)
 setupKnitr(autoprint = TRUE)
 ```

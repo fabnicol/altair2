@@ -3,11 +3,18 @@
 \newcommand{\ghpr}{\href{https://github.com/eddelbuettel/inline/pull/#1}{##1}}
 \newcommand{\ghit}{\href{https://github.com/eddelbuettel/inline/issues/#1}{##1}}
 
+\section{Changes in inline version 0.3.21 (2025-01-08)}{
+  \itemize{
+    \item Refine use of \code{Rf_warning} in \code{cfunction} setting \code{-DR_NO_REMAP}
+    ourselves to get R version independent state
+  }
+}
+
 \section{Changes in inline version 0.3.19 (2021-05-25)}{
   \itemize{
     \item Documentation for \code{moveDLL} was updated and extended
-    (Johannes in \ghpr{22}).
-    \item A few more tests were made conditional the test platform (Dirk
+    (Johannes in \ghpr{23}).
+    \item A few more tests were made conditional on the test platform (Dirk 
     in \ghpr{24}).
   }
 }

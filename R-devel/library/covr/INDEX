@@ -1,17 +1,29 @@
-as_coverage             Convert a counters object to a coverage object
-as_coverage_with_tests
-                        Clean and restructure counter tests for a
-                        coverage object
-azure                   Run covr on a package and output the result so
-                        it is available on Azure Pipelines
+annotate_coverage       Annotate source code with line and branch
+                        coverage
+as.data.frame.coverage
+                        Convert a coverage object to a data frame
+badge                   Create a coverage badge
+base_r_code_coverage    Coverage of the R code of base R
+base_r_compiled_coverage
+                        Coverage of the compiled code of R
+base_r_exclusions       The functions that are not instrumented by
+                        default
+c.coverage              Combine coverage objects
+cobertura               Create a Cobertura XML file
 code_coverage           Calculate coverage of code directly
 codecov                 Run covr on a package and upload the result to
                         codecov.io
+colorblind_palette      Colors for color vision deficiency
+coverage                Coverage objects
 coverage_to_list        Convert a coverage dataset to a list
+coverage_to_markdown    Convert a coverage dataset to a markdown table
 coveralls               Run covr on a package and upload the result to
                         coveralls
 covr-package            covr: Test coverage for packages
+covr.branch_coverage    Branch coverage
 covr.record_tests       Record Test Traces During Coverage Execution
+current_coverage        Coverage measured so far in the current process
+display_name            The source file of each trace
 environment_coverage    Calculate coverage of an environment
 exclusions              Exclusions
 file_coverage           Calculate test coverage for sets of files
@@ -20,25 +32,25 @@ function_coverage       Calculate test coverage for a specific
                         function.
 gitlab                  Run covr on package and create report for
                         GitLab
-has_srcref              Is the source bound to the expression
 in_covr                 Determine if code is being run in covr
-is_covr_count_call      Is the expression a call to covr:::count
-is_current_test_finished
-                        Returns TRUE if we've moved on from test
-                        reflected in .current_test
-new_test_counter        Initialize a new test counter for a coverage
-                        trace
+instrument_base_r       Instrument the R code of the base packages of R
+instrument_packages     Measure the coverage of installed packages,
+                        however their code is run
+lcov                    Create an LCOV tracefile
 package_coverage        Calculate test coverage for a package
 percent_coverage        Provide percent coverage of package
 print.coverage          Print a coverage object
 report                  Display covr results using a standalone report
-tally_coverage          Tally coverage by line or expression
-to_cobertura            Create a Cobertura XML file
-to_sonarqube            Create a SonarQube Generic XML file for test
-                        coverage according to
-                        https://docs.sonarqube.org/latest/analysis/generic-test/
-                        Based on cobertura.R
-truncate_call           Truncate call objects to limit the number of
-                        arguments
-value                   Retrieve the value from an object
+report_html             A coverage report to include in other documents
+shiny_app_coverage      Calculate test coverage for a Shiny app
+sonarqube               Create a SonarQube Generic XML file
+tally_coverage          Tally coverage by line, expression, function or
+                        branch
+tally_tests             Tally which tests ran each line
+uninstrument_base_r     Restore the base packages that were
+                        instrumented
+value                   Retrieve the execution counts from a coverage
+                        object
+with_coverage           Calculate coverage of arbitrary code run
+                        against an environment
 zero_coverage           Provide locations of zero coverage

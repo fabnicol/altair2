@@ -23,4 +23,9 @@ Author: Jennifer Bryan [cre, aut],
 Maintainer: Jennifer Bryan <jenny@stat.ubc.ca>
 Repository: CRAN
 Date/Publication: 2016-07-27 03:17:48
-Built: R 4.4.1; ; 2024-07-17 02:17:53 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 14:07:33 UTC; windows
+RemoteType: standard
+RemotePkgRef: cellranger
+RemoteRef: cellranger
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.1.0

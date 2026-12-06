@@ -22,4 +22,9 @@ NeedsCompilation: no
 Packaged: 2024-04-01 20:42:09 UTC; charlottewickham
 Repository: CRAN
 Date/Publication: 2024-04-01 23:40:10 UTC
-Built: R 4.4.0; ; 2024-06-05 01:16:33 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 12:11:01 UTC; windows
+RemoteType: standard
+RemotePkgRef: munsell
+RemoteRef: munsell
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 0.5.1

@@ -1,6 +1,7 @@
 Linter                  Create a 'linter' closure
 T_and_F_symbol_linter   'T' and 'F' symbol linter
 absolute_path_linter    Absolute path linter
+all_equal_linter        Warn about invalid usage of 'all.equal()'
 all_linters             Create a linter configuration based on all
                         available linters
 all_undesirable_functions
@@ -21,10 +22,17 @@ brace_linter            Brace linter
 checkstyle_output       Checkstyle Report for lint results
 class_equals_linter     Block comparison of class with '=='
 clear_cache             Clear the lintr cache
+coalesce_linter         Encourage usage of the null coalescing operator
+                        %||%
 commas_linter           Commas linter
 commented_code_linter   Commented code linter
 common_mistakes_linters
                         Common mistake linters
+comparison_negation_linter
+                        Block usages like !(x == y) where a direct
+                        relational operator is appropriate
+condition_call_linter   Recommend usage of 'call. = FALSE' in
+                        conditions
 condition_message_linter
                         Block usage of 'paste()' and 'paste0()' with
                         messaging functions using '...'
@@ -34,19 +42,23 @@ conjunct_test_linter    Force '&&' conditions to be written separately
 consecutive_assertion_linter
                         Force consecutive calls to assertions into just
                         one when possible
+consecutive_mutate_linter
+                        Require consecutive calls to mutate() to be
+                        combined when possible
 consistency_linters     Consistency linters
 correctness_linters     Correctness linters
 cyclocomp_linter        Cyclomatic complexity linter
 default_linters         Default linters
 default_settings        Default lintr settings
 deprecated_linters      Deprecated linters
+download_file_linter    Recommend usage of a portable 'mode' value for
+                        downloading files
 duplicate_argument_linter
                         Duplicate argument linter
 efficiency_linters      Efficiency linters
 empty_assignment_linter
                         Block assignment of '{}'
 equals_na_linter        Equality check with NA linter
-exclude                 Exclude lines or files from linting
 executing_linters       Code executing linters
 expect_comparison_linter
                         Require usage of 'expect_gt(x, y)' over
@@ -74,8 +86,6 @@ expect_true_false_linter
                         'expect_equal(x, TRUE)'
 expect_type_linter      Require usage of 'expect_type(x, type)' over
                         'expect_equal(typeof(x), type)'
-extraction_operator_linter
-                        Extraction operator linter
 fixed_regex_linter      Require usage of 'fixed=TRUE' in regular
                         expressions where appropriate
 for_loop_index_linter   Block usage of for loops directly overwriting
@@ -90,8 +100,11 @@ function_return_linter
 get_r_string            Extract text from 'STR_CONST' nodes
 get_source_expressions
                         Parsed sourced file from a filename
+gitlab_output           GitLab Report for lint results
 ids_with_token          Get parsed IDs by token
 if_not_else_linter      Block statements like if (!A) x else y
+if_switch_linter        Require usage of switch() over repeated if/else
+                        blocks
 ifelse_censor_linter    Block usage of 'ifelse()' where 'pmin()' or
                         'pmax()' is more appropriate
 implicit_assignment_linter
@@ -108,8 +121,8 @@ is_numeric_linter       Redirect 'is.numeric(x) || is.integer(x)' to
                         just use 'is.numeric(x)'
 keyword_quote_linter    Block unnecessary quoting in calls
 length_levels_linter    Require usage of nlevels over length(levels(.))
-length_test_linter      Check for a common mistake where length is
-                        applied in the wrong place
+length_test_linter      Check for a common mistake where a size check
+                        like 'length' is applied in the wrong place
 lengths_linter          Require usage of 'lengths()' where possible
 library_call_linter     Library call linter
 line_length_linter      Line length linter
@@ -118,6 +131,11 @@ lint-s3                 Create a 'lint' object
 linters                 Available linters
 linters_with_defaults   Create a linter configuration based on defaults
 linters_with_tags       Create a tag-based linter configuration
+list2df_linter          Recommend direct usage of 'data.frame()' to
+                        create a data.frame from a list
+list_comparison_linter
+                        Block usage of comparison operators with
+                        known-list() functions like lapply
 literal_coercion_linter
                         Require usage of correctly-typed literals over
                         literal coercions
@@ -132,22 +150,27 @@ missing_package_linter
 modify_defaults         Modify lintr defaults
 namespace_linter        Namespace linter
 nested_ifelse_linter    Block usage of nested 'ifelse()' calls
+nested_pipe_linter      Block usage of pipes nested inside other calls
 nonportable_path_linter
                         Non-portable path linter
+nrow_subset_linter      Block usage of 'nrow(subset(x, .))'
 numeric_leading_zero_linter
                         Require usage of a leading zero in all
                         fractional numerics
+nzchar_linter           Require usage of nzchar where appropriate
 object_length_linter    Object length linter
 object_name_linter      Object name linter
+object_overwrite_linter
+                        Block assigning any variables whose name
+                        clashes with a 'base' R function
 object_usage_linter     Object usage linter
+one_call_pipe_linter    Block single-call magrittr pipes
 outer_negation_linter   Require usage of '!any(x)' over 'all(!x)',
                         '!all(x)' over 'any(!x)'
 package_development_linters
                         Package development linters
 package_hooks_linter    Package hooks linter
 paren_body_linter       Parenthesis before body linter
-parse_exclusions        read a source file and parse all the excluded
-                        lines from it
 paste_linter            Raise lints for several common poor usages of
                         'paste()'
 pipe_call_linter        Pipe call linter
@@ -155,7 +178,9 @@ pipe_consistency_linter
                         Pipe consistency linter
 pipe_continuation_linter
                         Pipe continuation linter
+pipe_return_linter      Block usage of return() in magrittr pipelines
 pkg_testthat_linters    Testthat linters
+print_linter            Block usage of print() for logging
 quotes_linter           Character string quote linter
 read_settings           Read lintr settings
 readability_linters     Readability linters
@@ -164,12 +189,18 @@ redundant_equals_linter
 redundant_ifelse_linter
                         Prevent 'ifelse()' from being used to produce
                         'TRUE'/'FALSE' or '1'/'0'
+regex_linters           Regular expression linters
 regex_subset_linter     Require usage of direct methods for subsetting
                         strings via regex
+rep_len_linter          Require usage of rep_len(x, n) over rep(x,
+                        length.out = n)
 repeat_linter           Repeat linter
+return_linter           Return linter
 robustness_linters      Robustness linters
 routine_registration_linter
                         Identify unregistered native routines
+sample_int_linter       Require usage of sample.int(n, m, ...) over
+                        sample(1:n, m, ...)
 sarif_output            SARIF Report for lint results
 scalar_in_linter        Block usage like x %in% "a"
 semicolon_linter        Semicolon linter
@@ -180,6 +211,7 @@ spaces_inside_linter    Spaces inside linter
 spaces_left_parentheses_linter
                         Spaces before parentheses linter
 sprintf_linter          Require correct 'sprintf()' calls
+stopifnot_all_linter    Block usage of all() within stopifnot()
 string_boundary_linter
                         Require usage of 'startsWith()' and
                         'endsWith()' over 'grepl()'/'substr()' versions
@@ -189,6 +221,9 @@ strings_as_factors_linter
 style_linters           Style linters
 system_file_linter      Block usage of 'file.path()' with
                         'system.file()'
+terminal_close_linter   Prohibit close() from terminating a function
+                        definition
+tidy_design_linters     Tidyverse design linters
 todo_comment_linter     TODO comment linter
 trailing_blank_lines_linter
                         Trailing blank lines linter
@@ -203,9 +238,8 @@ unnecessary_concatenation_linter
 unnecessary_lambda_linter
                         Block usage of anonymous functions in iteration
                         functions when unnecessary
-unnecessary_nested_if_linter
-                        Avoid unnecessary nested 'if' conditional
-                        statements
+unnecessary_nesting_linter
+                        Block instances of unnecessary nesting
 unnecessary_placeholder_linter
                         Block usage of pipeline placeholders if
                         unnecessary
@@ -216,6 +250,7 @@ unused_import_linter    Check that imported packages are actually used
 use_lintr               Use lintr in your project
 vector_logic_linter     Enforce usage of scalar logical operators in
                         conditional statements
+which_grepl_linter      Require usage of grep over which(grepl(.))
 whitespace_linter       Whitespace linter
 xml_nodes_to_lints      Convert an XML node or nodeset into a Lint
 xp_call_name            Get the name of the function matched by an

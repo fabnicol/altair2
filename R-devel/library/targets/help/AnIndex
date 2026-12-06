@@ -84,6 +84,7 @@ tar_cancel	tar_cancel
 tar_canceled	tar_canceled
 tar_cas_d	tar_cas_d
 tar_cas_e	tar_cas_e
+tar_cas_l	tar_cas_l
 tar_cas_u	tar_cas_u
 tar_completed	tar_completed
 tar_condition	tar_condition
@@ -126,6 +127,7 @@ tar_glimpse	tar_glimpse
 tar_group	tar_group
 tar_helper	tar_helper
 tar_helper_raw	tar_helper
+tar_igraph	tar_igraph
 tar_interactive	tar_interactive
 tar_invalidate	tar_invalidate
 tar_language	tar_language
@@ -157,6 +159,8 @@ tar_option_export	tar_option_export
 tar_option_get	tar_option_get
 tar_option_reset	tar_option_reset
 tar_option_set	tar_option_set
+tar_option_unset	tar_option_unset
+tar_option_with	tar_option_with
 tar_outdated	tar_outdated
 tar_path	tar_path
 tar_path_script	tar_path_script
@@ -219,6 +223,7 @@ tar_timestamp	tar_timestamp
 tar_timestamp_raw	tar_timestamp
 tar_toggle	tar_toggle
 tar_traceback	tar_traceback
+tar_unblock_process	tar_unblock_process
 tar_unscript	tar_unscript
 tar_unversion	tar_unversion
 tar_validate	tar_validate
@@ -233,5 +238,6 @@ tar_watch_server	tar_watch_server
 tar_watch_ui	tar_watch_ui
 tar_workspace	tar_workspace
 tar_workspaces	tar_workspaces
+tar_workspace_download	tar_workspace_download
 use_targets	use_targets
 use_targets_rmd	use_targets_rmd

@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html>
 <head><title>R: Automate Package and Project Setup</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-<link rel="stylesheet" type="text/css" href="R.css" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" type="text/css" href="R.css">
 </head><body><div class="container">
 <h1> Automate Package and Project Setup
-<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]" />
+<img class="toplogo" src="figures/logo.png" alt="[R logo]">
 </h1>
-<hr/>
+<hr>
 <div style="text-align: center;">
-<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]" /></a>
-<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]" /></a>
-</div><h2>Documentation for package &lsquo;usethis&rsquo; version 3.0.0</h2>
+<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]"></a>
+<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]"></a>
+</div><h2>Documentation for package &lsquo;usethis&rsquo; version 3.2.2</h2>
 
-<ul><li><a href="../DESCRIPTION">DESCRIPTION file</a>.</li>
-<li><a href="../NEWS">Package NEWS</a>.</li>
+<ul><li><a href="../DESCRIPTION" type="text/plain; charset=utf-8">DESCRIPTION file</a></li>
+<li><a href="../NEWS.md">Package NEWS</a></li>
+<li><a href="../README.md">Package README</a></li>
 </ul>
 
 <h2>Help Pages</h2>
@@ -72,6 +73,8 @@
 <tr><td style="width: 25%;"><a href="create_package.html">create_package</a></td>
 <td>Create a package or project</td></tr>
 <tr><td style="width: 25%;"><a href="create_package.html">create_project</a></td>
+<td>Create a package or project</td></tr>
+<tr><td style="width: 25%;"><a href="create_package.html">create_quarto_project</a></td>
 <td>Create a package or project</td></tr>
 <tr><td style="width: 25%;"><a href="tidyverse.html">create_tidy_package</a></td>
 <td>Helpers for tidyverse development</td></tr>
@@ -143,6 +146,8 @@
 <h2><a id="L">-- L --</a></h2>
 
 <table style="width: 100%;">
+<tr><td style="width: 25%;"><a href="learn_tidy_skill.html">learn_tidy_skill</a></td>
+<td>Learn a specialized skill</td></tr>
 <tr><td style="width: 25%;"><a href="proj_utils.html">local_project</a></td>
 <td>Utility functions for the active project</td></tr>
 </table>
@@ -159,7 +164,7 @@
 <tr><td style="width: 25%;"><a href="proj_utils.html">proj_set</a></td>
 <td>Utility functions for the active project</td></tr>
 <tr><td style="width: 25%;"><a href="proj_sitrep.html">proj_sitrep</a></td>
-<td>Report working directory and usethis/RStudio project</td></tr>
+<td>Report working directory and usethis/IDE project</td></tr>
 <tr><td style="width: 25%;"><a href="proj_utils.html">proj_utils</a></td>
 <td>Utility functions for the active project</td></tr>
 <tr><td style="width: 25%;"><a href="pull-requests.html">pr_fetch</a></td>
@@ -223,6 +228,8 @@
 <td>License a package</td></tr>
 <tr><td style="width: 25%;"><a href="licenses.html">use_agpl_license</a></td>
 <td>License a package</td></tr>
+<tr><td style="width: 25%;"><a href="use_air.html">use_air</a></td>
+<td>Configure a project to use Air</td></tr>
 <tr><td style="width: 25%;"><a href="licenses.html">use_apache_license</a></td>
 <td>License a package</td></tr>
 <tr><td style="width: 25%;"><a href="licenses.html">use_apl2_license</a></td>
@@ -287,6 +294,8 @@
 <td>Increment package version</td></tr>
 <tr><td style="width: 25%;"><a href="use_directory.html">use_directory</a></td>
 <td>Use a directory</td></tr>
+<tr><td style="width: 25%;"><a href="use_env_var.html">use_env_var</a></td>
+<td>Set an environment variable in '.Renviron'</td></tr>
 <tr><td style="width: 25%;"><a href="use_git.html">use_git</a></td>
 <td>Initialise a git repository</td></tr>
 <tr><td style="width: 25%;"><a href="use_github.html">use_github</a></td>
@@ -345,8 +354,6 @@
 <td>Package-level documentation</td></tr>
 <tr><td style="width: 25%;"><a href="rprofile-helper.html">use_partial_warnings</a></td>
 <td>Helpers to make useful changes to '.Rprofile'</td></tr>
-<tr><td style="width: 25%;"><a href="use_pipe.html">use_pipe</a></td>
-<td>Use magrittr's pipe in your package</td></tr>
 <tr><td style="width: 25%;"><a href="use_pkgdown.html">use_pkgdown</a></td>
 <td>Use pkgdown</td></tr>
 <tr><td style="width: 25%;"><a href="use_pkgdown.html">use_pkgdown_github_pages</a></td>
@@ -365,6 +372,8 @@
 <td>Use C, C++, RcppArmadillo, or RcppEigen</td></tr>
 <tr><td style="width: 25%;"><a href="use_readme_rmd.html">use_readme_md</a></td>
 <td>Create README files</td></tr>
+<tr><td style="width: 25%;"><a href="use_readme_rmd.html">use_readme_qmd</a></td>
+<td>Create README files</td></tr>
 <tr><td style="width: 25%;"><a href="use_readme_rmd.html">use_readme_rmd</a></td>
 <td>Create README files</td></tr>
 <tr><td style="width: 25%;"><a href="use_release_issue.html">use_release_issue</a></td>
@@ -381,6 +390,8 @@
 <td>Add RStudio Project infrastructure</td></tr>
 <tr><td style="width: 25%;"><a href="use_rstudio_preferences.html">use_rstudio_preferences</a></td>
 <td>Set global RStudio preferences</td></tr>
+<tr><td style="width: 25%;"><a href="badges.html">use_r_universe_badge</a></td>
+<td>README badges</td></tr>
 <tr><td style="width: 25%;"><a href="use_spell_check.html">use_spell_check</a></td>
 <td>Use spell check</td></tr>
 <tr><td style="width: 25%;"><a href="use_standalone.html">use_standalone</a></td>
@@ -395,6 +406,8 @@
 <td>Create or edit a test helper file</td></tr>
 <tr><td style="width: 25%;"><a href="use_tibble.html">use_tibble</a></td>
 <td>Prepare to return a tibble</td></tr>
+<tr><td style="width: 25%;"><a href="use_tidy_agents.html">use_tidy_agents</a></td>
+<td>Configure a project to work with AI coding agents</td></tr>
 <tr><td style="width: 25%;"><a href="tidyverse.html">use_tidy_coc</a></td>
 <td>Helpers for tidyverse development</td></tr>
 <tr><td style="width: 25%;"><a href="tidyverse.html">use_tidy_contributing</a></td>
@@ -412,8 +425,6 @@
 <tr><td style="width: 25%;"><a href="tidyverse.html">use_tidy_issue_template</a></td>
 <td>Helpers for tidyverse development</td></tr>
 <tr><td style="width: 25%;"><a href="tidyverse.html">use_tidy_logo</a></td>
-<td>Helpers for tidyverse development</td></tr>
-<tr><td style="width: 25%;"><a href="tidyverse.html">use_tidy_style</a></td>
 <td>Helpers for tidyverse development</td></tr>
 <tr><td style="width: 25%;"><a href="tidyverse.html">use_tidy_support</a></td>
 <td>Helpers for tidyverse development</td></tr>

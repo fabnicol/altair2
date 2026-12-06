@@ -23,5 +23,6 @@ style_pkg               Prettify R source code
 style_text              Style a string
 styler-package          styler: Non-Invasive Pretty Printing of R Code
 styler_addins           Stylers for RStudio Addins
+styler_options          Package options
 stylerignore            Turn off styling for parts of the code
 tidyverse_style         The tidyverse style

@@ -1,18 +1,18 @@
 Package: hexbin
-Version: 1.28.4
+Version: 1.28.6
 Title: Hexagonal Binning Routines
 Authors@R: c(person(given = "Dan",
                       family = "Carr",
                       role = "aut",
                       email = "dcarr@voxel.galaxy.gmu.edu"),
-               person(given = c("ported", "by", "Nicholas"),
+               person(given = c("Nicholas"),
                       family = "Lewin-Koh",
                       role = "aut"),
                person(given = "Martin",
                       family = "Maechler",
                       role = "aut",
                       email = "maechler@stat.math.ethz.ch"),
-               person(given = c("contains", "copies", "of", "lattice", "functions", "written", "by", "Deepayan"),
+               person(given = "Deepayan",
                       family = "Sarkar",
                       role = "aut",
                       email = "deepayan.sarkar@r-project.org"),
@@ -33,14 +33,19 @@ License: GPL-2
 VignetteBuilder: knitr
 NeedsCompilation: yes
 URL: https://github.com/edzer/hexbin
-Packaged: 2024-09-03 19:46:42 UTC; edzer
+Packaged: 2026-07-28 09:53:32 UTC; edzer
 Author: Dan Carr [aut],
-  ported by Nicholas Lewin-Koh [aut],
+  Nicholas Lewin-Koh [aut],
   Martin Maechler [aut],
-  contains copies of lattice functions written by Deepayan Sarkar [aut],
-  Edzer Pebesma [cre] (<https://orcid.org/0000-0001-8049-7069>)
+  Deepayan Sarkar [aut],
+  Edzer Pebesma [cre] (ORCID: <https://orcid.org/0000-0001-8049-7069>)
 Maintainer: Edzer Pebesma <edzer.pebesma@uni-muenster.de>
 Repository: CRAN
-Date/Publication: 2024-09-04 16:30:06 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-10-17 01:19:37 UTC; windows
+Date/Publication: 2026-07-28 10:50:07 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:41:50 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: hexbin
+RemoteRef: hexbin
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.28.6

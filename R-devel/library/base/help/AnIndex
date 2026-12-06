@@ -14,6 +14,7 @@ $<-.POSIXlt	DateTimeClasses
 %*%	matmult
 %/%	Arithmetic
 %in%	match
+%notin%	match
 %o%	outer
 %x%	kronecker
 %||%	Control
@@ -96,7 +97,6 @@ $<-.POSIXlt	DateTimeClasses
 .format.zeros	formatc
 .formula2varlist	base-internal
 .Fortran	Foreign
-.F_dchdc	base-internal
 .F_dqrcf	base-internal
 .F_dqrdc2	base-internal
 .F_dqrqty	base-internal
@@ -152,7 +152,6 @@ $<-.POSIXlt	DateTimeClasses
 .Options	options
 .OptRequireMethods	Startup
 .packages	zpackages
-.packageStartupMessage	base-internal
 .path.package	base-defunct
 .Platform	Platform
 .popath	base-internal
@@ -179,6 +178,7 @@ $<-.POSIXlt	DateTimeClasses
 .S3_methods_table	ns-internal
 .saveRDS	base-defunct
 .Script	zScript
+.set_ops_need_as_vector	base-internal
 .set_row_names	base-internal
 .signalSimpleWarning	conditions
 .standard_regexps	zutils
@@ -746,6 +746,7 @@ gregexpr	grep
 grep	grep
 grepl	grep
 grepRaw	grepRaw
+grepv	grep
 group generic	groupGeneric
 groupGeneric	groupGeneric
 grouping	grouping
@@ -831,7 +832,7 @@ is.package_version	numeric_version
 is.pairlist	list
 is.primitive	is.function
 is.qr	qr
-is.R	base-deprecated
+is.R	base-defunct
 is.raw	raw
 is.real	base-defunct
 is.recursive	is.recursive
@@ -992,6 +993,7 @@ merge	merge
 merge.data.frame	merge
 merge.default	merge
 message	message
+messageCondition	conditions
 mget	get
 min	Extremes
 missing	missing
@@ -1005,6 +1007,7 @@ months.Date	weekday.POSIXt
 months.POSIXt	weekday.POSIXt
 mostattributes<-	attributes
 mtfrm	mtfrm
+mtfrm.Date	mtfrm
 mtfrm.default	mtfrm
 mtfrm.POSIXct	mtfrm
 mtfrm.POSIXlt	mtfrm
@@ -1197,6 +1200,8 @@ quarters.POSIXt	weekday.POSIXt
 quit	quit
 quote	substitute
 Quotes	Quotes
+r"	Quotes
+r'	Quotes
 R.home	Rhome
 R.Version	Version
 R.version	Version
@@ -1474,6 +1479,7 @@ Summary.Date	Dates
 summary.Date	Dates
 summary.default	summary
 Summary.difftime	difftime
+summary.difftime	difftime
 Summary.factor	factor
 summary.factor	summary
 summary.matrix	summary
@@ -1674,6 +1680,7 @@ xtfrm.POSIXct	xtfrm
 xtfrm.POSIXlt	xtfrm
 xzfile	connections
 zapsmall	zapsmall
+zstdfile	connections
 [	Extract
 [.AsIs	AsIs
 [.data.frame	Extract.data.frame

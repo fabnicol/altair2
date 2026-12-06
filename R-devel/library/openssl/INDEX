@@ -1,4 +1,5 @@
 aes_cbc                 Symmetric AES encryption
+aes_keywrap             AES key wrap
 base64_encode           Encode and decode base64
 bcrypt_pbkdf            Bcrypt PWKDF
 bignum                  Big number arithmetic

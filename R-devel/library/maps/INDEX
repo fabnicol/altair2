@@ -1,4 +1,5 @@
-Spatial2map             Read SpatialPolygons and SpatialLines objects
+Spatial2map             Read sf, SpatialPolygons and SpatialLines
+                        objects
 area.map                Area of projected map regions
 canada.cities           Database of Canadian cities
 county                  United States County Map

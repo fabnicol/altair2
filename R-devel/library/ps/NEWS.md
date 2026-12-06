@@ -1,3 +1,33 @@
+# ps 1.9.3
+
+* On Linux, process create times are now computed using
+  `CLOCK_REALTIME - CLOCK_MONOTONIC` instead of `/proc/stat btime`, giving
+  sub-second precision (previously, integer-second boot time caused up to 1s
+  error). Handle validation accepts both the precise and the legacy boot time,
+  so handles created by older versions of processx continue to work.
+  For https://github.com/r-lib/processx/issues/394 and
+  https://github.com/r-lib/processx/issues/402.
+
+# ps 1.9.2
+
+* New `ps_string()` for uniquely identifying a process (#208, @dansmith01).
+
+# ps 1.9.1
+
+* ps now builds correctly on Alpine Linux (3.19) on R 4.5.0.
+
+# ps 1.9.0
+
+* `ps_memory_full_info()` now contains `maxrss`, the maximum resident set
+  size for the calling process.
+
+* New `columns` argument in `ps()`, to customize what data is returned
+  (#138).
+
+# ps 1.8.1
+
+* ps can now be installed again on unsupported platforms.
+
 # ps 1.8.0
 
 * New `ps_apps()` function to list all running applications on macOS.
@@ -11,7 +41,7 @@
 * New `ps_wait()` to start an interruptible wait on multiple processes,
   with a timeout (#166).
 
-* `ps_handle()` now allowes a numeric (double) scalar as the pid, as long
+* `ps_handle()` now allows a numeric (double) scalar as the pid, as long
   as its value is integer.
 
 * `ps_send_signal()`, `ps_suspend()`, `ps_resume()`, `ps_terminate()`,

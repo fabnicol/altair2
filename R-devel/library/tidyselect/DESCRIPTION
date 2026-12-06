@@ -32,4 +32,9 @@ Author: Lionel Henry [aut, cre],
 Maintainer: Lionel Henry <lionel@posit.co>
 Repository: CRAN
 Date/Publication: 2024-03-11 14:10:02 UTC
-Built: R 4.4.1; ; 2024-07-17 01:59:50 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 13:22:15 UTC; windows
+RemoteType: standard
+RemotePkgRef: tidyselect
+RemoteRef: tidyselect
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.2.1

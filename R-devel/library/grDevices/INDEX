@@ -51,7 +51,7 @@ nclass.Sturges          Compute the Number of Classes for a Histogram
 palette                 Set or View the Graphics Palette
 pdf                     PDF Graphics Device
 pdf.options             Auxiliary Function to Set/View Defaults for
-                        Arguments of pdf
+                        Arguments of 'pdf'
 pictex                  A PicTeX Graphics Driver
 plotmath                Mathematical Annotation in R
 png                     BMP, JPEG, PNG and TIFF graphics devices
@@ -76,7 +76,6 @@ windows.options         Auxiliary Function to Set/View Defaults for
                         Arguments of windows()
 windowsFonts            Windows Fonts
 x11                     X Window System Graphics (X11)
-xfig                    XFig Graphics Device
 xy.coords               Extracting Plotting Structures
 xyTable                 Multiplicities of (x,y) Points, e.g., for a
                         Sunflower Plot

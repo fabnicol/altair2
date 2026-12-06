@@ -56,6 +56,8 @@ py_module_available     Check if a Python module is available on this
                         system.
 py_none                 The Python None object
 py_repr                 String representation of a python object.
+py_require              Declare Python Requirements
+py_requirements_files   Write and read Python requirements files
 py_run                  Run Python code
 py_save_object          Save and Load Python Objects
 py_set_attr             Set an attribute of a Python object
@@ -68,6 +70,7 @@ repl_python             Run a Python REPL
 source_python           Read and evaluate a Python script
 tuple                   Create Python tuple
 use_python              Use Python
+uv_run_tool             uv run tool
 virtualenv-tools        Interface to Python Virtual Environments
 with.python.builtin.object
                         Evaluate an expression within a context.

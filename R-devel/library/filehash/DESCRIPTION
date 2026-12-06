@@ -22,5 +22,10 @@ NeedsCompilation: yes
 Packaged: 2024-06-25 13:57:00 UTC; rp34949
 Repository: CRAN
 Date/Publication: 2024-06-25 21:20:10 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-07-29 00:45:05 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:41:55 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: filehash
+RemoteRef: filehash
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 2.4-6

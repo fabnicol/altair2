@@ -1,4 +1,6 @@
-assert                  Assertions with an optional message
-has_warning             Check if an R expression produces warnings or
-                        errors
-test_pkg                Run the tests of a package in its namespace
+assert                  Assert that conditions are true, with an
+                        informative failure message
+has_match               Test whether a string matches a regular
+                        expression
+has_message             Test whether an expression signals a condition
+test_pkg                Run all tests for a package

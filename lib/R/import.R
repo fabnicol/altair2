@@ -690,7 +690,10 @@ importer_ <- function(normaliser.colonnes = TRUE) {
 
   importer.bases.via.xhl2csv("Paie", fichiers.table, colClasses =  colonnes.classes.input, select = lignes.noms)
   importer.bases.via.xhl2csv("Bulletins.paie", fichiers.bulletins, colClasses =  colonnes.bulletins.classes.input, select = bulletins.noms)
-    
+  
+  if (! is.data.table(Bulletins.paie)) stop("Bulletins.paie n'est pas une DT")
+  if (! is.data.table(Paie)) stop("Paie n'est pas une DT")
+  
   Bulletins.paie[ , Grade := toupper(Grade)]
   Paie[ , Grade := toupper(Grade)]
 

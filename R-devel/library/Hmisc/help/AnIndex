@@ -74,6 +74,7 @@ cumcategory	summary.formula
 curveRep	curveRep
 curveSmooth	curveRep
 cut2	cut2
+cutGn	cut2
 data.frame.create.modify.check	data.frame.create.modify.check
 data.frame.labelled	label
 datadensity	scat1d
@@ -97,6 +98,7 @@ dotchartp	dotchart3
 dotchartpl	dotchartpl
 Dotplot	xYplot
 drawPlot	labcurve
+dualSD	dualSD
 dvi	latex
 dvi.latex	latex
 dvigv	latex
@@ -123,6 +125,7 @@ event.convert	event.convert
 event.history	event.history
 expr.tree	Hmisc-internal
 extractlabs	extractlabs
+Fdebug	Fdebug
 fillin	Hmisc-internal
 fImport	fImport
 find.matches	find.matches
@@ -149,6 +152,7 @@ F_cidxcn	Hmisc-internal
 F_cidxcp	Hmisc-internal
 F_do_mchoice_match	Hmisc-internal
 F_do_nstr	Hmisc-internal
+F_hlqest	Hmisc-internal
 F_hoeffd	Hmisc-internal
 F_jacklins	Hmisc-internal
 F_largrec	Hmisc-internal
@@ -163,6 +167,7 @@ gbayesMixPost	gbayes
 gbayesMixPowerNP	gbayes
 gbayesMixPredNoData	gbayes
 gbayesSeqSim	gbayesSeqSim
+geom_stepconfint	geom_stepconfint
 get2rowHeads	Hmisc-internal
 getabd	getabd
 getHdata	getHdata
@@ -277,6 +282,7 @@ list.tree	list.tree
 llist	label
 lm.fit.qr.bare	Misc
 Load	Save
+loess.surv	loess.surv
 Lognorm2	spower
 logrank	spower
 lookupSASContents	Hmisc-internal
@@ -341,6 +347,7 @@ oPar	Hmisc-internal
 Ops.mChoice	mChoice
 optionsCmds	Hmisc-internal
 ordGridFun	Hmisc-internal
+ordGroupBoot	ordGroupBoot
 ordTestpo	summary.formula
 outerText	Misc
 pairUpDiff	pairUpDiff
@@ -377,14 +384,15 @@ plot.varclus	varclus
 plotCorrM	plotCorrM
 plotCorrPrecision	plotCorrPrecision
 plotlyM	plotlyM
-plotlyParm	Misc
-plotlySave	knitrSet
+plotlyParm	plotlyParm
+plotlySave	plotlySave
 plotmathTranslate	label
 plotMultSim	varclus
-plotp	Misc
+plotp	plotp
 plotp.summaryS	summaryS
 plotpsummaryM	Hmisc-internal
 plsmo	plsmo
+pMedian	pMedian
 pngNeedle	latexTherm
 pomodm	popower
 popower	popower
@@ -459,6 +467,7 @@ putHfig	label
 putKey	labcurve
 putKeyEmpty	labcurve
 qcrypt	qcrypt
+qrxcenter	qrxcenter
 Quantile	transace
 Quantile.areg.boot	transace
 Quantile2	spower
@@ -487,6 +496,7 @@ restoreHattrib	Misc
 rlegend	rlegend
 rlegendg	rlegend
 rm.boot	rm.boot
+rmClose	rmClose
 rMultinom	rMultinom
 roundN	dataRep
 roundPOSIXt	trunc.POSIXt
@@ -580,6 +590,7 @@ termsDrop	Hmisc-internal
 testCharDateTime	testCharDateTime
 testDateTime	Hmisc-internal
 tex	tex
+timePOSIXt	sas.get
 tobase64image	Misc
 transace	transace
 transcan	transcan
@@ -587,7 +598,12 @@ translate	translate
 trap.rule	Misc
 trellis.strip.blank	Misc
 truncPOSIXt	trunc.POSIXt
+typstAsis	typstAsis
+typstDotchart	typstDotchart
+typstFunctions	typstFunctions
+typstTranslate	typstTranslate
 uncbind	Hmisc-internal
+unicodeSN	unicodeSN
 units	units
 units.default	units
 units.Surv	units
@@ -608,6 +624,7 @@ varclus	varclus
 vcov.default	transcan
 vcov.fit.mult.impute	transcan
 vlab	vlab
+warn_once	warn_once
 Weibull2	spower
 whichClosek	Misc
 whichClosePW	Misc

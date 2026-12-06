@@ -175,5 +175,3 @@ str(xtsAttributes(matrix_xts))
 ###################################################
 xtssubclass <- structure(matrix_xts, class=c('xts2','xts','zoo'))
 class(xtssubclass)
-
-

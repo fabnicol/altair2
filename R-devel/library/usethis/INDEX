@@ -9,8 +9,9 @@ git_sitrep              Git/GitHub sitrep
 git_vaccinate           Vaccinate your global gitignore file
 github-token            Get help with GitHub personal access tokens
 issue-this              Helpers for GitHub issues
+learn_tidy_skill        Learn a specialized skill
 proj_activate           Activate a project
-proj_sitrep             Report working directory and usethis/RStudio
+proj_sitrep             Report working directory and usethis/IDE
                         project
 proj_utils              Utility functions for the active project
 pull-requests           Helpers for GitHub pull requests
@@ -18,6 +19,7 @@ rename_files            Automatically rename paired R/ and test/ files
 rprofile-helper         Helpers to make useful changes to '.Rprofile'
 ui_silence              Suppress usethis's messaging
 use_addin               Add minimal RStudio Addin binding
+use_air                 Configure a project to use Air
 use_author              Add an author to the 'Authors@R' field in
                         DESCRIPTION
 use_blank_slate         Don't save/load user workspace between sessions
@@ -31,6 +33,7 @@ use_data                Create package data
 use_data_table          Prepare for importing data.table
 use_description         Create or modify a DESCRIPTION file
 use_directory           Use a directory
+use_env_var             Set an environment variable in '.Renviron'
 use_git                 Initialise a git repository
 use_git_config          Configure Git
 use_git_hook            Add a git hook
@@ -55,7 +58,6 @@ use_namespace           Use a basic 'NAMESPACE'
 use_news_md             Create a simple 'NEWS.md'
 use_package             Depend on another package
 use_package_doc         Package-level documentation
-use_pipe                Use magrittr's pipe in your package
 use_pkgdown             Use pkgdown
 use_r                   Create or edit R or test files
 use_rcpp                Use C, C++, RcppArmadillo, or RcppEigen
@@ -74,6 +76,8 @@ use_template            Use a usethis-style template
 use_test_helper         Create or edit a test helper file
 use_testthat            Sets up overall testing infrastructure
 use_tibble              Prepare to return a tibble
+use_tidy_agents         Configure a project to work with AI coding
+                        agents
 use_tidy_github_actions
                         Helpers for tidyverse development
 use_tidy_thanks         Identify contributors via GitHub activity

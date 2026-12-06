@@ -1,5 +1,5 @@
 ## ----echo = TRUE, eval = FALSE------------------------------------------------
-#  install.packages("igraph")
+# install.packages("igraph")
 
 ## ----echo = FALSE-------------------------------------------------------------
 knitr::opts_chunk$set(fig.width=6, fig.height=6)
@@ -35,20 +35,22 @@ g <- add_vertices(g, 3)
 g <- add_edges(g, edges = c(1,35, 1,36, 34,37))
 
 ## ----echo = TRUE, eval=FALSE--------------------------------------------------
-#  g <- g + edges(c(1,35, 1,36, 34,37))
+# g <- g + edges(c(1,35, 1,36, 34,37))
 
 ## ----echo = TRUE, error = TRUE------------------------------------------------
+try({
 g <- add_edges(g, edges = c(38, 37))
+})
 
 ## ----echo = TRUE--------------------------------------------------------------
-g <- g %>% 
-  add_edges(edges = c(1, 34)) %>% 
+g <- g %>%
+  add_edges(edges = c(1, 34)) %>%
   add_vertices(3) %>%
   add_edges(edges = c(38, 39, 39, 40, 40, 38, 40, 37))
 g
 
 ## ----echo = TRUE--------------------------------------------------------------
-edge_id_para_borrar <- get.edge.ids(g, c(1,34))
+edge_id_para_borrar <- get_edge_ids(g, c(1,34))
 edge_id_para_borrar
 
 ## -----------------------------------------------------------------------------
@@ -60,18 +62,18 @@ plot(g)
 
 ## ----echo = TRUE--------------------------------------------------------------
 g <- make_ring(5)
-g <- delete_edges(g, get.edge.ids(g, c(1,5, 4,5)))
+g <- delete_edges(g, get_edge_ids(g, c(1,5, 4,5)))
 plot(g)
 
 ## -----------------------------------------------------------------------------
 g1 <- graph_from_literal(
-  A-B:C:I, 
-  B-A:C:D, 
-  C-A:B:E:H, 
+  A-B:C:I,
+  B-A:C:D,
+  C-A:B:E:H,
   D-B:E:F,
-  E-C:D:F:H, 
-  F-D:E:G, 
-  G-F:H, 
+  E-C:D:F:H,
+  F-D:E:G,
+  G-F:H,
   H-C:E:G:I,
   I-A:H
 )
@@ -109,27 +111,27 @@ isomorphic(graph1, graph2)
 g <- make_graph(
   ~ Alice-Boris:Himari:Moshe,
   Himari-Alice:Nang:Moshe:Samira,
-  Ibrahim-Nang:Moshe, 
+  Ibrahim-Nang:Moshe,
   Nang-Samira
 )
 
 ## ----echo = TRUE--------------------------------------------------------------
-V(g)$age <- c(25, 31, 18, 23, 47, 22, 50) 
+V(g)$age <- c(25, 31, 18, 23, 47, 22, 50)
 V(g)$gender <- c("f", "m", "f", "m", "m", "f", "m")
 E(g)$is_formal <- c(FALSE, FALSE, TRUE, TRUE, TRUE, FALSE, TRUE, FALSE, FALSE)
 summary(g)
 
 ## ----echo = TRUE, eval=FALSE--------------------------------------------------
-#  g <- make_graph(
-#    ~ Alice-Boris:Himari:Moshe,
-#    Himari-Alice:Nang:Moshe:Samira,
-#    Ibrahim-Nang:Moshe,
-#    Nang-Samira
-#  ) %>%
-#    set_vertex_attr("age", value = c(25, 31, 18, 23, 47, 22, 50)) %>%
-#    set_vertex_attr("gender", value = c("f", "m", "f", "m", "m", "f", "m")) %>%
-#    set_edge_attr("is_formal", value = c(FALSE, FALSE, TRUE, TRUE, TRUE, FALSE, TRUE, FALSE, FALSE))
-#  summary(g)
+# g <- make_graph(
+#   ~ Alice-Boris:Himari:Moshe,
+#   Himari-Alice:Nang:Moshe:Samira,
+#   Ibrahim-Nang:Moshe,
+#   Nang-Samira
+# ) %>%
+#   set_vertex_attr("age", value = c(25, 31, 18, 23, 47, 22, 50)) %>%
+#   set_vertex_attr("gender", value = c("f", "m", "f", "m", "m", "f", "m")) %>%
+#   set_edge_attr("is_formal", value = c(FALSE, FALSE, TRUE, TRUE, TRUE, FALSE, TRUE, FALSE, FALSE))
+# summary(g)
 
 ## ----echo = TRUE--------------------------------------------------------------
 E(g)$is_formal
@@ -190,7 +192,9 @@ seq <- seq[1, 3]    # filtrar un conjunto de vértices existente
 seq
 
 ## ----echo = TRUE, error = TRUE------------------------------------------------
+try({
 seq <- V(graph)[2, 3, 7, "foo", 3.5]
+})
 
 ## ----echo = TRUE--------------------------------------------------------------
 V(g)[age < 30]$name
@@ -245,7 +249,7 @@ plot(g, layout = layout, main = "Red social con el algoritmo de diseño Kamada-K
 
 ## -----------------------------------------------------------------------------
 plot(
-  g, 
+  g,
   layout = layout_with_fr,
   main = "Red social con el algoritmo de disposición Fruchterman-Reingold"
 )
@@ -253,17 +257,17 @@ plot(
 ## -----------------------------------------------------------------------------
 V(g)$color <- ifelse(V(g)$gender == "m", "yellow", "red")
 plot(
-  g, 
-  layout = layout, 
+  g,
+  layout = layout,
   vertex.label.dist = 3.5,
   main = "Red social - con los géneros como colores"
 )
 
 ## -----------------------------------------------------------------------------
 plot(
-  g, 
-  layout = layout, 
-  vertex.label.dist = 3.5, 
+  g,
+  layout = layout,
+  vertex.label.dist = 3.5,
   vertex.color = as.factor(V(g)$gender))
 
 ## -----------------------------------------------------------------------------

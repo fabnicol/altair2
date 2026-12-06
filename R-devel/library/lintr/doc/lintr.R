@@ -7,7 +7,6 @@ knitr::opts_chunk$set(
 ## ----show_default_settings, echo = FALSE--------------------------------------
 default_settings <- lintr::default_settings
 default_settings$linters <- "`lintr::default_linters`"
-default_settings$comment_token <- "(lintr-bot comment token for automatic GitHub comments)"
 default_settings$exclusions <- "(empty)"
 
 make_string <- function(x) {
@@ -18,10 +17,7 @@ make_string <- function(x) {
   }
 }
 
-defaults_table <- data.frame(
-  default = vapply(default_settings, make_string, character(1L)),
-  stringsAsFactors = FALSE
-)
+defaults_table <- data.frame(default = vapply(default_settings, make_string, character(1L)))
 
 # avoid conflict when loading lintr in echo=TRUE cell below
 rm(default_settings)
@@ -38,23 +34,22 @@ linters_with_args <- lapply(
 )
 
 make_setting_string <- function(linter_name) {
-  args <- linters_with_args[[linter_name]]
-  if (is.null(args)) {
+  linter_args <- linters_with_args[[linter_name]]
+  if (is.null(linter_args)) {
     return("")
   }
 
-  arglist <- vapply(args, function(arg) {
+  arglist <- vapply(linter_args, function(arg) {
     env <- environment(default_linters[[linter_name]])
     deparse(env[[arg]])
   }, character(1L))
 
-  paste0(args, " = ", arglist, collapse = ", ")
+  paste0(linter_args, " = ", arglist, collapse = ", ")
 }
 
 defaults_table <- data.frame(
   row.names = names(default_linters),
-  settings = vapply(names(default_linters), make_setting_string, character(1L)),
-  stringsAsFactors = FALSE
+  settings = vapply(names(default_linters), make_setting_string, character(1L))
 )
 
 knitr::kable(defaults_table)

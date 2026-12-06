@@ -2,6 +2,7 @@ utils-package	utils-package
 $.person	person
 .AtNames	rcompgen
 .AtNames.default	rcompgen
+.checkHT	head
 .DollarNames	rcompgen
 .DollarNames.default	rcompgen
 .DollarNames.environment	rcompgen
@@ -39,6 +40,11 @@ assignInNamespace	getFromNamespace
 available.packages	available.packages
 BATCH	BATCH
 bibentry	bibentry
+bitstring	bitstring
+bitstring.default	bitstring
+bitstring.integer	bitstring
+bitstring.numeric	bitstring
+bitstring.raw	bitstring
 browseEnv	browseEnv
 browseURL	browseURL
 browseVignettes	browseVignettes
@@ -107,6 +113,7 @@ fix	fix
 fixInNamespace	getFromNamespace
 flush.console	flush.console
 format.bibentry	bibentry
+format.bitstring	bitstring
 format.citation	bibentry
 format.hashtab	hashtab
 format.MethodsFunction	methods
@@ -169,7 +176,7 @@ lsf.str	ls_str
 maintainer	maintainer
 make.packages.html	make.packages.html
 make.socket	make.socket
-makeRweaveLatexCodeRunner	SweaveUtils
+makeRweaveLatexCodeRunner	RweaveLatex
 maphash	hashtab
 memory.limit	memory.size
 memory.size	memory.size
@@ -199,6 +206,7 @@ personList	personList
 pico	edit
 print.bibentry	bibentry
 print.Bibtex	toLatex
+print.bitstring	bitstring
 print.browseVignettes	browseVignettes
 print.changedFiles	changedFiles
 print.citation	bibentry
@@ -263,17 +271,18 @@ RShowDoc	RShowDoc
 RSiteSearch	RSiteSearch
 rtags	rtags
 Rtangle	Rtangle
-RtangleFinish	SweaveUtils
-RtangleRuncode	SweaveUtils
+RtangleFinish	Rtangle
+RtangleOptions	Rtangle
+RtangleRuncode	Rtangle
 RtangleSetup	Rtangle
-RtangleWritedoc	SweaveUtils
+RtangleWritedoc	Rtangle
 RweaveChunkPrefix	SweaveUtils
 RweaveEvalWithOpt	SweaveUtils
 RweaveLatex	RweaveLatex
-RweaveLatexFinish	SweaveUtils
-RweaveLatexOptions	SweaveUtils
+RweaveLatexFinish	RweaveLatex
+RweaveLatexOptions	RweaveLatex
 RweaveLatexSetup	RweaveLatex
-RweaveLatexWritedoc	SweaveUtils
+RweaveLatexWritedoc	RweaveLatex
 RweaveTryStop	SweaveUtils
 R_AVAILABLE_PACKAGES_CACHE_CONTROL_MAX_AGE	available.packages
 R_BIOC_VERSION	setRepositories
@@ -309,6 +318,7 @@ Summary.roman	roman
 summaryRprof	summaryRprof
 suppressForeignCheck	globalVariables
 Sweave	Sweave
+SweaveGetSourceName	SweaveGetSourceName
 SweaveHooks	SweaveUtils
 SweaveSyntaxLatex	Sweave
 SweaveSyntaxNoweb	Sweave

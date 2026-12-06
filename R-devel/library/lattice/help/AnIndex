@@ -135,6 +135,7 @@ panel.mathdensity	panel.functions
 panel.number	panel.number
 panel.pairs	panel.pairs
 panel.parallel	panel.parallel
+panel.parallelplot	panel.parallel
 panel.points	llines
 panel.polygon	llines
 panel.polypath	llines

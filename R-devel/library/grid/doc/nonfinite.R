@@ -41,7 +41,7 @@ primtest2 <- function(nas, na) {
     y <- 0.5 + 0.4*sin(t)
     x <- 0.5 + 0.4*cos(t)
     if (any(nas))
-        grid.text(paste("NA", (1:n)[nas], sep = ""),
+        grid.text(paste0("NA", (1:n)[nas]),
                   x[nas], y[nas], gp = gpar(col = "grey"))
     x[nas] <- na
     y[nas] <- na
@@ -69,5 +69,3 @@ celltest(1, 2, cellnas(1), NA)
 celltest(2, 1, cellnas(2), NA)
 celltest(2, 2, cellnas(3), NA)
 popViewport()
-
-

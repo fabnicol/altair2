@@ -32,5 +32,10 @@ Author: Michel Lang [cre, aut] (<https://orcid.org/0000-0001-9754-0393>),
 Maintainer: Michel Lang <michellang@gmail.com>
 Repository: CRAN
 Date/Publication: 2018-05-14 09:58:28 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-07-29 00:43:51 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:47:29 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: base64url
+RemoteRef: base64url
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.4

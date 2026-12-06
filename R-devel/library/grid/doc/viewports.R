@@ -284,5 +284,3 @@ seekViewport("margin3")
 grid.text("The user adds a title!", gp = gpar(fontsize = 20))
 
 popViewport(0)
-
-

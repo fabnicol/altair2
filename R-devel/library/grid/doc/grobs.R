@@ -309,5 +309,3 @@ grid.pack("frame2", textGrob("Hi there"))
 grid.place("frame2", rectGrob())
 grid.pack("frame2", textGrob("Hello again"), side = "right")
 grid.pack("frame2", rectGrob(), side = "right", width = unit(1, "null"))
-
-

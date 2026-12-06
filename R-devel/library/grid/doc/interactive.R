@@ -86,5 +86,3 @@ gxa <- editGrob(gxa, gPath = "labels", gp = gpar(col = "green"))
 gxa <- editGrob(gxa, at = c(0.0, 0.5, 1.0))
 gxa <- editGrob(gxa, gPath = "labels", gp = gpar(col = "black"), rot = 30)
 grid.draw(gxa)
-
-

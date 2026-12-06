@@ -1,12 +1,249 @@
 \name{NEWS}
 \title{NEWS file for the survival package}
+\section{Changes in version 3.8.13}{
+  \itemize{
+    \item Remove a duplicate example in the coxph.Rd file
+    \item The clabel attribute of a Surv object was not always
+    preserved; correct that
+    \item Address an odd error in plot.survfit, which saves the xmax
+    argument (if present) to be used in a later lines.survfit call.
+    If there was another plot command between the plot.survfit and
+    lines.survfit the xmax value was retained, but should not have been.
+    \item github issue 345, wrong variable name in pbcseq.Rd file
+    \item The test/dropspecial.R file verified an error in [.terms, an
+    error that is now fixed in base R. Update the file to drop that
+    check.
+    \item Fix error in survfitAJ, github issue 348
+    \item Address github issue 352, a labels attribute was not being
+    preserved by coxph(... model=TRUE)
+    \item submit to CRAN
+}}
+\section{Changes in version 3.8-12}{
+  \itemize{
+  \item Update Surv2 so that a 0/1 or TRUE/FALSE status is not turned
+  into a factor, in agreement with Surv
+  \item Add the clabel attribute to Surv and Surv2 objects, i.e., retain
+  the label that was used for "censoring" when status is a factor.
+  Begin to use that label in printout.  Some code used (censor) and some
+  (censored) as a default label for non-factor status, standardize on
+  the first.
+  \item Minor error in survfit: if a subject had data of (0,10+), (10,24)
+  the "censor" at time 10 really isn't a censoring, and 10 should not
+  appear in the time component.  But sometimes it did, depending on the
+  path through the code.  The curve was always correct, just with extra
+  time points.  Fix, and add tests/survfit3.R to verify.
+  \item Fix subscripting errors in yates() for a coxph model with an NA
+  coefficient, and add a test case. Git pull request 343 found the error
+  but the code change needed more documentation/comments.  A similar
+  length error is now fixed in survpenal.fit.
+  \item Post to CRAN
+}}
+\section{Changes in version 3.8-11}{
+  \itemize{
+    \item Change the .Rd files to remove \code{data()} from the usage
+    section, making them more in line with base R and lazy loaded data
+    (suggestion from CRAN). Add a note section to each to show usage when
+    survival has not been loaded, either directly or via another package
+    that includes survival in the DEPENDS field.
+    \item Submit to CRAN
+}}
+\section{Changes in version 3.8-10}{
+  \itemize{
+    \item Fix github issues 339 (incorrect weighted Schoenfeld
+    residuals), 338 (missing references), 332 (cox.zph failure in a
+    model with psline and an NA coefficient).
+    \item More work, and tests, for coxph models with shared baseline
+    hazards
+    \item Vignette updates for timeline data (Surv2)
+    \item Change my address from mayo.edu to proton.me (I retired July1)
+    \item Fix incorrect names in summary.surfit and aggregate.survfit found
+    by M Scholtz (git pull 340).
+    \item Fix github issue 341 (model.frame.coxph)
+}}
+\section{Changes in version 3.8-9}{
+  \itemize{
+    \item Additions to coxph and stacker to more fully support shared
+    baseline hazards.  Rework survfit.coxphms to make use of those
+    changes.
+    \item Updates to DESCRIPTION and coxph.object.RD courtesy of
+    Sebastian Meyer.
+    \item Update survSplit to support timeline data.
+    \item Make small corrections to the nafld data set (missing case.id values)
+    \item Minor fix to model.matrix.coxph. Fixes a bug I introduced,
+    which led to failure in reverse CRAN checks.
+    \item Submit to CRAN
+}}
+\section{Changes in version 3.8-8}{
+  \itemize{
+    \item Add the timefix option to survSplit, after finding that the
+    roundoff issue can affect it as well.
+    \item Add full support for timeline style data, see the new timeline
+    vignette.  For multistate models this style data set is easier to
+    constuct than the counting process variant (you don't need tmerge),
+    so I suspect that users will shift to it for that use case. This
+    addresses github issue 264.
+    \item Parallel routines fromtimeline, Surv2data, timeline2counting
+    had been added at various times, merge and remove all but
+    fromtimeline, which is the oldest so most likely to have use.
+    \item Add the first argument to lvcf, to better support yes/no
+    variables.
+    \item Note: the coxph, survcheck, survfit, and survSplit routines
+    now accept a Surv2 argument, i.e., the routines that also allow
+    Surv(time1, time2, status) format.
+}}
+\section{Changes in version 3.8-7}{
+  \itemize{
+    \item Found and changed the lines that caused failure in survfit with
+    a non-syntactic name on the rhs.  Add test badname.R. Github issues
+    232 and 330.
+    \item Fix issue with clogit and update(): any update that changed
+    the data set size would fail; be more careful in constructing the
+    fake survival time.  Add to clogit.R test file. Github issue 331
+}}
+\section{Changes in version 3.8-6}{
+  \itemize{
+    \item Small error in plot.survfit. If there were censoring at 20 and
+    40, say, a plot with xmax=30, mark.time=TRUE would add an incorrect
+    censoring mark at 30.
+    \item Issue with summary.survfitms when the times arg was a single
+    value.  A drop=FALSE was needed, or print.summary.survfitms failed.
+    \item Version pushed to CRAN
+}}
+\section{Changes in version 3.8-5}{
+  \itemize{
+    \item Fix error in survfit_confint that showed up in a CRAN test
+    (simple typo, but led to an error message).
+    \item Add a stronger test case for the data.frame option of
+    summary.survfit and fix the errors it uncovered (github issue
+    305). The return for data.frame=TRUE has been changed to include the
+    values from newdata rather than the row numbers of newdata.
+    That is, for survfit from a coxph fit, if newdata had age=c(50,60)
+    and sex=0:1, then the resuling data.frame will have age and sex
+    variables rather than data=1 or 2.
+    \item Add suggested text wrt to the actions of subset to the help files
+    for coxph, survreg, and survfit. This parallels changes in lm and
+    glm, see github issue 324.
+}}
+\section{Changes in version 3.8-4}{
+  \itemize{
+    \item The rmean option for print.survfit for a single and multi
+    state model were not in harmony when start.time was present. The
+    former added start.time to the result, the second not.  Make them
+    agree (don't add it).
+    \item Fix error in stacker (called by coxph) that only arose if
+    there were shared strata that differ in both starting and ending
+    state.  A rare case, but it arises with curves for TD covariates.
+    \item Add the lvcf and nostutter functions, both useful when
+    creating certain multistate data sets.
+    \item Deprecate the type="mstate" option of Surv; a factor variable
+    for 'status' is the better option.
+    \item Add code to ignore the robust option to coxph for a penalized
+    model; this combination makes no sense (to me) and does not appear in
+    any examples. However, to my dismay a user pointed that in the
+    current code this did not outright fail, and instead produces
+    *something* that is returned as a purported variance.  (Is is a
+    sensible idea? I'm curious, but someone else will need to
+    answer the question.)
+    \item Fix error in survfit_confint that would sometime produce
+    spurious NA.  Export the survfit_confint function due to a request.
+    \item Allow character indices for [.cox.zph, per github issue 299
+    \item Major update of residuals.coxphms, i.e., residuals from a
+    multistate hazards model (MSH), i.e., create the necessary test
+    suites to verify results. The Schoenfeld residuals, which have one
+    row per observed event, gain a "transition" attribute.
+    \item Add "mark.col" and "cumprob" options to plot.survfit. The
+    latter is used for stacked plots of multistate data.
+    \item Address github issue 328.
+}}
+\section{Changes in version 3.8-2}{
+  \itemize{
+    \item Round 2 of updates, to pass reverse dependency checks. In
+    3.8-1 I had made a silly copy-paste mistake in the update to
+    survfit, and also added a new test for my changes (doublecolon.R).
+    Of course, the only check that I forgot to include in the
+    doublecolon file was for the survfit function (coxph, survdiff, survreg,
+    survcheck, and concordance were all there).
+}}
+\section{Changes in version 3.8-1}{
+  \itemize{
+    \item Changes needed to pass reverse dependency checks, largely
+    tightening things up wrt to the formula fix. In summary, the
+    survival package routines now ensure that anything in a formula that
+    is a part of the package, is found in the package first.  There is
+    no need for things like coxph(survival::Surv(time, status) ~ ph.ecog
+    + survival::strata(inst), data=lung), in fact you should not do
+    this. Using survival::coxph rather than coxph is a completely
+    different question, these updates have no bearing on that, only on
+    functions within a formula.  Note that prior to this update using
+    survival::strata(inst) above would give the wrong answer; because ::
+    mucks up formula processing the term would not be recognized as a
+    stratum, and the resulting fit equivalent to using factor(inst).
+}}
+
+\section{Changes in version 3.8-0}{
+  \itemize{
+    \item Survival curves which used the id option, for a coxph fit with
+    time dependent coefficients, would have too small a std error after
+    the transition. Github issue 282
+    \item Error in the robust variance in survreg, when there were case
+    weights. (Forgot the weighted=TRUE argument to an internal resid
+    call.) Github issue 287
+    \item Fix an oversight in anova.coxph. A comparison of a stratified
+    to an unstratified model is not valid; it now checks for this and
+    issues an error.  Also, very long variable names would crash anova.
+    \item Extend the fix to strata of 3.7-3. Now Surv, strata, cluster,
+    and pspline calls internal to a coxph, survfit, survreg, survdiff,
+    or concordance formula are forced to be internal to the survival
+    package, and will not accidentally pick a local copy of the
+    function.
+}}    
+\section{Changes in version 3.7-3}{
+  \itemize{
+    \item Incorporate a copy of strata() local to coxph, something
+    already done with tt(), so that using strata() in a formula does not
+    search for the function.  Also, preprocess any coxph formula to replace
+    survival::strata() with strata() and likewise with cluster().  The
+    reason for this is that strata is a special in coxph formulas (see
+    the specials argument to the terms function) and will not be
+    properly recognized when survival:: is prepended. 
+    \item Update survreg6.c. If the first Newton-Raphson step was
+    particularly bad the trial solution could have NA or NaN values for
+    the loglikelihood, first, and/or second derivatives.  The
+    "is this solution worse than the prior one" test was not picking
+    this up to initiate step halving.  Github issue 263. 
+}}
+
+\section{Changes in version 3.7-2}{
+  \itemize{
+    \item The change to ties documented below for 3.4.2 actually never
+    happened, due to a typo.  Now fixed.  This forced multiple additions
+    of ties='breslow' to the test suite, when comparing multi-state to
+    single state fits.
+    \item Fix an inconsistency: survfit would label a transition from
+    state 1 to 3 as "1.3", coxph as "1:3". Use a colon in both places.  
+}}
+
+\section{Changes in version 3.7-1}{
+  \itemize{
+    \item Update survreg to allow an interval of (0,t) for the Weibull,
+    lognormal, and other distributions with lower bound of 0.  (Internally,
+    it replaces these with the equivalent left censored value.)
+    Addresses github issue 234.
+    \item Change the default confidence intervals to "plain" for plots
+    of the cumulative hazard, which concurs with the default of "log" for
+    the survival curve.
+    \item Add the braking data as part of the 'reliability' bundle.
+    \item Add the cumprob option to plot.survfit and lines.survfit. It
+    is applicable to multi-state models.
+    \item Add cex and pch options to plot.cox.zph.
+}}
 \section{Changes in version 3.7-0}{
   \itemize{
     \item Add n.id element to the coxph object, for a call that uses the
     id argument
     \item Remove as.integer.Surv and as.numeric.Surv; essentially treat Surv as
-a matrix for this purpose.  The as.numeric.Surv method never worked anyway, as
-it should have been as.double.Surv
+a matrix for this purpose.  (The as.numeric.Surv method never worked anyway, as
+it should have been as.double.Surv).
     \item Run all tests and submit to CRAN
 }}
 \section{Changes in version 3.6-5}{

@@ -21,5 +21,10 @@ NeedsCompilation: yes
 Packaged: 2024-03-02 01:48:02 UTC; qyx
 Repository: CRAN
 Date/Publication: 2024-03-02 03:40:02 UTC
-Built: R 4.4.1; x86_64-w64-mingw32; 2024-07-29 00:43:56 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-23 11:43:28 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: sysfonts
+RemoteRef: sysfonts
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 0.8.9

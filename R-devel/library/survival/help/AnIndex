@@ -14,8 +14,6 @@ as.data.frame.Surv	Survmethods
 as.matrix.ratetable	survival-internal
 as.matrix.Surv	Survmethods
 attrassign	attrassign
-attrassign.default	attrassign
-attrassign.lm	attrassign
 basehaz	basehaz
 bcloglog	blogit
 bladder	bladder
@@ -24,6 +22,7 @@ bladder2	bladder
 blog	blogit
 blogit	blogit
 bprobit	blogit
+braking	reliability
 brier	brier
 c.Surv	Survmethods
 cancer	lung
@@ -51,9 +50,7 @@ coxph	coxph
 coxph.control	coxph.control
 coxph.detail	coxph.detail
 coxph.fit	agreg.fit
-coxph.getdata	coxph
 coxph.object	coxph.object
-coxph.penalty	coxph
 coxph.wtest	coxph.wtest
 coxphms.object	coxphms.object
 coxsurv.fit	coxsurv.fit
@@ -69,6 +66,7 @@ frailty	frailty
 frailty.gamma	frailty
 frailty.gaussian	frailty
 frailty.t	frailty
+fromtimeline	fromtimeline
 gbsg	gbsg
 genfan	reliability
 head.Surv	Survmethods
@@ -94,6 +92,7 @@ logan	logan
 logLik.coxph	logLik.coxph
 logLik.survreg	logLik.coxph
 lung	lung
+lvcf	lvcf
 match.ratetable	survival-internal
 Math.ratetable	is.ratetable
 Math.Surv	Survmethods
@@ -108,12 +107,14 @@ model.frame.survreg	survreg
 model.matrix.coxph	model.matrix.coxph
 myeloid	myeloid
 myeloma	myeloma
+nafld	nafld
 nafld1	nafld
 nafld2	nafld
 nafld3	nafld
 names.Surv	Survmethods
 names<-.Surv	Survmethods
 neardate	neardate
+nostutter	nostutter
 nsk	nsk
 nwtco	nwtco
 Ops.ratetable	is.ratetable
@@ -134,9 +135,8 @@ predict.survreg.penal	predict.survreg
 print.aareg	print.aareg
 print.cox.zph	cox.zph
 print.coxph	coxph.object
-print.coxph.null	coxph
-print.coxph.penal	coxph
 print.summary.coxph	print.summary.coxph
+print.summary.coxph.penal	print.summary.coxph
 print.summary.survexp	print.summary.survexp
 print.summary.survfit	print.summary.survfit
 print.summary.survreg	survreg
@@ -184,7 +184,6 @@ statefig	statefig
 strata	strata
 summary.aareg	summary.aareg
 summary.coxph	summary.coxph
-summary.coxph.penal	coxph
 summary.pyears	summary.pyears
 Summary.Surv	Survmethods
 summary.survexp	summary.survexp
@@ -193,7 +192,6 @@ summary.survfitms	summary.survfit
 summary.survreg	survreg.object
 Surv	Surv
 Surv2	Surv2
-Surv2data	Surv2data
 survcheck	survcheck
 survConcordance	survival-deprecated
 survConcordance.fit	survival-deprecated
@@ -218,6 +216,7 @@ survfitcoxph.fit	survfitcoxph.fit
 survfitKM	survival-internal
 survfitms.object	survfit.object
 survfitTurnbull	survival-internal
+survfit_confint	survfit_confint
 survival-deprecated	survival-deprecated
 survival-internal	survival-internal
 survobrien	survobrien
@@ -245,6 +244,7 @@ untangle.specials	untangle.specials
 uspop2	uspop2
 valveSeat	reliability
 vcov.coxph	vcov.coxph
+vcov.coxphms	vcov.coxph
 vcov.survfit	survival-internal
 vcov.survreg	vcov.coxph
 veteran	veteran

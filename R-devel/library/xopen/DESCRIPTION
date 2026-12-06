@@ -33,4 +33,9 @@ Author: Gábor Csárdi [aut, cre],
 Maintainer: Gábor Csárdi <csardi.gabor@gmail.com>
 Repository: CRAN
 Date/Publication: 2024-04-25 09:10:02 UTC
-Built: R 4.4.0; ; 2024-06-05 01:31:51 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 13:02:35 UTC; windows
+RemoteType: standard
+RemotePkgRef: xopen
+RemoteRef: xopen
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.0.1

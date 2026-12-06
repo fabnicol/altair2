@@ -35,4 +35,9 @@ Author: Gábor Csárdi [aut, cre],
 Maintainer: Gábor Csárdi <csardi.gabor@gmail.com>
 Repository: CRAN
 Date/Publication: 2024-06-20 13:00:02 UTC
-Built: R 4.4.1; ; 2024-07-17 00:52:18 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 11:40:48 UTC; windows
+RemoteType: standard
+RemotePkgRef: crayon
+RemoteRef: crayon
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.5.3

@@ -53,6 +53,8 @@ dbIsValid,SQLiteResult-method	SQLiteResult-class
 dbIsValid_SQLiteConnection	SQLiteConnection-class
 dbIsValid_SQLiteDriver	SQLiteDriver-class
 dbIsValid_SQLiteResult	SQLiteResult-class
+dbListObjects,SQLiteConnection-method	SQLiteConnection-class
+dbListObjects_SQLiteConnection	SQLiteConnection-class
 dbListResults,SQLiteConnection-method	dbListResults
 dbListResults_SQLiteConnection	dbListResults
 dbListTables,SQLiteConnection-method	SQLiteConnection-class
@@ -105,8 +107,13 @@ sqliteBuildTableDefinition	sqliteBuildTableDefinition
 SQLiteConnection-class	SQLiteConnection-class
 sqliteCopyDatabase	sqliteCopyDatabase
 SQLiteDriver-class	SQLiteDriver-class
+sqliteHasHttpVFS	sqliteHasHttpVFS
+sqliteHttpConfig	sqliteHttpConfig
+sqliteHttpStats	sqliteHttpStats
+sqliteHttpVfsCompiled	sqliteHttpVfsCompiled
 sqliteIsTransacting	sqlite-transaction
 sqliteQuickColumn	sqliteQuickColumn
+sqliteRemote	sqliteRemote
 SQLiteResult-class	SQLiteResult-class
 sqliteSetBusyHandler	sqliteSetBusyHandler
 SQLITE_RO	SQLite

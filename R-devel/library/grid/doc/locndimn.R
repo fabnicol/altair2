@@ -68,5 +68,3 @@ convertHeight(unit(-.4,'native'), "native")
 convertHeight(unit(1,'native')+unit(-.4,'native'), "native")
 convertHeight(unit(1,'native')-unit(.4,'native'), "native")
 popViewport()
-
-

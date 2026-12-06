@@ -26,5 +26,10 @@ Author: Winston Chang [aut, cre],
 Maintainer: Winston Chang <winston@posit.co>
 Repository: CRAN
 Date/Publication: 2024-05-15 09:00:07 UTC
-Built: R 4.4.0; x86_64-w64-mingw32; 2024-06-05 00:34:19 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-11-21 02:44:14 UTC; windows
 Archs: x64
+RemoteType: standard
+RemotePkgRef: fastmap
+RemoteRef: fastmap
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.2.0

@@ -144,5 +144,3 @@ grid.rect(gp = gpar(col = "grey"))
 grid.draw(gf)
 popViewport()
 grid.rect(gp = gpar(lty = "dashed"), width = .99, height = .99)
-
-

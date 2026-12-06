@@ -17,4 +17,9 @@ NeedsCompilation: no
 Packaged: 2022-06-13 18:23:35 UTC; hb
 Repository: CRAN
 Date/Publication: 2022-06-13 22:00:14 UTC
-Built: R 4.4.0; ; 2024-04-23 00:24:06 UTC; windows
+Built: R 4.6.1; ; 2026-08-19 11:46:20 UTC; windows
+RemoteType: standard
+RemotePkgRef: R.methodsS3
+RemoteRef: R.methodsS3
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 1.8.2

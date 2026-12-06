@@ -43,4 +43,9 @@ Author: Simon Garnier [aut, cre],
   Cédric Scherer [ctb, cph]
 Repository: CRAN
 Date/Publication: 2024-01-29 10:10:02 UTC
-Built: R 4.4.1; ; 2024-07-29 02:29:14 UTC; windows
+Built: R 4.6.2; ; 2026-11-23 13:48:58 UTC; windows
+RemoteType: standard
+RemotePkgRef: viridis
+RemoteRef: viridis
+RemoteRepos: https://cran.rstudio.com
+RemoteSha.Version: 0.6.5

@@ -6,20 +6,20 @@
 extern "C" {
 #endif
 
-#define R_VERSION 263169
-#define R_NICK "Race for Your Life"
+#define R_VERSION 263682
+#define R_NICK "Diversified Portfolio"
 #define R_Version(v,p,s) (((v) * 65536) + ((p) * 256) + (s))
 #define R_MAJOR  "4"
-#define R_MINOR  "4.1"
+#define R_MINOR  "6.2"
 #define R_STATUS ""
-#define R_YEAR   "2024"
-#define R_MONTH  "06"
-#define R_DAY    "14"
-#define R_SVN_REVISION 86737
+#define R_YEAR   "2026"
+#define R_MONTH  "10"
+#define R_DAY    "29"
+#define R_SVN_REVISION 90784
 #ifdef __llvm__
-# define R_FILEVERSION    4,41,21201,0
+# define R_FILEVERSION    4,62,25248,0
 #else
-# define R_FILEVERSION    4,41,86737,0
+# define R_FILEVERSION    4,62,90784,0
 #endif
 
 #ifdef __cplusplus

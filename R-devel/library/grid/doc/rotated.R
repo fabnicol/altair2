@@ -184,5 +184,3 @@ if (np > 0)
 grid.yaxis(main = FALSE)
 popViewport(2)
 
-
-

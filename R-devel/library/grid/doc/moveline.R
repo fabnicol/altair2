@@ -26,5 +26,3 @@ pushViewport(viewport(layout.pos.col = 3, yscale = c(0, 2)))
 grid.grill(); grid.yaxis(); grid.xaxis()
 grid.points(0.5, unit(2, "native"))
 grid.line.to(0.5, unit(2,"native"))
-
-

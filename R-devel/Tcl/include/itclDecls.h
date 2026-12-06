@@ -15,11 +15,14 @@ ITCLAPI const char *Itcl_InitStubs(
 
 #endif
 
+#if (TCL_MAJOR_VERSION < 9) && defined(TCL_MINOR_VERSION) && (TCL_MINOR_VERSION < 7)
+# define Tcl_ObjCmdProc2 Tcl_ObjCmdProc
+#endif
 
 /* !BEGIN!: Do not edit below this line. */
 
 #define ITCL_STUBS_EPOCH 0
-#define ITCL_STUBS_REVISION 153
+#define ITCL_STUBS_REVISION 157
 
 #ifdef __cplusplus
 extern "C" {
@@ -29,8 +32,15 @@ extern "C" {
  * Exported function declarations:
  */
 
-/* Slot 0 is reserved */
-/* Slot 1 is reserved */
+/* 0 */
+ITCLAPI int		Itcl_RegisterObjC2(Tcl_Interp *interp,
+				const char *name, Tcl_ObjCmdProc2 *proc,
+				void *clientData,
+				Tcl_CmdDeleteProc *deleteProc);
+/* 1 */
+ITCLAPI int		Itcl_FindC2(Tcl_Interp *interp, const char *name,
+				Tcl_ObjCmdProc2 **objProcPtr,
+				void **cDataPtr);
 /* 2 */
 ITCLAPI int		Itcl_RegisterC(Tcl_Interp *interp, const char *name,
 				Tcl_CmdProc *proc, void *clientData,
@@ -55,7 +65,7 @@ ITCLAPI void *		Itcl_PopStack(Itcl_Stack *stack);
 /* 9 */
 ITCLAPI void *		Itcl_PeekStack(Itcl_Stack *stack);
 /* 10 */
-ITCLAPI void *		Itcl_GetStackValue(Itcl_Stack *stack, int pos);
+ITCLAPI void *		Itcl_GetStackValue(Itcl_Stack *stack, Tcl_Size pos);
 /* 11 */
 ITCLAPI void		Itcl_InitList(Itcl_List *listPtr);
 /* 12 */
@@ -91,8 +101,6 @@ ITCLAPI void		Itcl_DiscardInterpState(Itcl_InterpState state);
 ITCLAPI void *		Itcl_Alloc(size_t size);
 /* 27 */
 ITCLAPI void		Itcl_Free(void *ptr);
-/* 28 */
-ITCLAPI void *		ItclGetStackValue(Itcl_Stack *stack, size_t pos);
 
 typedef struct {
     const struct ItclIntStubs *itclIntStubs;
@@ -104,8 +112,8 @@ typedef struct ItclStubs {
     int revision;
     const ItclStubHooks *hooks;
 
-    void (*reserved0)(void);
-    void (*reserved1)(void);
+    int (*itcl_RegisterObjC2) (Tcl_Interp *interp, const char *name, Tcl_ObjCmdProc2 *proc, void *clientData, Tcl_CmdDeleteProc *deleteProc); /* 0 */
+    int (*itcl_FindC2) (Tcl_Interp *interp, const char *name, Tcl_ObjCmdProc2 **objProcPtr, void **cDataPtr); /* 1 */
     int (*itcl_RegisterC) (Tcl_Interp *interp, const char *name, Tcl_CmdProc *proc, void *clientData, Tcl_CmdDeleteProc *deleteProc); /* 2 */
     int (*itcl_RegisterObjC) (Tcl_Interp *interp, const char *name, Tcl_ObjCmdProc *proc, void *clientData, Tcl_CmdDeleteProc *deleteProc); /* 3 */
     int (*itcl_FindC) (Tcl_Interp *interp, const char *name, Tcl_CmdProc **argProcPtr, Tcl_ObjCmdProc **objProcPtr, void **cDataPtr); /* 4 */
@@ -114,7 +122,7 @@ typedef struct ItclStubs {
     void (*itcl_PushStack) (void *cdata, Itcl_Stack *stack); /* 7 */
     void * (*itcl_PopStack) (Itcl_Stack *stack); /* 8 */
     void * (*itcl_PeekStack) (Itcl_Stack *stack); /* 9 */
-    void * (*itcl_GetStackValue) (Itcl_Stack *stack, int pos); /* 10 */
+    void * (*itcl_GetStackValue) (Itcl_Stack *stack, Tcl_Size pos); /* 10 */
     void (*itcl_InitList) (Itcl_List *listPtr); /* 11 */
     void (*itcl_DeleteList) (Itcl_List *listPtr); /* 12 */
     Itcl_ListElem * (*itcl_CreateListElem) (Itcl_List *listPtr); /* 13 */
@@ -132,7 +140,6 @@ typedef struct ItclStubs {
     void (*itcl_DiscardInterpState) (Itcl_InterpState state); /* 25 */
     void * (*itcl_Alloc) (size_t size); /* 26 */
     void (*itcl_Free) (void *ptr); /* 27 */
-    void * (*itclGetStackValue) (Itcl_Stack *stack, size_t pos); /* 28 */
 } ItclStubs;
 
 extern const ItclStubs *itclStubsPtr;
@@ -147,8 +154,10 @@ extern const ItclStubs *itclStubsPtr;
  * Inline function declarations:
  */
 
-/* Slot 0 is reserved */
-/* Slot 1 is reserved */
+#define Itcl_RegisterObjC2 \
+	(itclStubsPtr->itcl_RegisterObjC2) /* 0 */
+#define Itcl_FindC2 \
+	(itclStubsPtr->itcl_FindC2) /* 1 */
 #define Itcl_RegisterC \
 	(itclStubsPtr->itcl_RegisterC) /* 2 */
 #define Itcl_RegisterObjC \
@@ -201,16 +210,20 @@ extern const ItclStubs *itclStubsPtr;
 	(itclStubsPtr->itcl_Alloc) /* 26 */
 #define Itcl_Free \
 	(itclStubsPtr->itcl_Free) /* 27 */
-#define ItclGetStackValue \
-	(itclStubsPtr->itclGetStackValue) /* 28 */
 
 #endif /* defined(USE_ITCL_STUBS) */
 
 /* !END!: Do not edit above this line. */
 
-#if TCL_MAJOR_VERSION > 8
-#    undef Itcl_GetStackValue
-#    define Itcl_GetStackValue ItclGetStackValue
+#if (TCL_MAJOR_VERSION < 9)
+# if defined(TCL_MINOR_VERSION) && (TCL_MINOR_VERSION < 7)
+#   undef Tcl_ObjCmdProc2
+# endif
+# undef Itcl_RegisterObjC2
+# define Itcl_RegisterObjC2 Itcl_RegisterObjC
+# undef Itcl_FindC2
+# define Itcl_FindC2(interp, name, objProcPtr, cDataPtr) \
+	Itcl_FindC(interp, name, NULL, objProcPtr, cDataPtr)
 #endif
 
 #endif /* _ITCLDECLS */

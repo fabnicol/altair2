@@ -92,7 +92,11 @@ py_main_thread_func	py_main_thread_func
 py_module_available	py_module_available
 py_none	py_none
 py_numpy_available	py_available
+py_read_requirements	py_requirements_files
+py_register_load_hook	py_register_load_hook
 py_repr	py_str
+py_require	py_require
+py_requirements_files	py_requirements_files
 py_run	py_run
 py_run_file	py_run
 py_run_string	py_run
@@ -108,6 +112,7 @@ py_unicode	py_unicode
 py_validate_xptr	py_is_null_xptr
 py_version	py_version
 py_versions_windows	py_versions_windows
+py_write_requirements	py_requirements_files
 r-py-conversion	r-py-conversion
 register_class_filter	register_class_filter
 register_help_topics	register_help_topics
@@ -123,6 +128,7 @@ use_miniconda	use_python
 use_python	use_python
 use_python_version	use_python
 use_virtualenv	use_python
+uv_run_tool	uv_run_tool
 virtualenv-tools	virtualenv-tools
 virtualenv_create	virtualenv-tools
 virtualenv_exists	virtualenv-tools
