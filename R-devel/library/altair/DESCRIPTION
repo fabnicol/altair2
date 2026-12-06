@@ -7,11 +7,10 @@ Description: Analyse, traite et transforme les données des bases de
     dématérialisation (http://xemelios.org)
 Depends: R (>= 3.2.3), data.table (>= 1.9.5), zeallot
 License: CeCILL v.2.1
+LazyData: true
 RoxygenNote: 7.3.2
 ByteCompile: true
 Encoding: UTF-8
-NeedsCompilation: no
-Packaged: 2026-12-06 16:51:53 UTC; fabrn
 Author: Fabrice Nicol [aut, cre]
 Maintainer: Fabrice Nicol <fabrice.nicol@crtc.ccomptes.fr>
-Built: R 4.6.2; ; 2026-12-06 16:51:55 UTC; windows
+Built: R 4.6.2; ; 2026-12-06 19:15:50 UTC; windows
