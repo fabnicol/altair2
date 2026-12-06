@@ -26,7 +26,7 @@ default.txt
 0
 
 [Initial dir for file/archive browser]
-C:\Users\Public\Dev\altair0\RStudio\bin\pandoc\
+Computer's root
 
 [default archiving format]
 18
@@ -84,8 +84,8 @@ C:\Users\Public\Dev\altair0\RStudio\bin\pandoc\
 
 [save history of recent archives]
 1
-C:\Users\Public\Dev\altair0\RStudio\bin\pandoc\pandoc-citeproc.exe
-C:\Users\Public\Dev\altair0\RStudio\bin\pandoc\pandoc.exe
+
+
 
 
 
@@ -120,7 +120,7 @@ C:\Users\Public\Dev\altair0\RStudio\bin\pandoc\pandoc.exe
 319
 
 [width]
-960
+1000
 
 [height]
 600
@@ -409,8 +409,8 @@ PeaZip
 0
 
 [save history of recent directories]
-C:\Users\Public\Dev\altair0\RStudio\bin\pandoc\
-C:\Users\fabrn\Desktop\Archives Altaïr\
+Computer's root
+
 
 
 
@@ -541,10 +541,10 @@ C:\Users\fabrn\Desktop\Archives Altaïr\
 2
 
 [advanced 7z/p7zip compression settings]
-0
-4
-0
-0
+-1
+-1
+-1
+-1
 
 [auto close PeaZip when task completes]
 0
